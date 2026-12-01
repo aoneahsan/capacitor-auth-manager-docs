@@ -27,7 +27,7 @@ const SUITS = [
 
 const FAQ = [
   ['faq.source', 'Do we get the source code?', 'It’s already public under MIT on GitHub. The license covers our work on your build and the right to the name and logo.'],
-  ['faq.providers', 'Which providers does our build include?', 'The same as the upstream release it’s built from. In 3.x that’s Google on web, iOS and Android.'],
+  ['faq.providers', 'Which providers does our build include?', 'The same as the upstream release it’s built from. In 4.x that’s Google on web, iOS and Android.'],
   ['faq.exclusive', 'Is the license exclusive?', 'No. We may license the package to other teams.'],
   ['faq.after', 'What happens after the included months?', 'The versions already published under your name stay on npm and keep working. New releases need a renewal.'],
   ['faq.check', 'How does someone check our license?', 'By your license key or your docs domain, on the verify page.'],
@@ -102,7 +102,7 @@ export default function WhiteLabelOverview(): ReactNode {
                   id="whiteLabel.overview.changes.same"
                   values={{ call: <code>auth.signIn(AuthProvider.GOOGLE)</code> }}
                 >
-                  {'The API doesn’t change. {call} returns the same credential, and your build has the same providers as the release it’s built from. In 3.x that’s Google on web, iOS and Android.'}
+                  {'The API doesn’t change. {call} returns the same credential, and your build has the same providers as the release it’s built from. In 4.x that’s Google on web, iOS and Android.'}
                 </Translate>
               </p>
             </div>

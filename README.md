@@ -1,6 +1,6 @@
 # Capacitor Auth Manager — Documentation
 
-Public documentation site for the [`capacitor-auth-manager`](https://www.npmjs.com/package/capacitor-auth-manager) npm package — a Firebase-agnostic **Google authentication** library for Capacitor and the web (a drop-in alternative to `@codetrix-studio/capacitor-google-auth`). One `signIn` call on web, iOS, and Android, for React, Vue, Angular, and vanilla JS. Google is the enabled provider in 3.x; more providers are added one at a time.
+Public documentation site for the [`capacitor-auth-manager`](https://www.npmjs.com/package/capacitor-auth-manager) npm package — a Firebase-agnostic **Google authentication** library for Capacitor and the web (a drop-in alternative to `@codetrix-studio/capacitor-google-auth`). One `signIn` call on web, iOS, and Android, for React, Vue, Angular, and vanilla JS. Google is the enabled provider in 4.x; more providers are added one at a time.
 
 Built with [Docusaurus 3](https://docusaurus.io/). Deployed to GitHub Pages.
 
@@ -33,7 +33,7 @@ and a desktop/phone check of the built site, the contents of `build/` are commit
 
 ## Content accuracy
 
-Every API fact in these docs comes from the package's real `src/` and `README.md`. No invented method names or parameters. Honest framing: the docs lead with Google (the only enabled provider in 3.x), mark every other provider "not yet available — coming one at a time" (they throw `PROVIDER_NOT_ENABLED`), and state limitations plainly (id-token signatures are not verified client-side; web One-Tap returns an ID token while popup returns an access token; native compilation runs in package CI; real OAuth flows still need device validation).
+Every API fact in these docs comes from the package's real `src/` and `README.md`. No invented method names or parameters. Honest framing: the docs lead with Google (the only enabled provider in 4.x), mark every other provider "not yet available — coming one at a time" (they throw `PROVIDER_NOT_ENABLED`), and state limitations plainly (id-token signatures are not verified client-side; web One-Tap returns an ID token while popup returns an access token; native sample builds run locally before release; real OAuth flows still need device validation).
 
 ## License
 

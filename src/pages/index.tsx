@@ -31,11 +31,11 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Google-first, growing',
-    body: 'Google is enabled on web, iOS, and Android in 3.x. Validate real sign-in with your app’s OAuth configuration before rollout. The other 14 providers are being re-enabled one at a time; until then they throw AuthErrorCode.PROVIDER_NOT_ENABLED.',
+    body: 'Google is enabled on web, iOS, and Android in 4.x. Validate real sign-in with your app’s OAuth configuration before rollout. The other 14 providers are being re-enabled one at a time; until then they throw AuthErrorCode.PROVIDER_NOT_ENABLED.',
   },
   {
-    title: 'TypeScript-first & secure by default',
-    body: 'Every option, credential, result, and error code is typed. No secrets are persisted by default; web One-Tap returns an ID token and popup returns an access token, without a client secret.',
+    title: 'Typed results, explicit storage',
+    body: 'Every option, credential, result, and error code is typed. Default storage keeps profile metadata without token strings; Android credentials stay in memory. Web One-Tap returns an ID token and popup returns an access token.',
   },
 ];
 

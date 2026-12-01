@@ -2,6 +2,8 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Plugin } from '@docusaurus/types';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fetchCatalog } from './src/services/licensing/client';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
 
@@ -32,6 +34,16 @@ function whiteLabelCatalog(): Plugin {
     },
     async contentLoaded({ content, actions }) {
       actions.setGlobalData({ catalog: content });
+    },
+    postBuild({ outDir, siteDir }) {
+      const jsDir = join(outDir, 'assets', 'js');
+      const localPaths = [siteDir, siteDir.replaceAll('/', '\\\\')];
+      for (const name of readdirSync(jsDir).filter((file) => file.endsWith('.js'))) {
+        const bundle = readFileSync(join(jsDir, name), 'utf8');
+        if (localPaths.some((localPath) => bundle.includes(localPath))) {
+          throw new Error(`${name} exposes the local build path`);
+        }
+      }
     },
   };
 }
@@ -82,7 +94,7 @@ const config: Config = {
         name: 'Capacitor Auth Manager Documentation',
         url: SITE_URL,
         description:
-          'Documentation for capacitor-auth-manager, a Firebase-agnostic Google authentication library for Capacitor and the web — a drop-in alternative to @codetrix-studio/capacitor-google-auth. One auth.signIn(AuthProvider.GOOGLE) call returns Google credentials on web, iOS, and Android for React, Vue, Angular, and vanilla JS. Google is the enabled provider in 3.x; more providers are being added one at a time. Author: Ahsan Mahmood.',
+          'Documentation for capacitor-auth-manager, a Firebase-agnostic Google authentication library for Capacitor and the web — a drop-in alternative to @codetrix-studio/capacitor-google-auth. One auth.signIn(AuthProvider.GOOGLE) call returns Google credentials on web, iOS, and Android for React, Vue, Angular, and vanilla JS. Google is the enabled provider in 4.x; more providers are being added one at a time. Author: Ahsan Mahmood.',
         inLanguage: 'en',
         publisher: {
           '@type': 'Person',
@@ -116,7 +128,7 @@ const config: Config = {
           url: 'https://aoneahsan.com',
         },
         description:
-          'Firebase-agnostic Google authentication for Capacitor and the web — a drop-in alternative to @codetrix-studio/capacitor-google-auth. One API across web, iOS, Android, React, Vue, Angular, and vanilla JS. Google is enabled in 3.x; more providers are added one at a time. MIT-licensed.',
+          'Firebase-agnostic Google authentication for Capacitor and the web — a drop-in alternative to @codetrix-studio/capacitor-google-auth. One API across web, iOS, Android, React, Vue, Angular, and vanilla JS. Google is enabled in 4.x; more providers are added one at a time. MIT-licensed.',
         license: 'https://opensource.org/licenses/MIT',
       }),
     },
@@ -146,7 +158,7 @@ const config: Config = {
     locales: ['en'],
   },
 
-  trailingSlash: false,
+  trailingSlash: true,
 
   markdown: {
     mermaid: true,
@@ -203,7 +215,7 @@ const config: Config = {
       {
         name: 'description',
         content:
-          'Documentation for capacitor-auth-manager — Firebase-agnostic Google sign-in for the web and Capacitor (iOS/Android), a drop-in alternative to @codetrix-studio/capacitor-google-auth. Google is enabled in 3.x; more providers coming one at a time. Works with React, Vue, Angular, and vanilla JS. Maintained by Ahsan Mahmood.',
+          'Documentation for capacitor-auth-manager — Firebase-agnostic Google sign-in for the web and Capacitor (iOS/Android), a drop-in alternative to @codetrix-studio/capacitor-google-auth. Google is enabled in 4.x; more providers coming one at a time. Works with React, Vue, Angular, and vanilla JS. Maintained by Ahsan Mahmood.',
       },
       {
         name: 'keywords',

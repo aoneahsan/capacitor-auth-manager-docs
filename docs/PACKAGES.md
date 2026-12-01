@@ -1,6 +1,6 @@
 # Package inventory
 
-Last Updated: 2026-11-16 (Node 26.13.1 fleet pass: `.nvmrc` 26.13.1, `engines.node >=26.13.1`; every package already at latest stable). Earlier 2026-11-09
+Last Updated: 2026-12-01. Latest stable dependency check found only `@types/react` behind; it advanced to 19.3.3. Node remains 26.13.1 and Docusaurus remains 3.10.2.
 
 Package manager: Yarn 4.18.1. React and ReactDOM resolve to 19.3.1; Docusaurus remains current at 3.10.2.
 
@@ -16,15 +16,14 @@ Package manager: Yarn 4.18.1. React and ReactDOM resolve to 19.3.1; Docusaurus r
 | `react` | `^19.3.0` | UI runtime |
 | `react-dom` | `^19.3.0` | UI rendering |
 | `@docusaurus/module-type-aliases` | `^3.10.2` | Documentation framework |
-| `@docusaurus/tsconfig` | `^3.10.2` | Documentation framework |
 | `@docusaurus/types` | `^3.10.2` | Documentation framework |
-| `@types/react` | `^19.3.0` | Type declarations |
-| `typescript` | `~6.0.3` | Type checking; supported TS6 toolchain |
+| `@types/react` | `^19.3.3` | Type declarations |
+| `typescript` | `~7.0.2` | Type checking; this docs site does not use typescript-eslint or the Capacitor CLI |
 
 ## Upstream constraints
 
-TypeScript stays ~6.0.3 while the selected toolchain supports its JavaScript API. Recheck when the upstream
-TS7 integration is supported. Temporary development resolutions update serialize-javascript, tinypool,
+This site already uses TypeScript 7 with its current Docusaurus typecheck. The published package itself remains on
+TypeScript 6 because its lint parser and Capacitor CLI reject 7. Temporary development resolutions update serialize-javascript, tinypool,
 postcss-selector-parser, katex and uuid to patched versions; remove each when its parent resolves the patched
 release naturally and typecheck/build pass.
 

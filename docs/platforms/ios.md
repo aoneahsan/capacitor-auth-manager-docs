@@ -7,13 +7,13 @@ description: Using capacitor-auth-manager on iOS via Capacitor — native Google
 
 # iOS platform
 
-On iOS, capacitor-auth-manager runs **native Google sign-in** through the **GoogleSignIn** SDK. The same `auth.signIn(AuthProvider.GOOGLE)` call you use on web and Android runs here too. Native iOS support requires Capacitor (`@capacitor/core` `^7.4.2` or `^8`) and `yarn cap sync`.
+On iOS, capacitor-auth-manager runs **native Google sign-in** through the **GoogleSignIn** SDK. The same `auth.signIn(AuthProvider.GOOGLE)` call you use on web and Android runs here too. Version 4 requires Capacitor 9 and iOS 16 or newer; run `yarn cap sync` after installing it.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider. Other providers are excluded from the published native sources — `auth.signIn()` with a non-Google id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`.
 :::
 
-Requires iOS 15 or newer and GoogleSignIn 10.x. Use a CocoaPods-based Capacitor project; this package does not ship a Swift Package manifest.
+Requires iOS 16 or newer and GoogleSignIn 10.x. Use a CocoaPods-based Capacitor project; this package does not ship a Swift Package manifest.
 
 ## Setup
 
@@ -43,7 +43,7 @@ Hand `idToken` to Firebase with `signInWithCredential(getAuth(), GoogleAuthProvi
 
 ## Native source
 
-The Google native path lives in `GoogleAuthProvider.swift` on shared scaffolding — `BaseAuthProvider.swift`, `Models.swift`, `AuthStorage.swift`, `AuthLogger.swift`, and the entry points `CapacitorAuthManager.swift` and `Plugin.swift`. Package CI compiles native consumers. Validate real Google sign-in with your OAuth clients on a device before rollout.
+The Google native path lives in `GoogleAuthProvider.swift` on shared scaffolding — `BaseAuthProvider.swift`, `Models.swift`, `AuthStorage.swift`, `AuthLogger.swift`, and the entry points `CapacitorAuthManager.swift` and `Plugin.swift`. The podspec was checked on Linux; an iOS compile still needs macOS. Validate real Google sign-in with your OAuth clients on a device before rollout.
 
 ## Secure storage
 

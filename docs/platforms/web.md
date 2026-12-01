@@ -17,7 +17,7 @@ const result = await auth.signIn(AuthProvider.GOOGLE);
 const idToken = result.credential.idToken; // web returns an idToken (no accessToken)
 ```
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider. Other provider ids throw `AuthErrorCode.PROVIDER_NOT_ENABLED`. See the [provider overview](/providers/overview).
 :::
 
@@ -60,7 +60,7 @@ On the web, the session is stored in `localStorage` by default (configurable to 
 
 ## Supported environments
 
-The core library has no required peer dependencies. The framework adapters pull in their own peers: React `16.8`–`19`, Vue `^3`, and Angular up to `^21`. `@capacitor/core` (`^7` or `^8`) is optional and only needed for the native plugin or `CapacitorPreferencesStorage`.
+The library requires `@capacitor/core` `^9.0.0` even for a web-only import because its native bridge imports core. Framework adapters use optional peers: React `16.8`–`19`, Vue `^3`, and Angular `^22`. `@capacitor/preferences` `^9.0.0` is optional when using `CapacitorPreferencesStorage`.
 
 ## Related
 

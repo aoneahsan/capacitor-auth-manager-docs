@@ -5,7 +5,7 @@ description: What the capacitor-auth-manager package does with sign-in data insi
 
 # Privacy Policy
 
-**Last updated:** November 14, 2026 · **Applies to:** the `capacitor-auth-manager` npm package (3.x), this documentation site and its white-label license pages.
+**Last updated:** December 1, 2026 · **Applies to:** the `capacitor-auth-manager` npm package (4.x), this documentation site and its white-label license pages.
 
 Capacitor Auth Manager is a library. It runs inside the app that installs it, and it has no server of its own. We, the Capacitor Auth Manager team, never receive the credentials, profiles or tokens it handles.
 
@@ -20,10 +20,10 @@ When a user signs in with Google, the package talks to Google directly from the 
 | Step | What happens |
 |---|---|
 | Web sign-in | Loads Google Identity Services from `accounts.google.com` and receives a Google ID token or access token. With an access token, it reads the user's profile from Google's `userinfo` endpoint. |
-| Native sign-in (Android) | Uses Android Credential Manager and receives the Google credential on the device. |
+| Native sign-in (Android) | Tries GoogleSignIn first, then Android Credential Manager if GoogleSignIn fails for a reason other than cancellation. The Google credential returns on the device. |
 | Handing it on | Returns the credential to your app's code. Exchanging it for a backend session is your app's job; the package sends it nowhere else. |
 
-Google is the only enabled provider in 3.x. Google's own privacy policy covers what Google records during sign-in.
+Google is the only enabled provider in 4.x. Google's own privacy policy covers what Google records during sign-in.
 
 ## What it keeps on the device
 

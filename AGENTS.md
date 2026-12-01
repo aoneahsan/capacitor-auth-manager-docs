@@ -1,6 +1,6 @@
 # Capacitor Auth Manager public docs
 
-**Last Updated:** 2026-10-20
+**Last Updated:** 2026-12-01
 
 **Updated:** 2026-10-13. This public `aoneahsan/capacitor-auth-manager-docs` repository on `main`
 builds the Docusaurus site at <https://capacitor-auth-manager-docs.aoneahsan.com/>. Its sibling
@@ -13,7 +13,7 @@ builds the Docusaurus site at <https://capacitor-auth-manager-docs.aoneahsan.com
 
 Read `README.md`, then the smallest relevant page, config or CSS section. Package API facts come
 from the sibling package's current `src/`, types and tests. Google is the only enabled provider
-in version 3.x; describe disabled providers and OAuth limits honestly. `docs/` owns pages,
+in version 4.x; describe disabled providers and OAuth limits honestly. `docs/` owns pages,
 `src/` owns site components/styles, `static/` owns public assets, and `docusaurus.config.ts` plus
 `sidebars.ts` own navigation. The generated AI manifest/raw pages derive from the same sources.
 Never copy secrets, private environment values, test passwords or unpublished internal records

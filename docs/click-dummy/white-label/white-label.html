@@ -27,7 +27,7 @@
       <p>Four platforms carry the package's name, so a rebrand touches four places, plus the import line in every app.
         We make these changes once, then carry them into every release.</p>
       <p>The API doesn't change. <code>auth.signIn(AuthProvider.GOOGLE)</code> returns the same credential, and your
-        build has the same providers as the release it's built from. In 3.x that's Google on web, iOS and Android.</p>
+        build has the same providers as the release it's built from. In 4.x that's Google on web, iOS and Android.</p>
     </div>
     <pre class="diff" aria-label="What a managed build renames"><span class="c">  // package.json</span><span class="d">- "name": "capacitor-auth-manager"</span><span class="a">+ "name": "@acme/sign-in"</span><span class="c">  // CapacitorAuthManager.podspec</span><span class="d">- s.name = 'CapacitorAuthManager'</span><span class="a">+ s.name = 'AcmeSignIn'</span><span class="c">  // android/build.gradle</span><span class="d">- namespace = "com.aoneahsan.capacitor_auth_manager"</span><span class="a">+ namespace = "com.acme.sign_in"</span><span class="c">  // src/capacitor-plugin.ts</span><span class="d">- registerPlugin('CapacitorAuthManager', …)</span><span class="a">+ registerPlugin('AcmeSignIn', …)</span><span class="c">  // your app</span><span class="d">- import { auth, AuthProvider } from 'capacitor-auth-manager';</span><span class="a">+ import { auth, AuthProvider } from '@acme/sign-in';</span></pre>
   </div></section>
@@ -74,7 +74,7 @@
   <section class="block"><div class="wrap prose">
     <h2>Questions</h2>
     <details><summary>Do we get the source code?</summary><p>It's already public under MIT on GitHub. The license covers our work on your build and the right to the name and logo.</p></details>
-    <details><summary>Which providers does our build include?</summary><p>The same as the upstream release it's built from. In 3.x that's Google on web, iOS and Android.</p></details>
+    <details><summary>Which providers does our build include?</summary><p>The same as the upstream release it's built from. In 4.x that's Google on web, iOS and Android.</p></details>
     <details><summary>Is the license exclusive?</summary><p>No. We may license the package to other teams.</p></details>
     <details><summary>What happens after the included months?</summary><p>The versions already published under your name stay on npm and keep working. New releases need a renewal.</p></details>
     <details><summary>How does someone check our license?</summary><p>By your license key or your docs domain, on the <a href="verify-license.html">verify page</a>.</p></details>
