@@ -3,8 +3,10 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Plugin } from '@docusaurus/types';
 import { readdirSync, readFileSync } from 'node:fs';
+import { resolve4 } from 'node:dns';
+import { get } from 'node:https';
 import { join } from 'node:path';
-import { fetchCatalog } from './src/services/licensing/client';
+import { LICENSING_API, PRODUCT_SLUG, type Catalog } from './src/services/licensing/client';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
 
 // ---------------------------------------------------------------------------
@@ -18,6 +20,50 @@ const NPM_URL = platformHref('npm');
 const REPO_URL = 'https://github.com/aoneahsan/capacitor-auth-manager';
 const DOCS_REPO_URL = 'https://github.com/aoneahsan/capacitor-auth-manager-docs';
 
+/** Reads the catalogue during the Node build without leaving an aborted fetch DNS handle open. */
+function fetchBuildCatalog(): Promise<Catalog> {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => request.destroy(new Error('Catalogue request timed out')), 10_000);
+    const request = get(`${LICENSING_API}/products/${PRODUCT_SLUG}/catalog`, {
+      lookup(hostname, options, callback) {
+        resolve4(hostname, (error, addresses) => {
+          if (error) return callback(error, []);
+          if (addresses.length === 0) return callback(new Error(`No address for ${hostname}`), []);
+          const records = addresses.map((address) => ({ address, family: 4 as const }));
+          return options.all ? callback(null, records) : callback(null, records[0].address, 4);
+        });
+      },
+    }, (response) => {
+      const chunks: Buffer[] = [];
+      let size = 0;
+      response.on('data', (chunk: Buffer) => {
+        size += chunk.length;
+        if (size > 1_000_000) {
+          request.destroy(new Error('Catalogue response exceeded 1 MB'));
+        } else {
+          chunks.push(chunk);
+        }
+      });
+      response.on('end', () => {
+        if (response.statusCode !== 200) {
+          reject(new Error(`Catalogue returned HTTP ${response.statusCode}`));
+          return;
+        }
+        try {
+          const body = JSON.parse(Buffer.concat(chunks).toString('utf8')) as { data?: Catalog };
+          if (!body.data) throw new Error('Catalogue response has no data');
+          resolve(body.data);
+        } catch (error) {
+          reject(error);
+        }
+      });
+      response.on('error', reject);
+    });
+    request.on('error', reject);
+    request.once('close', () => clearTimeout(timeout));
+  });
+}
+
 /**
  * Reads the white-label catalogue once per build so the prerendered pages carry the licensing
  * service's prices. A failed read leaves `catalog: null`, and the pages render the request form.
@@ -27,7 +73,7 @@ function whiteLabelCatalog(): Plugin {
     name: 'white-label-catalog',
     async loadContent() {
       try {
-        return await fetchCatalog();
+        return await fetchBuildCatalog();
       } catch {
         return null;
       }

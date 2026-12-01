@@ -15,7 +15,7 @@ type Feature = {
 const FEATURES: Feature[] = [
   {
     title: 'The same Google call everywhere',
-    body: 'auth.signIn(AuthProvider.GOOGLE) routes to GoogleSignIn on iOS, Credential Manager on Android, and Google Identity Services on the web — one call, an ID token or access token for Firebase.',
+    body: 'auth.signIn(AuthProvider.GOOGLE) uses GoogleSignIn on iOS, GoogleSignIn with a Credential Manager fallback on Android, and Google Identity Services on the web. The result carries an ID token or access token for Firebase.',
   },
   {
     title: 'Firebase-agnostic',
@@ -23,7 +23,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'A capacitor-google-auth alternative',
-    body: 'A drop-in alternative to @codetrix-studio/capacitor-google-auth that you own — using the modern Android Credential Manager and GoogleSignIn SDKs, with the id token moving from result.authentication.idToken to result.credential.idToken.',
+    body: 'A drop-in alternative to @codetrix-studio/capacitor-google-auth that you own. Android tries GoogleSignIn first and Credential Manager if it fails; the ID token moves from result.authentication.idToken to result.credential.idToken.',
   },
   {
     title: 'Framework-agnostic',
