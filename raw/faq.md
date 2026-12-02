@@ -9,7 +9,7 @@ description: Common questions about capacitor-auth-manager — Capacitor require
 
 ## Which providers are available right now?
 
-Only **Google** (as of 3.x). It works on web, iOS, and Android. The package is being brought to production one provider at a time; the other 14 providers' code is in the repo but un-registered, so calling them throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. See the [provider overview](/providers/overview).
+Only **Google** (as of 4.x). It works on web, iOS, and Android. The package is being brought to production one provider at a time; the other 14 providers' code is in the repo but un-registered, so calling them throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. See the [provider overview](/providers/overview).
 
 ## How is this different from `@codetrix-studio/capacitor-google-auth`?
 

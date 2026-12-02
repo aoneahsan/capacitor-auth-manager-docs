@@ -7,9 +7,9 @@ description: Using capacitor-auth-manager on Android via Capacitor — native Go
 
 # Android platform
 
-On Android, capacitor-auth-manager runs **native Google sign-in** through **GoogleSignIn** (the account chooser `@codetrix-studio/capacitor-google-auth` used) and falls back to the **Credential Manager** API when GoogleSignIn fails for any reason other than a cancel. The same `auth.signIn(AuthProvider.GOOGLE)` call you use on web and iOS runs here too. Native Android support requires Capacitor (`@capacitor/core` `^7.4.2` or `^8`), and `yarn cap sync`.
+On Android, capacitor-auth-manager runs **native Google sign-in** through **GoogleSignIn** (the account chooser `@codetrix-studio/capacitor-google-auth` used) and falls back to the **Credential Manager** API when GoogleSignIn fails for any reason other than a cancel. The same `auth.signIn(AuthProvider.GOOGLE)` call you use on web and iOS runs here too. Version 4 requires Capacitor 9 and Android API 26 or newer; run `yarn cap sync` after installing it.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider. Other providers are excluded from the published native sources — `auth.signIn()` with a non-Google id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`.
 :::
 
@@ -22,7 +22,7 @@ Google is the only enabled provider. Other providers are excluded from the publi
 5. Every native error names Google's own status, and a configuration error adds the installed package and signing SHA-1. Read them with `adb logcat -s CapacitorAuthManager` (warnings and errors are always logged since 3.1.1).
 
 :::warning 3.0.0 on Play builds
-3.0.0 ran Credential Manager alone, and Play-installed builds failed with an error and no account picker. Upgrade to 3.1.1. Do not force `com.google.android.gms:play-services-auth` 22.x in your app: 22.0.0 removed GoogleSignIn, so the package pins 21.6.0.
+3.0.0 ran Credential Manager alone, and Play-installed builds failed with an error and no account picker. Use 4.0.0 on Capacitor 9, or the latest 3.x release on Capacitor 7/8. Do not force `com.google.android.gms:play-services-auth` 22.x in your app: 22.0.0 removed GoogleSignIn, so the package pins 21.6.0.
 :::
 
 The plugin declares only `INTERNET`. Nothing else is merged into your manifest.

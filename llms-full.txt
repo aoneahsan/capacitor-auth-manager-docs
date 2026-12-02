@@ -1,4 +1,4 @@
-# capacitor-auth-manager 3.1.1
+# capacitor-auth-manager 4.0.0
 
 
 <!-- https://capacitor-auth-manager-docs.aoneahsan.com/about-the-author -->
@@ -61,7 +61,7 @@ On the web, the singleton auto-initializes the first time it is constructed (whe
 
 `AuthState` is `{ user, isLoading, isAuthenticated, provider }` — it does not carry raw tokens. Read tokens with `getIdToken()`.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 The method surface below is the full API, but only **Google** is enabled right now. Calls that target a non-Google provider — `signIn`, `linkAccount`, etc. — throw `AuthErrorCode.PROVIDER_NOT_ENABLED`. The non-Google examples on this page illustrate the call shape for when those providers are re-enabled. Use the `AuthProvider` enum (e.g. `AuthProvider.GOOGLE`); the string `'google'` also works.
 :::
 
@@ -112,7 +112,7 @@ import { auth, AuthProvider } from 'capacitor-auth-manager';
 
 const result = await auth.signIn(AuthProvider.GOOGLE);
 
-// Object form (roadmap shape — non-Google providers throw PROVIDER_NOT_ENABLED in 3.x):
+// Object form (roadmap shape — non-Google providers throw PROVIDER_NOT_ENABLED in 4.x):
 await auth.signIn({
   provider: 'email-password',
   credentials: { email: 'user@example.com', password: 'secret' },
@@ -192,7 +192,7 @@ deleteAccount(options?: DeleteAccountOptions): Promise<void>
 ```
 
 ```typescript
-await auth.linkAccount({ provider: 'facebook' }); // roadmap shape — non-Google ids throw PROVIDER_NOT_ENABLED in 3.x
+await auth.linkAccount({ provider: 'facebook' }); // roadmap shape — non-Google ids throw PROVIDER_NOT_ENABLED in 4.x
 await auth.updateProfile({ displayName: 'New Name' });
 await auth.revokeAccess();
 await auth.deleteAccount(); // also clears local session + timers
@@ -306,7 +306,7 @@ function isAuthError(error: unknown): error is AuthError;
 
 Two notes on accuracy:
 
-- In 3.x only **Google** is enabled. Calling `signIn` (or any operation) with a non-Google provider id throws `AuthErrorCode.PROVIDER_NOT_ENABLED` (`auth/provider-not-enabled`). The other providers are re-enabled one at a time — see the [provider overview](/providers/overview).
+- In 4.x only **Google** is enabled. Calling `signIn` (or any operation) with a non-Google provider id throws `AuthErrorCode.PROVIDER_NOT_ENABLED` (`auth/provider-not-enabled`). The other providers are re-enabled one at a time — see the [provider overview](/providers/overview).
 - Account-management methods (`linkAccount`, `unlinkAccount`, `revokeAccess`, `updateProfile`, `deleteAccount`) throw `AuthErrorCode.OPERATION_NOT_ALLOWED` when the active provider does not implement them, and `AuthErrorCode.NO_AUTH_SESSION` when there is no session. `getIdToken` is implemented by Google on web, iOS and Android.
 - Since 3.0.0 the native layers send the code across the bridge, so an error raised by Android or iOS carries the same `AuthErrorCode` values as a web one. Before that the code was inferred from the message and most native failures arrived as `auth/internal-error`.
 - `refreshToken()` throws the string code `auth/operation-not-supported` when a provider cannot refresh. That literal is not a member of the `AuthErrorCode` enum — match on the string if you handle it.
@@ -606,7 +606,7 @@ Flow selectors for the Google provider (`GoogleAuthOptions.webFlow` / `.androidF
 
 String enum of provider ids: `GOOGLE`, `APPLE`, `MICROSOFT`, `FACEBOOK`, `GITHUB`, `SLACK`, `LINKEDIN`, `FIREBASE`, `EMAIL_MAGIC_LINK`, `MAGIC_LINK`, `SMS`, `EMAIL_PASSWORD`, `PHONE_PASSWORD`, `USERNAME_PASSWORD`, `EMAIL_CODE`, `BIOMETRIC`. You can pass the enum member or its string value (for example `AuthProvider.GOOGLE` or `'google'`).
 
-In 3.x only `AuthProvider.GOOGLE` is **enabled**. The other members exist in the enum, but signing in with them throws `AuthErrorCode.PROVIDER_NOT_ENABLED` until each provider is re-enabled. See the [provider overview](/providers/overview).
+In 4.x only `AuthProvider.GOOGLE` is **enabled**. The other members exist in the enum, but signing in with them throws `AuthErrorCode.PROVIDER_NOT_ENABLED` until each provider is re-enabled. See the [provider overview](/providers/overview).
 
 ## `AuthPersistence`
 
@@ -637,6 +637,28 @@ All notable changes to `capacitor-auth-manager` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [4.0.0] — 2026-12-01
+
+### Breaking changes
+
+- Supports Capacitor 9 only. Capacitor 7/8 applications remain on the 3.x package line until their core, CLI and native platforms are upgraded together.
+- Raises the iOS deployment target to 16 and Android minimum SDK to 26.
+
+### Changed
+
+- Android uses AGP 9.4.1, compile SDK 37 and `googleid` 1.2.1. Capacitor 9 consumer debug and R8-minified release builds pass.
+- GoogleSignIn 21.6.0 remains for Play-installed fallback. Version 22 removed its API; changing the path needs a verified device replacement.
+- Compatible JavaScript dependencies were updated. TypeScript stays on 6.0.3 while the current typed lint parser and Capacitor CLI reject TypeScript 7.
+- The README now shows `persistence: 'memory'` and `getIdToken(): Promise<string>` correctly.
+
+## [3.2.2] — 2026-11-20
+
+Documentation release: no API or behaviour change. The README added an “Available on” table.
+
+## [3.2.1] — 2026-11-16
+
+Maintenance release: no API or behaviour change. Built with current tools on Node 26.13.1 LTS.
 
 ## [3.2.0] — 2026-11-10
 
@@ -1033,7 +1055,7 @@ description: Common questions about capacitor-auth-manager — Capacitor require
 
 ## Which providers are available right now?
 
-Only **Google** (as of 3.x). It works on web, iOS, and Android. The package is being brought to production one provider at a time; the other 14 providers' code is in the repo but un-registered, so calling them throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. See the [provider overview](/providers/overview).
+Only **Google** (as of 4.x). It works on web, iOS, and Android. The package is being brought to production one provider at a time; the other 14 providers' code is in the repo but un-registered, so calling them throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. See the [provider overview](/providers/overview).
 
 ## How is this different from `@codetrix-studio/capacitor-google-auth`?
 
@@ -1117,7 +1139,7 @@ import { AuthService, AuthModule, AuthGuard } from 'capacitor-auth-manager/angul
 
 `AuthService` is `providedIn: 'root'`, so it is available without `AuthModule`. Use `AuthModule.forRoot(...)` when you want to pass provider configuration at bootstrap.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider; `signIn` with another id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The adapter re-exports the `AuthProvider` enum (recommended); the string `'google'` also works.
 :::
 
@@ -1290,7 +1312,7 @@ function LoginButton() {
 }
 ```
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider; `signIn` with another id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The adapter re-exports `AuthProvider` (recommended); the string `'google'` also works.
 :::
 
@@ -1395,7 +1417,7 @@ The singleton auto-initializes the first time it is used in a browser, so you ca
 ```typescript
 import { auth, AuthProvider } from 'capacitor-auth-manager';
 
-// 1. Configure Google (the enabled provider in 3.x; other ids throw PROVIDER_NOT_ENABLED)
+// 1. Configure Google (the enabled provider in 4.x; other ids throw PROVIDER_NOT_ENABLED)
 auth.configure({
   providers: {
     [AuthProvider.GOOGLE]: {
@@ -1541,7 +1563,7 @@ async function handleGoogleSignIn() {
 
 The state values (`user`, `isLoading`, `isAuthenticated`, `provider`, `error`) are reactive refs — in `<template>` they unwrap automatically; in `<script>` read them via `.value`.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider; `signIn` with another id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The adapter re-exports `AuthProvider` (recommended); the string `'google'` also works.
 :::
 
@@ -1610,7 +1632,7 @@ description: The full auth.configure() shape for capacitor-auth-manager — prov
 
 `auth.configure()` (and `auth.initialize()`) accept one `AuthManagerConfig` object. Every field is optional; you typically set `providers` plus a couple of globals. Calling `configure` more than once merges into the existing config, so you can register providers incrementally.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Only Google is enabled today, so the `providers` map below configures Google. Adding another provider id does not make it work yet — `auth.signIn()` with a non-Google id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. Use the [`AuthProvider` enum](/api/types#authprovider) (recommended); the string `'google'` also works.
 :::
 
@@ -1688,21 +1710,21 @@ description: Install capacitor-auth-manager with npm or yarn, plus its optional 
 
 # Installation
 
-Install the package from npm. It has one runtime dependency (`tslib`); everything framework- or Capacitor-specific is an **optional** peer that you add only when you use it.
+Install the package from npm. It has one runtime dependency (`tslib`). Capacitor core is a required peer; framework adapters and Preferences have optional peers.
 
 ```bash
-npm install capacitor-auth-manager
+npm install capacitor-auth-manager@^4 @capacitor/core@^9
 # then, for the native (iOS/Android) plugin:
 npx cap sync
 ```
 
 ```bash
 # or with yarn
-yarn add capacitor-auth-manager
+yarn add capacitor-auth-manager@^4 @capacitor/core@^9
 npx cap sync
 ```
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider right now. The package installs the same way regardless, but `auth.signIn()` only completes for `AuthProvider.GOOGLE`; other ids throw `AuthErrorCode.PROVIDER_NOT_ENABLED`. See the [Google provider](/providers/google) and [provider overview](/providers/overview).
 :::
 
@@ -1713,8 +1735,8 @@ in a web-only build. Everything else is optional; add only what your app uses.
 
 | Peer | Required? | When you need it | Supported range |
 | --- | --- | --- | --- |
-| `@capacitor/core` | **yes** | always (native bridge runtime dependency) | `^7.4.2` or `^8` |
-| `@capacitor/preferences` | optional | only if you inject `CapacitorPreferencesStorage` for native metadata storage | `^6`, `^7`, or `^8` |
+| `@capacitor/core` | **yes** | always (native bridge runtime dependency) | `^9.0.0` |
+| `@capacitor/preferences` | optional | only if you inject `CapacitorPreferencesStorage` for native metadata storage | `^9.0.0` |
 | `react` | optional | the React adapter (`capacitor-auth-manager/react`) | `16.8`–`19` |
 | `vue` | optional | the Vue adapter (`capacitor-auth-manager/vue`) | `^3` |
 | `@angular/core`, `@angular/common`, `@angular/router` | optional | the Angular adapter (`capacitor-auth-manager/angular`) | `^22` |
@@ -1736,14 +1758,14 @@ import { useAuth } from 'capacitor-auth-manager/react';    // React hooks
 import { useAuth } from 'capacitor-auth-manager/vue';      // Vue composables
 import { AuthService } from 'capacitor-auth-manager/angular'; // Angular service/module/guard
 import { auth } from 'capacitor-auth-manager/core';        // core only
-import { GoogleProvider } from 'capacitor-auth-manager/providers/web'; // direct provider access
+import { GoogleAuthProviderWeb } from 'capacitor-auth-manager/providers/web'; // direct provider access
 ```
 
 The library is distributed as ESM with CommonJS builds for backward compatibility, full TypeScript types, and `sideEffects: false` for tree-shaking.
 
 ## Native (Capacitor) projects
 
-`@capacitor/core` is a required peer even for web-only consumers; native Android/iOS platform packages are optional. If you ship a mobile build, install `@capacitor/core`, run `npx cap sync`, and configure the native Google setup. See [Android](/platforms/android) (SHA-1/256 fingerprints, `serverClientId`, a Google account on the device) and [iOS](/platforms/ios) (`GIDClientID` + the reversed-client-id URL scheme) for the platform notes. The native Google path uses Android Credential Manager and the GoogleSignIn SDK.
+`@capacitor/core` is a required peer even for web-only consumers; native Android/iOS platform packages belong to the consuming app. If you ship a mobile build, align core, CLI and platform packages on Capacitor 9, run `npx cap sync`, and configure the native Google setup. See [Android](/platforms/android) (SHA-1/256 fingerprints, `serverClientId`, a Google account on the device) and [iOS](/platforms/ios) (`GIDClientID` + the reversed-client-id URL scheme) for the platform notes. Android uses GoogleSignIn first, with Credential Manager as fallback.
 
 ## Related
 
@@ -1765,7 +1787,7 @@ description: Configure Google and sign a user in with capacitor-auth-manager in 
 
 This walks from a fresh install to a signed-in Google user, then hands the credential to Firebase. The **same `signIn(AuthProvider.GOOGLE)` call works on web, iOS, and Android** — native dispatch picks the right Google SDK for you.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider right now. Any other provider id throws `AuthErrorCode.PROVIDER_NOT_ENABLED` until it is re-enabled. See the [provider overview](/providers/overview).
 :::
 
@@ -1877,12 +1899,12 @@ Call `auth.configure()` as early as possible in app startup (for example in your
 id: ai
 title: AI integration guide
 sidebar_label: AI integration
-description: Exact React and Firebase integration contract for capacitor-auth-manager 3.0.0 on web, Android, and iOS, including imports, tokens, sessions, errors, and acceptance checks.
+description: Exact React and Firebase integration contract for capacitor-auth-manager 4.0.0 on web, Android, and iOS, including imports, tokens, sessions, errors, and acceptance checks.
 ---
 
 # Capacitor Auth Manager: AI integration guide
 
-Release: **3.0.0**. Audience: Claude Code, Codex, and developers integrating Google sign-in.
+Release: **4.0.0**. Audience: developers integrating Google sign-in.
 Use this guide from the installed package; the npm README and [documentation](https://capacitor-auth-manager-docs.aoneahsan.com) describe the same release.
 
 ## 🧭 Table of Contents&nbsp;[#](#table-of-contents) {#table-of-contents}
@@ -1904,9 +1926,9 @@ Use this guide from the installed package; the npm README and [documentation](ht
 | Package responsibility | Platform dispatch, Google SDK invocation, normalized `{ user, credential }`, observable local state |
 | Firebase dependency | None; install Firebase in the app |
 | Node | ≥24 for installation/tooling; imports are server-safe, sign-in runs in a browser or native app |
-| Capacitor | `@capacitor/core` is required even on web; peers support 7.4.2 and 8.x |
-| Native floors | Android API 24; iOS 15; native builds require JDK 21 |
-| Upgrade from 2.4.x | Node floor rises, iOS floor rises, Angular peers are 22.x; web may return an access token instead of an ID token |
+| Capacitor | `@capacitor/core` 9.x is required even on web; Capacitor 7/8 apps use the 3.x package line |
+| Native floors | Android API 26; iOS 16; native builds require JDK 21 |
+| Upgrade from 3.x | Upgrade the consuming app's Capacitor core, CLI and platforms to 9 together; raise the iOS deployment target to 16 |
 
 Read the actual installed `.d.ts` declarations before inventing a method. Public imports are
 `capacitor-auth-manager`, `/core`, `/react`, `/vue`, `/angular`, `/providers/web`, and `/package.json`.
@@ -1917,7 +1939,7 @@ The root exports the `auth` singleton, `AuthProvider`, `AuthErrorCode`, `AuthErr
 ## 📦 Setup&nbsp;[#](#setup) {#setup}
 
 ```bash
-yarn add capacitor-auth-manager@3.0.0 @capacitor/core firebase
+yarn add capacitor-auth-manager@4.0.0 @capacitor/core@^9 firebase
 # Native applications only, after the platform projects exist:
 yarn cap sync
 ```
@@ -1992,7 +2014,7 @@ For authenticated backend requests, get a **Firebase** ID token from `firebaseAu
 |---|---|
 | Web | Enable Google in Firebase Auth. Register production and development origins on the Web OAuth client and app domains in Firebase Auth. Load GIS from `https://accounts.google.com/gsi/client`; allow the Google endpoints required by your CSP. Popup flows require a click and appropriate COOP settings. |
 | Android | Register the exact application ID and debug, release, and Play App Signing SHA-1/SHA-256 fingerprints. Use the Web OAuth client ID as `serverClientId`. A Google account/Play Services must be available. `google-services.json` belongs to the consuming Firebase app configuration, not this package. |
-| iOS | Register the exact bundle ID and iOS OAuth client. Set `iosClientId` or `GIDClientID`, and the reversed iOS client ID in `CFBundleURLTypes`. CocoaPods consumers use GoogleSignIn 10.x; set the deployment target to iOS 15 or later. With Capacitor 8 use `yarn cap add ios --packagemanager CocoaPods`; this package currently has no Swift Package Manager manifest. |
+| iOS | Register the exact bundle ID and iOS OAuth client. Set `iosClientId` or `GIDClientID`, and the reversed iOS client ID in `CFBundleURLTypes`. CocoaPods consumers use GoogleSignIn 10.x; set the deployment target to iOS 16 or later. Use `yarn cap add ios --packagemanager CocoaPods`; this package currently has no Swift Package Manager manifest. |
 
 [Web](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/web),
 [Android](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/android), and
@@ -2019,7 +2041,7 @@ Account linking, account deletion, and profile updates in Firebase belong to Fir
 
 Default JS storage persists profile metadata, never token strings. Android credentials are kept in process memory;
 iOS relies on GoogleSignIn's SDK Keychain and no longer duplicates credentials in UserDefaults.
-The major upgrade removes the package's legacy Android credential store and iOS credential copies; users may need to sign in again.
+The 3.0.0 upgrade removed the package's legacy Android credential store and iOS credential copies; users upgrading from 2.x may need to sign in again.
 `CapacitorPreferencesStorage` is not encrypted secure storage. If your app persists secrets, it owns a reviewed Keychain/Keystore adapter.
 A cached profile is not an authorization decision. Firebase/server verification is required.
 
@@ -2067,7 +2089,7 @@ description: capacitor-auth-manager is a Firebase-agnostic Google authentication
 
 It is published on npm as [`capacitor-auth-manager`](https://www.npmjs.com/package/capacitor-auth-manager) and is MIT-licensed.
 
-:::info Status (3.x): Google-first
+:::info Status (4.x): Google-first
 Right now **Google is the enabled provider** (web + iOS + Android). The package is being brought to production **one provider at a time**. The other 14 providers' code lives in the repo but is **un-registered** — calling them throws `AuthErrorCode.PROVIDER_NOT_ENABLED` — and each is re-enabled and verified on device one at a time. Treat every non-Google provider page as a roadmap reference, not a working feature.
 :::
 
@@ -2090,7 +2112,7 @@ Honesty matters more than a long feature list when you are wiring auth.
 - It does **not** verify ID-token signatures in the browser. Re-validate any ID token on your server (or via Firebase) before trusting its claims.
 - It does **not** bundle Firebase. You call `signInWithCredential` yourself — the package hands you the Google credential.
 - On the web a single call returns **one** token: an `idToken` from One-Tap, or an `accessToken` from the OAuth2 popup fallback. Firebase accepts either; it never returns a refresh token in the browser.
-- Only **Google** is enabled in 3.x. The other providers are not available yet and throw `AuthErrorCode.PROVIDER_NOT_ENABLED`.
+- Only **Google** is enabled in 4.x. The other providers are not available yet and throw `AuthErrorCode.PROVIDER_NOT_ENABLED`.
 
 ## Where to go next
 
@@ -2171,7 +2193,7 @@ Yes, MIT allows that. A license makes sense when you'd rather not maintain the f
 
 ## Which providers does our build include?
 
-The same as the upstream release it's built from. In 3.x that's Google on web, iOS and Android.
+The same as the upstream release it's built from. In 4.x that's Google on web, iOS and Android.
 
 ## Is the license exclusive?
 
@@ -2206,7 +2228,7 @@ The code is public under MIT, and that doesn't change. Anyone can fork it. The l
 
 ## What stays the same
 
-Your build has the same API and the same providers as the release it's built from. `auth.signIn(AuthProvider.GOOGLE)` returns the same credential, and in 3.x Google is the only enabled provider, on web, iOS and Android. Exchanging that credential for a session is still your backend's job.
+Your build has the same API and the same providers as the release it's built from. `auth.signIn(AuthProvider.GOOGLE)` returns the same credential, and in 4.x Google is the only enabled provider, on web, iOS and Android. Exchanging that credential for a session is still your backend's job.
 
 ## In this section
 
@@ -2320,9 +2342,9 @@ description: Using capacitor-auth-manager on Android via Capacitor — native Go
 
 # Android platform
 
-On Android, capacitor-auth-manager runs **native Google sign-in** through **GoogleSignIn** (the account chooser `@codetrix-studio/capacitor-google-auth` used) and falls back to the **Credential Manager** API when GoogleSignIn fails for any reason other than a cancel. The same `auth.signIn(AuthProvider.GOOGLE)` call you use on web and iOS runs here too. Native Android support requires Capacitor (`@capacitor/core` `^7.4.2` or `^8`), and `yarn cap sync`.
+On Android, capacitor-auth-manager runs **native Google sign-in** through **GoogleSignIn** (the account chooser `@codetrix-studio/capacitor-google-auth` used) and falls back to the **Credential Manager** API when GoogleSignIn fails for any reason other than a cancel. The same `auth.signIn(AuthProvider.GOOGLE)` call you use on web and iOS runs here too. Version 4 requires Capacitor 9 and Android API 26 or newer; run `yarn cap sync` after installing it.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider. Other providers are excluded from the published native sources — `auth.signIn()` with a non-Google id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`.
 :::
 
@@ -2335,7 +2357,7 @@ Google is the only enabled provider. Other providers are excluded from the publi
 5. Every native error names Google's own status, and a configuration error adds the installed package and signing SHA-1. Read them with `adb logcat -s CapacitorAuthManager` (warnings and errors are always logged since 3.1.1).
 
 :::warning 3.0.0 on Play builds
-3.0.0 ran Credential Manager alone, and Play-installed builds failed with an error and no account picker. Upgrade to 3.1.1. Do not force `com.google.android.gms:play-services-auth` 22.x in your app: 22.0.0 removed GoogleSignIn, so the package pins 21.6.0.
+3.0.0 ran Credential Manager alone, and Play-installed builds failed with an error and no account picker. Use 4.0.0 on Capacitor 9, or the latest 3.x release on Capacitor 7/8. Do not force `com.google.android.gms:play-services-auth` 22.x in your app: 22.0.0 removed GoogleSignIn, so the package pins 21.6.0.
 :::
 
 The plugin declares only `INTERNET`. Nothing else is merged into your manifest.
@@ -2408,13 +2430,13 @@ description: Using capacitor-auth-manager on iOS via Capacitor — native Google
 
 # iOS platform
 
-On iOS, capacitor-auth-manager runs **native Google sign-in** through the **GoogleSignIn** SDK. The same `auth.signIn(AuthProvider.GOOGLE)` call you use on web and Android runs here too. Native iOS support requires Capacitor (`@capacitor/core` `^7.4.2` or `^8`) and `yarn cap sync`.
+On iOS, capacitor-auth-manager runs **native Google sign-in** through the **GoogleSignIn** SDK. The same `auth.signIn(AuthProvider.GOOGLE)` call you use on web and Android runs here too. Version 4 requires Capacitor 9 and iOS 16 or newer; run `yarn cap sync` after installing it.
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider. Other providers are excluded from the published native sources — `auth.signIn()` with a non-Google id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`.
 :::
 
-Requires iOS 15 or newer and GoogleSignIn 10.x. Use a CocoaPods-based Capacitor project; this package does not ship a Swift Package manifest.
+Requires iOS 16 or newer and GoogleSignIn 10.x. Use a CocoaPods-based Capacitor project; this package does not ship a Swift Package manifest.
 
 ## Setup
 
@@ -2444,7 +2466,7 @@ Hand `idToken` to Firebase with `signInWithCredential(getAuth(), GoogleAuthProvi
 
 ## Native source
 
-The Google native path lives in `GoogleAuthProvider.swift` on shared scaffolding — `BaseAuthProvider.swift`, `Models.swift`, `AuthStorage.swift`, `AuthLogger.swift`, and the entry points `CapacitorAuthManager.swift` and `Plugin.swift`. Package CI compiles native consumers. Validate real Google sign-in with your OAuth clients on a device before rollout.
+The Google native path lives in `GoogleAuthProvider.swift` on shared scaffolding — `BaseAuthProvider.swift`, `Models.swift`, `AuthStorage.swift`, `AuthLogger.swift`, and the entry points `CapacitorAuthManager.swift` and `Plugin.swift`. The podspec was checked on Linux; an iOS compile still needs macOS. Validate real Google sign-in with your OAuth clients on a device before rollout.
 
 ## Secure storage
 
@@ -2486,7 +2508,7 @@ const result = await auth.signIn(AuthProvider.GOOGLE);
 const idToken = result.credential.idToken; // web returns an idToken (no accessToken)
 ```
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider. Other provider ids throw `AuthErrorCode.PROVIDER_NOT_ENABLED`. See the [provider overview](/providers/overview).
 :::
 
@@ -2529,7 +2551,7 @@ On the web, the session is stored in `localStorage` by default (configurable to 
 
 ## Supported environments
 
-The core library has no required peer dependencies. The framework adapters pull in their own peers: React `16.8`–`19`, Vue `^3`, and Angular up to `^21`. `@capacitor/core` (`^7` or `^8`) is optional and only needed for the native plugin or `CapacitorPreferencesStorage`.
+The library requires `@capacitor/core` `^9.0.0` even for a web-only import because its native bridge imports core. Framework adapters use optional peers: React `16.8`–`19`, Vue `^3`, and Angular `^22`. `@capacitor/preferences` `^9.0.0` is optional when using `CapacitorPreferencesStorage`.
 
 ## Related
 
@@ -2548,7 +2570,7 @@ description: Configure and use the Apple provider in capacitor-auth-manager. Sig
 
 # Apple authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The Apple provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -2619,7 +2641,7 @@ description: "Configure the device-local biometric provider in capacitor-auth-ma
 
 # Biometric authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The biometric provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -2698,7 +2720,7 @@ description: "Configure the passwordless email code (OTP) provider in capacitor-
 
 # Email code (OTP) authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The email-code (OTP) provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -2781,7 +2803,7 @@ description: "Configure the email and password provider in capacitor-auth-manage
 
 # Email and password authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The email-and-password provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -2862,7 +2884,7 @@ description: Configure and use the Facebook provider in capacitor-auth-manager. 
 
 # Facebook authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The Facebook provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -2936,7 +2958,7 @@ description: Configure and use the Firebase provider in capacitor-auth-manager. 
 
 # Firebase authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The Firebase provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. (This package is Firebase-agnostic — to use Firebase today, sign in with the Google provider and hand the id token to `signInWithCredential` yourself; see the [Google provider](/providers/google).) See the [provider overview](/providers/overview).
 :::
 
@@ -3019,7 +3041,7 @@ description: Configure and use the GitHub provider in capacitor-auth-manager. Gi
 
 # GitHub authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The GitHub provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -3094,7 +3116,7 @@ description: Configure and use the Google provider in capacitor-auth-manager —
 
 # Google authentication
 
-Google is the **enabled provider** in capacitor-auth-manager (3.x). The same call —
+Google is the **enabled provider** in capacitor-auth-manager (4.x). The same call —
 `auth.signIn(AuthProvider.GOOGLE)` — dispatches natively to the right Google SDK on each platform and returns a Google credential containing an ID token or an access token, depending on the flow:
 
 | Platform | Mechanism | Returns |
@@ -3262,7 +3284,7 @@ The id token moves from `result.authentication.idToken` to `result.credential.id
 ## Notes & caveats
 
 - Web Google sign-in tries One-Tap / FedCM first and falls back to the OAuth2 popup by default (`webFlow: 'auto'`). A dismissed One-Tap rejects with `USER_CANCELLED`; a closed popup with `POPUP_CLOSED_BY_USER`. Google's branded button is available via `renderButton(element)` on the web provider class — it is not a method on the `auth` singleton, so reach it with `import { GoogleAuthProviderWeb } from 'capacitor-auth-manager/providers/web'` and construct the provider yourself.
-- Native consumers compile in package CI. Validate a new version in one app (web + one Android device + one iOS device) before rolling it out widely.
+- Native sample builds run locally before release. Validate a new version in one app (web + one Android device + one iOS device) before rolling it out widely.
 
 ## Related
 
@@ -3283,7 +3305,7 @@ description: Configure and use the LinkedIn provider in capacitor-auth-manager. 
 
 # LinkedIn authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The LinkedIn provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -3351,7 +3373,7 @@ description: "Configure the passwordless email magic link provider in capacitor-
 
 # Email magic link authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The magic-link provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -3428,7 +3450,7 @@ description: Configure and use the Microsoft provider in capacitor-auth-manager.
 
 # Microsoft authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The Microsoft provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -3507,7 +3529,7 @@ description: Which capacitor-auth-manager providers are enabled today — Google
 
 # Provider overview
 
-`capacitor-auth-manager` is being brought to production **one provider at a time**. As of **3.x, Google is the only enabled provider** — it works on web, iOS, and Android. The code for the other 14 providers lives in the repo but is **un-registered**: calling them throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. Each is re-enabled and verified on device one at a time.
+`capacitor-auth-manager` is being brought to production **one provider at a time**. As of **4.x, Google is the only enabled provider** — it works on web, iOS, and Android. The code for the other 14 providers lives in the repo but is **un-registered**: calling them throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. Each is re-enabled and verified on device one at a time.
 
 :::caution Only Google is available right now
 Treat every non-Google provider page as a **roadmap reference**, not a working feature. Configuring a non-Google provider and calling `auth.signIn()` with its id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`.
@@ -3566,7 +3588,7 @@ description: "Configure the phone number and password provider in capacitor-auth
 
 # Phone and password authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The phone-and-password provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -3645,7 +3667,7 @@ description: Configure and use the Slack provider in capacitor-auth-manager. It 
 
 # Slack authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The Slack provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -3717,7 +3739,7 @@ description: "Configure the passwordless SMS (OTP) provider in capacitor-auth-ma
 
 # SMS code (OTP) authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The SMS (OTP) provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 
@@ -3807,7 +3829,7 @@ description: "Configure the username and password provider in capacitor-auth-man
 
 # Username and password authentication
 
-:::caution Not yet available (3.x)
+:::caution Not yet available (4.x)
 The username-and-password provider is **not enabled yet**. Only **Google** is live right now — calling `auth.signIn()` with this provider throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The page below documents its intended shape for when it is re-enabled. See the [provider overview](/providers/overview) and the [Google provider](/providers/google).
 :::
 

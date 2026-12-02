@@ -16,7 +16,7 @@ The code is public under MIT, and that doesn't change. Anyone can fork it. The l
 
 ## What stays the same
 
-Your build has the same API and the same providers as the release it's built from. `auth.signIn(AuthProvider.GOOGLE)` returns the same credential, and in 3.x Google is the only enabled provider, on web, iOS and Android. Exchanging that credential for a session is still your backend's job.
+Your build has the same API and the same providers as the release it's built from. `auth.signIn(AuthProvider.GOOGLE)` returns the same credential, and in 4.x Google is the only enabled provider, on web, iOS and Android. Exchanging that credential for a session is still your backend's job.
 
 ## In this section
 

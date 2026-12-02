@@ -47,7 +47,7 @@ function LoginButton() {
 }
 ```
 
-:::info Google-first (3.x)
+:::info Google-first (4.x)
 Google is the only enabled provider; `signIn` with another id throws `AuthErrorCode.PROVIDER_NOT_ENABLED`. The adapter re-exports `AuthProvider` (recommended); the string `'google'` also works.
 :::
 

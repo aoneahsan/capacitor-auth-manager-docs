@@ -20,7 +20,7 @@ Yes, MIT allows that. A license makes sense when you'd rather not maintain the f
 
 ## Which providers does our build include?
 
-The same as the upstream release it's built from. In 3.x that's Google on web, iOS and Android.
+The same as the upstream release it's built from. In 4.x that's Google on web, iOS and Android.
 
 ## Is the license exclusive?
 
