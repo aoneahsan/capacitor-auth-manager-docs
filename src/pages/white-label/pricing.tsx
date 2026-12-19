@@ -95,7 +95,7 @@ export default function WhiteLabelPricing(): ReactNode {
 
   return (
     <Layout
-      title={t('meta.title', 'White-label license pricing for Capacitor Auth Manager')}
+      title={t('meta.title', 'White-label license pricing')}
       description={t(
         'meta.description',
         'The price of a managed, rebranded capacitor-auth-manager build published under your npm scope, quoted live by our licensing service, with the request form.',

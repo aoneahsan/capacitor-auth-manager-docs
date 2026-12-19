@@ -193,6 +193,7 @@ dispose(): void
 
 ## Related
 
+- [Using it without a framework](/frameworks/vanilla-js)
 - [Types and interfaces](/api/types)
 - [Errors and error codes](/api/errors)
 - [Quick start](/getting-started/quick-start)

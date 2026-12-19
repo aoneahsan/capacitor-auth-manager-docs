@@ -112,7 +112,7 @@ The object form accepted by `auth.signIn`.
 
 ## `ProviderOptions`
 
-A union of every provider's option interface — `GoogleAuthOptions`, `AppleAuthOptions`, `MicrosoftAuthOptions`, `FacebookAuthOptions`, `GitHubAuthOptions`, `SlackAuthOptions`, `LinkedInAuthOptions`, `FirebaseAuthOptions`, `EmailMagicLinkOptions`, `SmsAuthOptions`, `EmailPasswordOptions`, `PhonePasswordOptions`, `UsernamePasswordOptions`, `EmailCodeOptions`, and `BiometricAuthOptions`. Each provider page documents its own fields.
+A union of every provider's option interface — [`GoogleAuthOptions`](/providers/google), [`AppleAuthOptions`](/providers/apple), [`MicrosoftAuthOptions`](/providers/microsoft), [`FacebookAuthOptions`](/providers/facebook), [`GitHubAuthOptions`](/providers/github), [`SlackAuthOptions`](/providers/slack), [`LinkedInAuthOptions`](/providers/linkedin), [`FirebaseAuthOptions`](/providers/firebase), [`EmailMagicLinkOptions`](/providers/magic-link), [`SmsAuthOptions`](/providers/sms), [`EmailPasswordOptions`](/providers/email-password), [`PhonePasswordOptions`](/providers/phone-password), [`UsernamePasswordOptions`](/providers/username-password), [`EmailCodeOptions`](/providers/email-code), and [`BiometricAuthOptions`](/providers/biometric). Each provider page documents its own fields.
 
 ## `GoogleWebFlow` and `GoogleAndroidFlow`
 

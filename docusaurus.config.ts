@@ -194,6 +194,12 @@ const config: Config = {
           priority: 0.7,
           lastmod: 'date',
           ignorePatterns: ['/white-label/thank-you'],
+          // `/licensing/` is a generated list with no file of its own: it is as new as the newest page it lists.
+          async createSitemapItems({ defaultCreateSitemapItems, ...params }) {
+            const items = await defaultCreateSitemapItems(params);
+            const newest = items.filter((item) => item.url.includes('/licensing/') && item.lastmod).map((item) => String(item.lastmod)).sort().at(-1);
+            return items.map((item) => (item.url.endsWith('/licensing/') && newest ? { ...item, lastmod: newest } : item));
+          },
         },
       } satisfies Preset.Options,
     ],

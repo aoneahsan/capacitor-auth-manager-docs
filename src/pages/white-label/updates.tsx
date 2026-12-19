@@ -54,7 +54,7 @@ export default function WhiteLabelUpdates(): ReactNode {
 
   return (
     <Layout
-      title={t('meta.title', 'White-label updates and renewals for Capacitor Auth Manager')}
+      title={t('meta.title', 'White-label updates and renewals')}
       description={t(
         'meta.description',
         'What an update to a white-label capacitor-auth-manager build is, how long updates are included, the renewal plans, and how to renew with your license key.',

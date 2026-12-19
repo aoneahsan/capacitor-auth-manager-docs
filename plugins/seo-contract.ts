@@ -166,7 +166,7 @@ const pages = htmlFiles(BUILD).flatMap((file): Page[] => {
   const html = readFileSync(file, 'utf8');
   if (isRedirect(html)) return [];
   const route = `/${path.relative(BUILD, path.dirname(file)).split(path.sep).join('/')}/`.replace('//', '/');
-  const main = /<article\b[\s\S]*<\/article>/.exec(route === '/apps/' ? '' : html)?.[0] ?? /<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? '';
+  const main = /<article\b[\s\S]*<\/article>/.exec(html.includes('theme-doc-markdown') ? html : '')?.[0] ?? /<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? '';
   return [{route, html, main, graph: graphOf(html, route)}];
 });
 pages.forEach(checkPage);

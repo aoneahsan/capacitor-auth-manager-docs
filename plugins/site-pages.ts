@@ -38,7 +38,7 @@ function markdownFiles(dir: string): string[] {
 
 /** The day a page last changed. An uncommitted page stops the build: it would have no honest date. */
 function changedOn(file: string, siteDir: string): string {
-  const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', file], {cwd: siteDir, encoding: 'utf8'}).trim();
+  const date = execFileSync('git', ['log', '-1', '--date=short-local', '--format=%cd', '--', file], {cwd: siteDir, encoding: 'utf8', env: {...process.env, TZ: 'UTC'}}).trim();
   if (date === '') throw new Error(`${path.relative(siteDir, file)} has no commit, so it has no date. Commit it, then build.`);
   return date;
 }

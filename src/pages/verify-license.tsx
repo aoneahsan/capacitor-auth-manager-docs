@@ -79,7 +79,7 @@ export default function VerifyLicense(): ReactNode {
 
   return (
     <Layout
-      title={t('meta.title', 'Verify a Capacitor Auth Manager white-label license')}
+      title={t('meta.title', 'Verify a white-label license')}
       description={t(
         'meta.description',
         'Check a Capacitor Auth Manager white-label license by its CAPAUTH-WL- key or by the docs domain that serves its license file.',

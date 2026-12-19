@@ -43,7 +43,7 @@ export default function WhiteLabelOverview(): ReactNode {
 
   return (
     <Layout
-      title={t('meta.title', 'White-label Capacitor Auth Manager under your npm name')}
+      title={t('meta.title', 'White-label: your own npm name')}
       description={t(
         'meta.description',
         'We rename capacitor-auth-manager across npm, iOS and Android, publish each release under your npm scope, host its docs on your domain and keep it updated. The code stays MIT.',
