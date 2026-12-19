@@ -47,7 +47,7 @@ Yes. The same `auth.signIn(AuthProvider.GOOGLE)` call dispatches to Google Ident
 
 With the default `webFlow: 'auto'` the package falls back to Google's OAuth2 popup, which works from any click
 handler and returns an `accessToken` instead of an `idToken`. Firebase accepts both:
-`GoogleAuthProvider.credential(idToken ?? null, accessToken)`. Use `webFlow: 'popup'` to skip One-Tap entirely.
+`GoogleAuthProvider.credential(idToken ?? null, accessToken ?? null)`. Use `webFlow: 'popup'` to skip One-Tap entirely.
 
 ## Can I import the package in Node, SSR or a test runner?
 
@@ -57,7 +57,7 @@ still needs a browser or a device.
 
 ## Which frameworks are supported?
 
-React (`16.8`–`19`), Vue (`^3`), Angular (through `^21`), and vanilla JavaScript. Each has a dedicated entry point. See the [framework guides](/frameworks/react).
+React (`16.8`–`19`), Vue (`^3`), Angular (`^22`), and vanilla JavaScript. Each has a dedicated entry point. See the [framework guides](/frameworks/react).
 
 ## How do I change log verbosity?
 

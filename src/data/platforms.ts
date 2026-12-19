@@ -19,7 +19,7 @@ export interface Platform {
 }
 
 export const PLATFORMS: readonly Platform[] = [
-  {id: 'npm', name: 'npm', href: 'https://www.npmjs.com/package/capacitor-auth-manager', title: 'npm install capacitor-auth-manager', text: 'One sign-in API for Google and the other providers on web, Android and iOS in a Capacitor app.', cta: 'View on npm', primary: true, verified: '2026-11-20'},
+  {id: 'npm', name: 'npm', href: 'https://www.npmjs.com/package/capacitor-auth-manager', title: 'npm install capacitor-auth-manager', text: 'One Google sign-in call for web, Android and iOS. Google is the only provider switched on in version 4.', cta: 'View on npm', primary: true, verified: '2026-11-20'},
   {id: 'docs', name: 'Documentation', href: 'https://capacitor-auth-manager-docs.aoneahsan.com', title: 'These docs', text: 'Installation, a five-minute quick start, and the full API.', cta: 'Read the docs', verified: '2026-11-20'},
 ];
 

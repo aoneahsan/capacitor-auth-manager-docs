@@ -20,7 +20,8 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start --port 5962 --host 0.0.0.0",
-    "build": "node scripts/generate-ai.cjs && NODE_OPTIONS=--no-experimental-webstorage docusaurus build",
+    "build": "node scripts/generate-ai.cjs && NODE_OPTIONS=--no-experimental-webstorage docusaurus build && yarn seo:contract",
+    "seo:contract": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON plugins/seo-contract.ts",
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",
     "serve": "docusaurus serve --port 5963",

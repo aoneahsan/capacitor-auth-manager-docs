@@ -1,0 +1,11 @@
+.page { max-width: 56rem; padding-block: 3rem; }
+.page section { margin-top: 2.25rem; }
+.list, .plain { margin: 0; padding: 0; list-style: none; }
+.list li, .plain li { padding-block: 0.8rem; border-top: 1px solid var(--ifm-color-emphasis-200); }
+.list p, .plain p { margin: 0.15rem 0 0; color: var(--ifm-color-emphasis-800); }
+.list a, .plain a { font-weight: 600; }
+.list time { color: var(--ifm-color-emphasis-700); font-variant-numeric: tabular-nums; }
+.filter { display: grid; gap: 0.35rem; max-width: 26rem; font-weight: 600; }
+.filter input { min-height: 2.75rem; padding: 0 0.85rem; border: 1px solid var(--ifm-color-emphasis-500); border-radius: 8px; background: var(--ifm-background-color); color: inherit; font: inherit; font-weight: 400; }
+.status { min-height: 1.6rem; margin: 0.5rem 0 0; }
+@media (min-width: 700px) { .list li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); } }

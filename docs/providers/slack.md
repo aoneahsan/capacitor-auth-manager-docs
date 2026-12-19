@@ -15,7 +15,9 @@ The Slack provider signs users in with a manual OAuth authorization-code flow pr
 
 ## When you need a backend
 
-A backend is optional. The PKCE-protected code flow can complete in the browser. If your Slack app configuration requires a client secret for the token exchange, keep that secret on a server — do not embed `clientSecret` in the browser bundle.
+Plan for one. The flow opens Slack in a window and receives an authorization code, and the provider's own setup notes say
+that a backend service should exchange that code for a token. Keep your app's client secret there. The provider never reads
+`clientSecret`, so there is no reason to put it in the browser bundle.
 
 ## Configuration
 
@@ -53,6 +55,23 @@ From the `SlackAuthOptions` interface in `src/definitions.ts`:
 ```typescript
 await auth.signIn('slack');
 ```
+
+## One workspace or many
+
+Leave `teamId` out and a person can sign in from any Slack workspace they belong to. Set it, and Slack's authorization
+page opens for that workspace. The value comes from the browser, so it is a convenience and not a lock: check the
+workspace on your server before you let somebody in.
+
+The profile has the person's Slack id as `uid`, their name, photo and email, and whether Slack has verified the email.
+Slack usually issues no refresh token to a web app. `refreshToken()` then fails with "No refresh token available", and
+the person signs in again. `linkAccount()` and `unlinkAccount()` throw `AuthErrorCode.OPERATION_NOT_ALLOWED`.
+
+## The window and its redirect page
+
+The provider looks at the window once a second and reads the code when it reaches `redirectUri`. Two things follow:
+
+- `redirectUri` must be on the same origin as your app, or the browser hides the address from it.
+- Call `signIn` straight from a click, or the browser blocks the window.
 
 ## Notes & caveats
 

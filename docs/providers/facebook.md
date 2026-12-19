@@ -57,6 +57,23 @@ From the `FacebookAuthOptions` interface in `src/definitions.ts`:
 await auth.signIn('facebook');
 ```
 
+## What to check in the result
+
+- **`emailVerified` means "there is an email".** The provider sets it to `true` whenever Facebook returns an address.
+  Don't treat it as proof that the person owns the address.
+- **`credential.idToken` is not an ID token.** It holds Facebook's signed request, which is a different format. Send
+  the access token to your server and check it there.
+- **There is no refresh token.** `refreshToken()` asks Facebook for the current login status. If that has ended, the
+  login window opens again, so call it from a click.
+- **`revokeAccess()` removes your app's permissions** from the person's Facebook account and then clears the session.
+  `signOut()` also signs them out of the Facebook session the SDK knows about.
+
+## Until it is enabled
+
+The Facebook SDK script has no failure path yet. If a content blocker stops `connect.facebook.net`, initialization does
+not finish. That has to be fixed before the provider is switched on. The [provider overview](/providers/overview) shows
+what is live.
+
 ## Notes & caveats
 
 - The provider loads and initializes the Facebook JS SDK itself; the login depends on Facebook's SDK being reachable.
@@ -67,4 +84,6 @@ await auth.signIn('facebook');
 
 - [Configuration](/getting-started/configuration)
 - [auth singleton API](/api/auth-singleton)
+- [Google, the provider you can use today](/providers/google)
+- [Errors and error codes](/api/errors)
 - [Providers overview](/providers/overview)

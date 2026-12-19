@@ -11,7 +11,7 @@ const full = [];
 function walk(dir) {
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
     const filename = path.join(dir, item.name);
-    if (item.isDirectory()) { if (item.name !== 'story') walk(filename); continue; }
+    if (item.isDirectory()) { if (!['story', 'click-dummy', 'search-consoles'].includes(item.name)) walk(filename); continue; }
     if (!item.name.endsWith('.md') || ['MANUAL-TASKS.md', 'PACKAGES.md'].includes(item.name)) continue;
     const content = fs.readFileSync(filename, 'utf8');
     if (!content.startsWith('---\n') || !/^description:/m.test(content)) throw new Error(`Missing front matter: ${filename}`);

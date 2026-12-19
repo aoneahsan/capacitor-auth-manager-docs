@@ -154,6 +154,17 @@ await auth.revokeAccess();
 await auth.deleteAccount(); // also clears local session + timers
 ```
 
+## The order of calls in an app
+
+1. **As the app loads:** `await auth.initialize(config)`. A saved session is back before the first route guard runs.
+2. **Before you enable the button:** `await auth.prepare(AuthProvider.GOOGLE)`.
+3. **On the click:** `auth.signIn(AuthProvider.GOOGLE)`, then hand the credential to Firebase or your server.
+4. **While the app is open:** one `onAuthStateChange` listener, or the hook or service of your framework.
+5. **On sign-out:** `auth.signOut()`, and end the Firebase or server session too. This package ends its own only.
+
+Only one sign-in or sign-out runs at a time. A second call made while `isLoading` is `true` throws
+`AuthErrorCode.OPERATION_NOT_ALLOWED`.
+
 ## Provider introspection
 
 ```typescript
@@ -182,5 +193,7 @@ dispose(): void
 
 ## Related
 
+- [Types and interfaces](/api/types)
+- [Errors and error codes](/api/errors)
 - [Quick start](/getting-started/quick-start)
 - [Providers overview](/providers/overview)

@@ -8,6 +8,10 @@ import { get } from 'node:https';
 import { join } from 'node:path';
 import { LICENSING_API, PRODUCT_SLUG, type Catalog } from './src/services/licensing/client';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
+import { PROJECT_PAGE, publisherGraph } from './src/data/publisher';
+import rehypeLinkRel from './plugins/rehype-link-rel';
+import sitePages from './plugins/site-pages';
+import packageJson from './package.json';
 
 // ---------------------------------------------------------------------------
 // Capacitor Auth Manager — Documentation site config
@@ -111,9 +115,7 @@ const config: Config = {
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
 
-  // SEO + AI-citability head tags. JSON-LD payloads (WebSite, Organization,
-  // SoftwareSourceCode) help Google Rich Results, Perplexity, ChatGPT, and
-  // Claude extract structured entity data when citing this documentation.
+  // The last tag names the author, Zaions and the package on every page: src/data/publisher.ts.
   headTags: [
     { tagName: 'meta', attributes: { name: 'yandex-verification', content: 'bfb02722189028cf' } },
     {
@@ -134,68 +136,7 @@ const config: Config = {
     {
       tagName: 'script',
       attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'Capacitor Auth Manager Documentation',
-        url: SITE_URL,
-        description:
-          'Documentation for capacitor-auth-manager, a Firebase-agnostic Google authentication library for Capacitor and the web — a drop-in alternative to @codetrix-studio/capacitor-google-auth. One auth.signIn(AuthProvider.GOOGLE) call returns Google credentials on web, iOS, and Android for React, Vue, Angular, and vanilla JS. Google is the enabled provider in 4.x; more providers are being added one at a time. Author: Ahsan Mahmood.',
-        inLanguage: 'en',
-        publisher: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-          email: 'aoneahsan@gmail.com',
-          sameAs: [
-            'https://linkedin.com/in/aoneahsan',
-            'https://github.com/aoneahsan',
-            'https://www.npmjs.com/~aoneahsan',
-          ],
-        },
-        license: 'https://opensource.org/licenses/MIT',
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareSourceCode',
-        name: 'capacitor-auth-manager',
-        codeRepository: REPO_URL,
-        programmingLanguage: 'TypeScript',
-        runtimePlatform: 'Web, Android, iOS',
-        url: NPM_URL,
-        sameAs: NPM_URL,
-        author: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-        },
-        description:
-          'Firebase-agnostic Google authentication for Capacitor and the web — a drop-in alternative to @codetrix-studio/capacitor-google-auth. One API across web, iOS, Android, React, Vue, Angular, and vanilla JS. Google is enabled in 4.x; more providers are added one at a time. MIT-licensed.',
-        license: 'https://opensource.org/licenses/MIT',
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Ahsan Mahmood',
-        alternateName: 'aoneahsan',
-        url: 'https://aoneahsan.com',
-        email: 'aoneahsan@gmail.com',
-        sameAs: [
-          'https://linkedin.com/in/aoneahsan',
-          'https://github.com/aoneahsan',
-          'https://www.npmjs.com/~aoneahsan',
-          'https://aoneahsan.com',
-        ],
-        founder: { '@type': 'Person', name: 'Ahsan Mahmood' },
-      }),
+      innerHTML: JSON.stringify(publisherGraph(SITE_URL, packageJson.documentedPackageVersion)),
     },
   ],
 
@@ -213,7 +154,7 @@ const config: Config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
-  plugins: [whiteLabelCatalog],
+  plugins: [whiteLabelCatalog, sitePages],
 
   presets: [
     [
@@ -234,14 +175,17 @@ const config: Config = {
             'PACKAGES.md',
             'story/**',
             'click-dummy/**',
+            'search-consoles/**',
           ],
           routeBasePath: '/',
+          rehypePlugins: [rehypeLinkRel],
           editUrl: `${DOCS_REPO_URL}/edit/main/`,
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
           breadcrumbs: true,
         },
         blog: false,
+        pages: { rehypePlugins: [rehypeLinkRel] },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -256,7 +200,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/social-card.svg',
+    image: 'img/social-card.png',
     metadata: [
       {
         name: 'description',
@@ -343,6 +287,8 @@ const config: Config = {
             { label: 'Installation', to: '/getting-started/installation' },
             { label: 'Quick Start', to: '/getting-started/quick-start' },
             { label: 'API Reference', to: '/api/auth-singleton' },
+            { label: 'Releases and updates', to: '/feed' },
+            { label: 'All pages', to: '/sitemap' },
           ],
         },
         {
@@ -359,10 +305,12 @@ const config: Config = {
         {
           title: 'Built by Ahsan Mahmood',
           items: [
+            { label: 'The Capacitor Auth Manager project page', href: PROJECT_PAGE },
             { label: 'aoneahsan.com', href: 'https://aoneahsan.com' },
-            { label: 'LinkedIn', href: 'https://linkedin.com/in/aoneahsan' },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aoneahsan/' },
             { label: 'GitHub', href: 'https://github.com/aoneahsan' },
             { label: 'npm packages', href: 'https://www.npmjs.com/~aoneahsan' },
+            { label: 'More from Zaions', to: '/ecosystem' },
           ],
         },
       ],

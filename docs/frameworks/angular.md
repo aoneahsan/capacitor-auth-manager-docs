@@ -130,8 +130,40 @@ const routes: Routes = [
 
 `AuthService` surfaces the same account-management operations as the singleton — `linkAccount`, `unlinkAccount`, `revokeAccess`, `getIdToken`, `updateProfile`, and `deleteAccount` — each as an observable that delegates to the active provider and errors with `AuthErrorCode.OPERATION_NOT_ALLOWED` when unsupported.
 
+## What the guards do on a page reload
+
+`AuthGuard` looks at the sign-in state once and decides. It does not wait for a saved session to be read. On a reload
+of `/dashboard` that can mean a redirect to `/login` for somebody who is signed in. Initialize the service before the
+router starts, and pass the config so the call waits for the restore:
+
+```typescript
+import { inject, provideAppInitializer } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { AuthService } from 'capacitor-auth-manager/angular';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideAppInitializer(() =>
+      inject(AuthService).initialize({
+        providers: { google: { clientId: 'YOUR_WEB_OAUTH_CLIENT_ID' } },
+      }),
+    ),
+    provideRouter(routes),
+  ],
+});
+```
+
+This also covers standalone apps, which have no `AppModule` to put `AuthModule.forRoot()` in.
+
+- The login path and the home path are fixed at `/login` and `/`. If yours differ, write a small guard of your own over
+  `isAuthenticated$`.
+- `returnUrl` carries a leading slash from `canActivate`, and none from `canLoad`. Add it before you navigate back.
+
 ## Related
 
 - [Quick start](/getting-started/quick-start)
+- [Configuration](/getting-started/configuration)
+- [Errors and error codes](/api/errors)
 - [The auth singleton](/api/auth-singleton)
 - [Providers overview](/providers/overview)

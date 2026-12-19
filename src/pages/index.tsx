@@ -1,117 +1,106 @@
-import type { ReactNode } from 'react';
-import clsx from 'clsx';
+import type {ReactNode} from 'react';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import Heading from '@theme/Heading';
+import CodeBlock from '@theme/CodeBlock';
 
-import { PRIMARY_PLATFORM } from '@site/src/data/platforms';
+import {HOME_UPDATED, POPULAR_GUIDES, QUESTIONS, START_HERE} from '@site/src/data/home';
+import {PRIMARY_PLATFORM} from '@site/src/data/platforms';
 import styles from './index.module.css';
 
-type Feature = {
-  title: string;
-  body: string;
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: QUESTIONS.map(({question, answer}) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: {'@type': 'Answer', text: answer},
+  })),
 };
 
-const FEATURES: Feature[] = [
-  {
-    title: 'The same Google call everywhere',
-    body: 'auth.signIn(AuthProvider.GOOGLE) uses GoogleSignIn on iOS, GoogleSignIn with a Credential Manager fallback on Android, and Google Identity Services on the web. The result carries an ID token or access token for Firebase.',
-  },
-  {
-    title: 'Firebase-agnostic',
-    body: 'No firebase dependency is pulled in. You get a Google credential and feed it to Firebase yourself: signInWithCredential(getAuth(), GoogleAuthProvider.credential(result.credential.idToken ?? null, result.credential.accessToken ?? null)). Identical on web and native.',
-  },
-  {
-    title: 'A capacitor-google-auth alternative',
-    body: 'A drop-in alternative to @codetrix-studio/capacitor-google-auth that you own. Android tries GoogleSignIn first and Credential Manager if it fails; the ID token moves from result.authentication.idToken to result.credential.idToken.',
-  },
-  {
-    title: 'Framework-agnostic',
-    body: 'A core singleton (works like Zustand — no context providers) with first-class adapters for React hooks, Vue composables, an Angular service/module/guard, and plain vanilla JS.',
-  },
-  {
-    title: 'Google-first, growing',
-    body: 'Google is enabled on web, iOS, and Android in 4.x. Validate real sign-in with your app’s OAuth configuration before rollout. The other 14 providers are being re-enabled one at a time; until then they throw AuthErrorCode.PROVIDER_NOT_ENABLED.',
-  },
-  {
-    title: 'Typed results, explicit storage',
-    body: 'Every option, credential, result, and error code is typed. Default storage keeps profile metadata without token strings; Android credentials stay in memory. Web One-Tap returns an ID token and popup returns an access token.',
-  },
-];
+const FIRST_CALL = `import { auth, AuthProvider } from 'capacitor-auth-manager';
 
-function HomepageHeader(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
-  return (
-    <header className={clsx('hero', styles.heroBanner)}>
-      <div className="container">
-        <h1 className={styles.heroTitle}>{siteConfig.title}</h1>
-        <p className={styles.heroTagline}>{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link className="button button--primary button--lg" to="/getting-started/quick-start">
-            Quick Start — 5 min
-          </Link>
-          <Link className="button button--secondary button--lg" to="/getting-started/installation">
-            Installation
-          </Link>
-          <Link className="button button--outline button--lg" href={PRIMARY_PLATFORM.href}>
-            View on npm
-          </Link>
-        </div>
-        <p className={styles.also}>
-          <code>npm install capacitor-auth-manager</code>
-          <Link to="/apps">All apps →</Link>
-        </p>
-      </div>
-    </header>
-  );
-}
+await auth.initialize({
+  providers: {
+    [AuthProvider.GOOGLE]: {
+      clientId: 'YOUR_WEB_OAUTH_CLIENT_ID',
+      serverClientId: 'YOUR_WEB_OAUTH_CLIENT_ID', // Android
+      iosClientId: 'YOUR_IOS_OAUTH_CLIENT_ID',
+    },
+  },
+});
 
-function HomepageFeatures(): ReactNode {
-  return (
-    <section className={styles.featuresWrap}>
-      <div className="container">
-        <div className="row">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="col col--4" style={{ marginBottom: '1.5rem' }}>
-              <div className={styles.featureCard}>
-                <h3 className={styles.featureTitle}>{f.title}</h3>
-                <p className={styles.featureBody}>{f.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+const { user, credential } = await auth.signIn(AuthProvider.GOOGLE);`;
 
-function AuthorStrip(): ReactNode {
-  return (
-    <section className={styles.authorStrip}>
-      <div className="container">
-        <p>
-          Built and maintained by{' '}
-          <Link href="https://aoneahsan.com">Ahsan Mahmood</Link> —{' '}
-          <Link href="https://linkedin.com/in/aoneahsan">LinkedIn</Link> ·{' '}
-          <Link href="https://github.com/aoneahsan">GitHub</Link> ·{' '}
-          <Link href="https://www.npmjs.com/~aoneahsan">npm</Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
+/** The front page: what the package is, the first steps, the guides people open most, and the usual questions. */
 export default function Home(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
+  const updated = new Date(`${HOME_UPDATED}T00:00:00Z`).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
   return (
     <Layout
-      title={`${siteConfig.title} — Firebase-agnostic Google sign-in for web & Capacitor`}
-      description="Documentation for capacitor-auth-manager: Firebase-agnostic Google authentication for the web and Capacitor (iOS/Android) — a drop-in alternative to @codetrix-studio/capacitor-google-auth, with one auth.signIn(AuthProvider.GOOGLE) call on every platform. Works with React, Vue, Angular, and vanilla JS."
-    >
-      <HomepageHeader />
-      <main>
-        <HomepageFeatures />
-        <AuthorStrip />
+      title="Google sign-in for Capacitor and web"
+      description="Guides and API reference for capacitor-auth-manager: one Google sign-in call for the web, Android and iOS, with adapters for React, Vue and Angular. No Firebase dependency.">
+      <Head><script type="application/ld+json">{JSON.stringify(faq)}</script></Head>
+      <header className={styles.hero}>
+        <div className={`container ${styles.heroGrid}`}>
+          <div>
+            <Heading as="h1" className={styles.title}>Capacitor Auth Manager</Heading>
+            <p className={styles.tagline}>One Google sign-in call for your web app and its Android and iOS builds.</p>
+            <div className={styles.buttons}>
+              <Link className="button button--primary button--lg" to="/getting-started/quick-start">Quick start</Link>
+              <Link className="button button--secondary button--lg" to="/getting-started/installation">Install</Link>
+            </div>
+            <p className={styles.also}>
+              <Link href={PRIMARY_PLATFORM.href}>View on npm</Link>
+              <Link to="/apps">All apps</Link>
+            </p>
+          </div>
+          <div className={styles.code}><CodeBlock language="typescript">{FIRST_CALL}</CodeBlock></div>
+        </div>
+      </header>
+      <main className={`container ${styles.body}`}>
+        <section>
+          <Heading as="h2">What it does</Heading>
+          <p>
+            A Capacitor app meets Google in three different ways: Google Identity Services in a browser, GoogleSignIn on iOS,
+            and GoogleSignIn or Credential Manager on Android. <code>capacitor-auth-manager</code> puts one call in front of
+            them. Your code says <code>auth.signIn(AuthProvider.GOOGLE)</code> and gets the same shape back everywhere: a user
+            and a credential.
+          </p>
+          <p>
+            It stops there on purpose. It does not install Firebase, and it does not check a token's signature, because a
+            check in the browser proves nothing. You pass the token to Firebase or to your own server, which can check it.
+            It also keeps tokens out of storage: only the profile is saved between visits.
+          </p>
+          <p>
+            Google is the only provider switched on in version 4. Fourteen more are written and waiting, and each is turned on
+            after it has been tried on real devices. Their pages say "not yet available" at the top. If you need Apple or
+            Facebook sign-in this month, this package is not enough by itself.
+          </p>
+        </section>
+        <section>
+          <Heading as="h2">Start here</Heading>
+          <ol className={styles.steps}>
+            {START_HERE.map(({to, label, text}) => <li key={to}><Link to={to}>{label}</Link>. {text}</li>)}
+          </ol>
+        </section>
+        <section>
+          <Heading as="h2">Popular guides</Heading>
+          <ul className={styles.guides}>
+            {POPULAR_GUIDES.map(({to, label, text}) => <li key={to}><Link to={to}>{label}</Link>: {text}</li>)}
+          </ul>
+        </section>
+        <section>
+          <Heading as="h2">Questions people ask first</Heading>
+          {QUESTIONS.map(({question, answer}) => (
+            <div key={question}>
+              <Heading as="h3" className={styles.question}>{question}</Heading>
+              <p>{answer}</p>
+            </div>
+          ))}
+          <p>More answers are in the <Link to="/faq">FAQ</Link>, and every release is in the <Link to="/changelog">changelog</Link>.</p>
+        </section>
+        <p className={styles.updated}>Last updated <time dateTime={HOME_UPDATED}>{updated}</time>.</p>
       </main>
     </Layout>
   );

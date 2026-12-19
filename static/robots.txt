@@ -1,6 +1,6 @@
 # Capacitor Auth Manager Docs — robots.txt
 # Maintained by Ahsan Mahmood (https://aoneahsan.com)
-# Last updated: 2026-06-23
+# Last updated: 2026-12-20
 #
 # Public crawl policy for https://capacitor-auth-manager-docs.aoneahsan.com.
 # Every reputable search-engine and AI bot is allowed. Low-value scraper bots
@@ -135,3 +135,4 @@ Allow: /
 # --- Sitemap discovery ------------------------------------------------------
 
 Sitemap: https://capacitor-auth-manager-docs.aoneahsan.com/sitemap.xml
+Sitemap: https://capacitor-auth-manager-docs.aoneahsan.com/feed.xml
