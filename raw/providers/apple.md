@@ -54,9 +54,30 @@ From the `AppleAuthOptions` interface in `src/definitions.ts`:
 await auth.signIn('apple');
 ```
 
+## What the result will contain
+
+Apple tells an app less than Google does, so plan your user record around the gaps:
+
+| Field | With Apple |
+| --- | --- |
+| `user.uid` | The `sub` claim of the ID token |
+| `user.displayName` | Only when Apple's response carries a name, and otherwise `null`. Save it the first time you get one. |
+| `user.photoURL` | Always `null`. Apple sends no photo. |
+| `credential.idToken` | Present |
+| `credential.accessToken`, `credential.refreshToken` | Never present in the browser flow |
+
+`refreshToken()` throws `AuthErrorCode.OPERATION_NOT_ALLOWED` and asks for a new sign-in. `signOut()` clears your app's
+session only, since Apple's script has no sign-out call. The page must be on HTTPS; `localhost` is the one exception.
+
+## Until it is enabled
+
+The work left is registration, a native path on iOS, and a check on a real device. If your iOS app needs Apple sign-in
+today, use a plugin made for it beside this package, and keep Google here. Progress is in the
+[changelog](/changelog).
+
 ## Notes & caveats
 
-- The Sign in with Apple JS library must be loaded on the page (`window.AppleID`).
+- The provider loads the Sign in with Apple JS library from Apple's CDN if the page has not loaded it already. Allow `appleid.cdn-apple.com` in your content security policy.
 - `usePopup` defaults to `true`; with a popup blocked, the flow cannot complete.
 - The ID token's nonce and `exp` are validated client-side, but its signature is not. Re-validate the ID token on your server before trusting identity claims.
 
@@ -64,4 +85,5 @@ await auth.signIn('apple');
 
 - [Configuration](/getting-started/configuration)
 - [auth singleton API](/api/auth-singleton)
+- [Google, the provider you can use today](/providers/google)
 - [Providers overview](/providers/overview)

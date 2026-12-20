@@ -121,8 +121,37 @@ function GoogleButton() {
 
 `useAuth()` surfaces the same account-management methods as the singleton: `linkAccount`, `unlinkAccount`, `revokeAccess`, `getIdToken`, `updateProfile`, and `deleteAccount`. Each delegates to the active provider and throws `AuthErrorCode.OPERATION_NOT_ALLOWED` when that provider does not implement the operation.
 
+## Guard a route without a false redirect
+
+After a reload, the hooks start from a signed-out state. The saved session comes back a moment later, and
+`isLoading` stays `false` while that happens. A guard that only reads `useIsAuthenticated()` can therefore send a
+signed-in person to the login page. Wait for the restore before the first render:
+
+```tsx
+import { createRoot } from 'react-dom/client';
+import { auth, AuthProvider } from 'capacitor-auth-manager';
+
+// Passing the config here makes initialize() wait for the restore.
+await auth.initialize({
+  providers: { [AuthProvider.GOOGLE]: { clientId: 'YOUR_WEB_OAUTH_CLIENT_ID' } },
+});
+
+createRoot(document.getElementById('root')!).render(<App />);
+```
+
+Two more things worth knowing:
+
+- Every component that calls `useAuth()` gets its own `error`. A failure in the header button does not appear in the
+  login form.
+- The action functions keep the same identity between renders, so they are safe in a dependency array.
+
+If Firebase owns your session, guard on Firebase's `onAuthStateChanged` instead, as in the
+[integration guide](/integration/ai).
+
 ## Related
 
 - [Quick start](/getting-started/quick-start)
+- [Errors and error codes](/api/errors)
+- [Where the web session is kept](/platforms/web)
 - [The auth singleton](/api/auth-singleton)
 - [Providers overview](/providers/overview)

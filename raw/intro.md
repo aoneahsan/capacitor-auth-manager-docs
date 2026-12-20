@@ -18,7 +18,7 @@ Right now **Google is the enabled provider** (web + iOS + Android). The package 
 
 ## Why this exists
 
-For native Google sign-in in a Capacitor app you normally reach for `@codetrix-studio/capacitor-google-auth`. This package does the same job (native Google ID token → your Firebase `signInWithCredential`) but is **yours to maintain**, uses the modern **Android Credential Manager** and **GoogleSignIn** SDKs, keeps the **same call on every platform**, and stays **Firebase-agnostic** (no `firebase` dependency is pulled in).
+For native Google sign-in in a Capacitor app you normally reach for `@codetrix-studio/capacitor-google-auth`. This package does the same job (native Google ID token → your Firebase `signInWithCredential`) but uses the modern **Android Credential Manager** and **GoogleSignIn** SDKs, keeps the **same call on every platform**, and stays **Firebase-agnostic** (no `firebase` dependency is pulled in).
 
 ## What it gives you
 

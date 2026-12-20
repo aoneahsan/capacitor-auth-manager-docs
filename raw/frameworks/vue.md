@@ -98,8 +98,37 @@ configure({ providers: { google: { clientId: 'YOUR_CLIENT_ID' } } });
 
 `useAuth()` surfaces the same account-management methods as the singleton: `linkAccount`, `unlinkAccount`, `revokeAccess`, `getIdToken`, `updateProfile`, and `deleteAccount`. Each delegates to the active provider and throws `AuthErrorCode.OPERATION_NOT_ALLOWED` when the provider does not implement it.
 
+## Outside a component
+
+The composables clean up in `onUnmounted`, so call them inside `setup`. In a router guard or a Pinia store, use the
+`auth` singleton itself. This guard waits for the saved session before it decides:
+
+```typescript
+import { createRouter, createWebHistory } from 'vue-router';
+import { auth, AuthProvider } from 'capacitor-auth-manager';
+
+const ready = auth.initialize({
+  providers: { [AuthProvider.GOOGLE]: { clientId: 'YOUR_WEB_OAUTH_CLIENT_ID' } },
+});
+
+const router = createRouter({ history: createWebHistory(), routes });
+
+router.beforeEach(async (to) => {
+  await ready;
+  if (to.meta.requiresAuth && !auth.isAuthenticated()) {
+    return { path: '/login', query: { next: to.fullPath } };
+  }
+});
+```
+
+Without the `await`, a page reload on a protected route sees a signed-out state, because the saved session is still
+being read. In a template, remember that `user`, `error` and the rest are read-only refs: you change them by calling an
+action, never by assigning to them.
+
 ## Related
 
 - [Quick start](/getting-started/quick-start)
+- [Configuration](/getting-started/configuration)
+- [Errors and error codes](/api/errors)
 - [The auth singleton](/api/auth-singleton)
 - [Providers overview](/providers/overview)

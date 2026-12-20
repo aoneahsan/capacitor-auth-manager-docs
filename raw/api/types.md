@@ -112,7 +112,7 @@ The object form accepted by `auth.signIn`.
 
 ## `ProviderOptions`
 
-A union of every provider's option interface — `GoogleAuthOptions`, `AppleAuthOptions`, `MicrosoftAuthOptions`, `FacebookAuthOptions`, `GitHubAuthOptions`, `SlackAuthOptions`, `LinkedInAuthOptions`, `FirebaseAuthOptions`, `EmailMagicLinkOptions`, `SmsAuthOptions`, `EmailPasswordOptions`, `PhonePasswordOptions`, `UsernamePasswordOptions`, `EmailCodeOptions`, and `BiometricAuthOptions`. Each provider page documents its own fields.
+A union of every provider's option interface — [`GoogleAuthOptions`](/providers/google), [`AppleAuthOptions`](/providers/apple), [`MicrosoftAuthOptions`](/providers/microsoft), [`FacebookAuthOptions`](/providers/facebook), [`GitHubAuthOptions`](/providers/github), [`SlackAuthOptions`](/providers/slack), [`LinkedInAuthOptions`](/providers/linkedin), [`FirebaseAuthOptions`](/providers/firebase), [`EmailMagicLinkOptions`](/providers/magic-link), [`SmsAuthOptions`](/providers/sms), [`EmailPasswordOptions`](/providers/email-password), [`PhonePasswordOptions`](/providers/phone-password), [`UsernamePasswordOptions`](/providers/username-password), [`EmailCodeOptions`](/providers/email-code), and [`BiometricAuthOptions`](/providers/biometric). Each provider page documents its own fields.
 
 ## `GoogleWebFlow` and `GoogleAndroidFlow`
 
@@ -130,6 +130,29 @@ String enum of provider ids: `GOOGLE`, `APPLE`, `MICROSOFT`, `FACEBOOK`, `GITHUB
 
 In 4.x only `AuthProvider.GOOGLE` is **enabled**. The other members exist in the enum, but signing in with them throws `AuthErrorCode.PROVIDER_NOT_ENABLED` until each provider is re-enabled. See the [provider overview](/providers/overview).
 
+## Fields that are often empty
+
+Most fields are optional in the types because a provider may not send them. With Google:
+
+| You read | It is empty when |
+|---|---|
+| `credential.idToken` | Sign-in went through the web popup |
+| `credential.accessToken` | Sign-in went through One-Tap or Google's rendered button |
+| `credential.refreshToken` | Always, in a browser |
+| `user.phoneNumber` | Google doesn't return one here |
+| `AuthState` tokens | Always. State never carries tokens; read them from the `AuthResult` or with `getIdToken()`. |
+
+So a helper for Firebase has to accept either token:
+
+```typescript
+import type { AuthResult } from 'capacitor-auth-manager';
+import { GoogleAuthProvider } from 'firebase/auth';
+
+export function toFirebaseCredential({ credential }: AuthResult) {
+  return GoogleAuthProvider.credential(credential.idToken ?? null, credential.accessToken ?? null);
+}
+```
+
 ## `AuthPersistence`
 
 ```typescript
@@ -140,5 +163,7 @@ The config accepts the literals `'local' | 'session' | 'memory'`; `'memory'` map
 
 ## Related
 
+- [The auth singleton](/api/auth-singleton)
+- [Google provider](/providers/google)
 - [Quick start](/getting-started/quick-start)
 - [Providers overview](/providers/overview)

@@ -104,7 +104,25 @@ try {
 }
 ```
 
+## The ones you will meet with Google
+
+| Code | What happened | What to do |
+|---|---|---|
+| `auth/user-cancelled`, `auth/popup-closed-by-user` | The person changed their mind | Say nothing and leave the button where it is |
+| `auth/popup-blocked` | The browser refused the window, or One-Tap was suppressed | Ask for one more click, and start `signIn` directly in that click |
+| `auth/missing-configuration` | `signIn` ran before the provider was configured | Move `auth.configure()` to your entry module |
+| `auth/provider-not-enabled` | The id is not Google | Use `AuthProvider.GOOGLE`; see the [provider overview](/providers/overview) |
+| `auth/operation-not-allowed` | A second sign-in or sign-out began while the first was still running | Disable the button while `isLoading` is `true` |
+| `auth/network-error` | Google could not be reached | Offer a retry |
+
+## Reporting an error
+
+`error.toJSON()` is safe to send to your error tracker. Keys that look like tokens, secrets or passwords are replaced by
+`[redacted]` when the error is created, and nested objects are dropped. The message is passed through as it came, so
+don't add an address or a token to messages you throw yourself.
+
 ## Related
 
+- [Web platform: when nothing happens after a click](/platforms/web)
 - [Quick start](/getting-started/quick-start)
 - [Providers overview](/providers/overview)

@@ -45,6 +45,26 @@ auth.configure({
 | `logLevel` | `'debug' \| 'info' \| 'warn' \| 'error'` | `'info'` | Verbosity once logging is enabled. The shared logger also reads `VITE_LOG_LEVEL` / `LOG_LEVEL` at build time. |
 | `storage` | `StorageInterface` | `WebStorage` (localStorage) | A custom storage backend. See below. |
 
+## `configure` or `initialize`
+
+Both take the same object. The difference is whether you can wait:
+
+- `auth.configure(config)` returns at once and reads a saved session in the background. Use it when the first screen
+  looks the same signed in and signed out.
+- `await auth.initialize(config)` resolves after the saved session has been read. Use it when a route guard runs on the
+  first screen.
+
+Pass the config to `initialize`. In a browser the singleton initializes itself on first use, so a later
+`auth.initialize()` with no argument can return before your providers' session is restored.
+
+## Three setups
+
+| App | Settings |
+| --- | --- |
+| A web app where Firebase owns the session | `persistence: 'memory'`. This package then keeps nothing of its own between visits. |
+| A shared computer | `persistence: 'session'`, so closing the tab ends it |
+| A Capacitor app | `storage: new CapacitorPreferencesStorage()`, with `serverClientId` for Android and `iosClientId` for iOS |
+
 ## Persistence
 
 Tokens are not written through these storage adapters. `'local'` uses `localStorage` (survives reload and tab close), `'session'` uses `sessionStorage` (cleared when the tab closes), and `'memory'` keeps state in memory only. Changing persistence at runtime recreates the storage backend; a no-op re-`configure` does not discard in-memory state.
@@ -70,6 +90,7 @@ Each provider id under `providers` takes its own typed options interface. Today 
 
 ## Related
 
+- [Google provider options](/providers/google)
 - [Provider overview](/providers/overview)
 - [API reference — the auth singleton](/api/auth-singleton)
 - [Types reference](/api/types)

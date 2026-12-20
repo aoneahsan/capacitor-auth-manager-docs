@@ -14,7 +14,7 @@ import { auth, AuthProvider } from 'capacitor-auth-manager';
 
 auth.configure({ providers: { [AuthProvider.GOOGLE]: { clientId: 'YOUR_WEB_OAUTH_CLIENT_ID' } } });
 const result = await auth.signIn(AuthProvider.GOOGLE);
-const idToken = result.credential.idToken; // web returns an idToken (no accessToken)
+const { idToken, accessToken } = result.credential; // One-Tap fills idToken; the popup fills accessToken
 ```
 
 :::info Google-first (4.x)
@@ -28,7 +28,7 @@ Google is the only enabled provider. Other provider ids throw `AuthErrorCode.PRO
 | Mechanism | Google Identity Services (GIS): One-Tap / FedCM and Google's rendered button return an ID token, with an OAuth2 popup fallback |
 | Backend required? | No. None of the three flows needs a client secret. |
 | Returns | One-Tap and the rendered button: `idToken`. Popup: `accessToken` (+ the Google profile). Never both from one call. |
-| Firebase handoff | `signInWithCredential(getAuth(), GoogleAuthProvider.credential(idToken ?? null, accessToken))` |
+| Firebase handoff | `signInWithCredential(getAuth(), GoogleAuthProvider.credential(idToken ?? null, accessToken ?? null))` |
 
 ### Which flow runs — `webFlow`
 
@@ -58,11 +58,31 @@ The library validates an OIDC `nonce` and the ID token's `exp` claim, but it doe
 
 On the web, the session is stored in `localStorage` by default (configurable to `sessionStorage` or in-memory via the `persistence` option). `localStorage` is readable by any script on the origin, so it is exposed to XSS. Stored profiles are UI metadata, not a verified authorization session. Tokens stay in memory; Firebase owns the application session. Biometric authentication is disabled. See [Storage](/api/storage) for backends and the security trade-offs.
 
+## Which flow to choose
+
+- **Your backend checks the ID token:** use `'button'` or `'one-tap'`. The popup never returns an ID token.
+- **You hand the result to Firebase:** keep `'auto'`. Firebase takes either token.
+- **You need one button that always opens something:** use `'popup'`, and expect an access token.
+- **You already show Google's own button:** use `'button'`, so a late One-Tap prompt can't finish the call.
+
+Call `auth.prepare(AuthProvider.GOOGLE)` while the page loads and enable your button when it resolves. Google's script
+is then ready before the click, and the browser still counts the popup as opened by the person.
+
+## When nothing happens after a click
+
+| You see | Usual cause |
+|---|---|
+| `POPUP_BLOCKED` | The call did not start in a click handler, or One-Tap was suppressed in `'one-tap'` mode |
+| An origin error in Google's window | The page's origin is missing from **Authorized JavaScript origins**. `http://localhost:5931` and `http://127.0.0.1:5931` are two origins. |
+| A signed-in person lands on the login page after a reload | The route guard ran before the saved session was read. Await `auth.initialize(config)` first. |
+
 ## Supported environments
 
 The library requires `@capacitor/core` `^9.0.0` even for a web-only import because its native bridge imports core. Framework adapters use optional peers: React `16.8`–`19`, Vue `^3`, and Angular `^22`. `@capacitor/preferences` `^9.0.0` is optional when using `CapacitorPreferencesStorage`.
 
 ## Related
 
+- [Errors and error codes](/api/errors)
+- [React](/frameworks/react), [Vue](/frameworks/vue) and [Angular](/frameworks/angular) route guards
 - [Installation](/getting-started/installation)
 - [Providers overview](/providers/overview)

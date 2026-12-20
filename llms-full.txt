@@ -198,6 +198,17 @@ await auth.revokeAccess();
 await auth.deleteAccount(); // also clears local session + timers
 ```
 
+## The order of calls in an app
+
+1. **As the app loads:** `await auth.initialize(config)`. A saved session is back before the first route guard runs.
+2. **Before you enable the button:** `await auth.prepare(AuthProvider.GOOGLE)`.
+3. **On the click:** `auth.signIn(AuthProvider.GOOGLE)`, then hand the credential to Firebase or your server.
+4. **While the app is open:** one `onAuthStateChange` listener, or the hook or service of your framework.
+5. **On sign-out:** `auth.signOut()`, and end the Firebase or server session too. This package ends its own only.
+
+Only one sign-in or sign-out runs at a time. A second call made while `isLoading` is `true` throws
+`AuthErrorCode.OPERATION_NOT_ALLOWED`.
+
 ## Provider introspection
 
 ```typescript
@@ -226,6 +237,9 @@ dispose(): void
 
 ## Related
 
+- [Using it without a framework](/frameworks/vanilla-js)
+- [Types and interfaces](/api/types)
+- [Errors and error codes](/api/errors)
 - [Quick start](/getting-started/quick-start)
 - [Providers overview](/providers/overview)
 
@@ -338,8 +352,26 @@ try {
 }
 ```
 
+## The ones you will meet with Google
+
+| Code | What happened | What to do |
+|---|---|---|
+| `auth/user-cancelled`, `auth/popup-closed-by-user` | The person changed their mind | Say nothing and leave the button where it is |
+| `auth/popup-blocked` | The browser refused the window, or One-Tap was suppressed | Ask for one more click, and start `signIn` directly in that click |
+| `auth/missing-configuration` | `signIn` ran before the provider was configured | Move `auth.configure()` to your entry module |
+| `auth/provider-not-enabled` | The id is not Google | Use `AuthProvider.GOOGLE`; see the [provider overview](/providers/overview) |
+| `auth/operation-not-allowed` | A second sign-in or sign-out began while the first was still running | Disable the button while `isLoading` is `true` |
+| `auth/network-error` | Google could not be reached | Offer a retry |
+
+## Reporting an error
+
+`error.toJSON()` is safe to send to your error tracker. Keys that look like tokens, secrets or passwords are replaced by
+`[redacted]` when the error is created, and nested objects are dropped. The message is passed through as it came, so
+don't add an address or a token to messages you throw yourself.
+
 ## Related
 
+- [Web platform: when nothing happens after a click](/platforms/web)
 - [Quick start](/getting-started/quick-start)
 - [Providers overview](/providers/overview)
 
@@ -590,7 +622,7 @@ The object form accepted by `auth.signIn`.
 
 ## `ProviderOptions`
 
-A union of every provider's option interface — `GoogleAuthOptions`, `AppleAuthOptions`, `MicrosoftAuthOptions`, `FacebookAuthOptions`, `GitHubAuthOptions`, `SlackAuthOptions`, `LinkedInAuthOptions`, `FirebaseAuthOptions`, `EmailMagicLinkOptions`, `SmsAuthOptions`, `EmailPasswordOptions`, `PhonePasswordOptions`, `UsernamePasswordOptions`, `EmailCodeOptions`, and `BiometricAuthOptions`. Each provider page documents its own fields.
+A union of every provider's option interface — [`GoogleAuthOptions`](/providers/google), [`AppleAuthOptions`](/providers/apple), [`MicrosoftAuthOptions`](/providers/microsoft), [`FacebookAuthOptions`](/providers/facebook), [`GitHubAuthOptions`](/providers/github), [`SlackAuthOptions`](/providers/slack), [`LinkedInAuthOptions`](/providers/linkedin), [`FirebaseAuthOptions`](/providers/firebase), [`EmailMagicLinkOptions`](/providers/magic-link), [`SmsAuthOptions`](/providers/sms), [`EmailPasswordOptions`](/providers/email-password), [`PhonePasswordOptions`](/providers/phone-password), [`UsernamePasswordOptions`](/providers/username-password), [`EmailCodeOptions`](/providers/email-code), and [`BiometricAuthOptions`](/providers/biometric). Each provider page documents its own fields.
 
 ## `GoogleWebFlow` and `GoogleAndroidFlow`
 
@@ -608,6 +640,29 @@ String enum of provider ids: `GOOGLE`, `APPLE`, `MICROSOFT`, `FACEBOOK`, `GITHUB
 
 In 4.x only `AuthProvider.GOOGLE` is **enabled**. The other members exist in the enum, but signing in with them throws `AuthErrorCode.PROVIDER_NOT_ENABLED` until each provider is re-enabled. See the [provider overview](/providers/overview).
 
+## Fields that are often empty
+
+Most fields are optional in the types because a provider may not send them. With Google:
+
+| You read | It is empty when |
+|---|---|
+| `credential.idToken` | Sign-in went through the web popup |
+| `credential.accessToken` | Sign-in went through One-Tap or Google's rendered button |
+| `credential.refreshToken` | Always, in a browser |
+| `user.phoneNumber` | Google doesn't return one here |
+| `AuthState` tokens | Always. State never carries tokens; read them from the `AuthResult` or with `getIdToken()`. |
+
+So a helper for Firebase has to accept either token:
+
+```typescript
+import type { AuthResult } from 'capacitor-auth-manager';
+import { GoogleAuthProvider } from 'firebase/auth';
+
+export function toFirebaseCredential({ credential }: AuthResult) {
+  return GoogleAuthProvider.credential(credential.idToken ?? null, credential.accessToken ?? null);
+}
+```
+
 ## `AuthPersistence`
 
 ```typescript
@@ -618,6 +673,8 @@ The config accepts the literals `'local' | 'session' | 'memory'`; `'memory'` map
 
 ## Related
 
+- [The auth singleton](/api/auth-singleton)
+- [Google provider](/providers/google)
 - [Quick start](/getting-started/quick-start)
 - [Providers overview](/providers/overview)
 
@@ -1093,7 +1150,7 @@ Yes. The same `auth.signIn(AuthProvider.GOOGLE)` call dispatches to Google Ident
 
 With the default `webFlow: 'auto'` the package falls back to Google's OAuth2 popup, which works from any click
 handler and returns an `accessToken` instead of an `idToken`. Firebase accepts both:
-`GoogleAuthProvider.credential(idToken ?? null, accessToken)`. Use `webFlow: 'popup'` to skip One-Tap entirely.
+`GoogleAuthProvider.credential(idToken ?? null, accessToken ?? null)`. Use `webFlow: 'popup'` to skip One-Tap entirely.
 
 ## Can I import the package in Node, SSR or a test runner?
 
@@ -1103,7 +1160,7 @@ still needs a browser or a device.
 
 ## Which frameworks are supported?
 
-React (`16.8`–`19`), Vue (`^3`), Angular (through `^21`), and vanilla JavaScript. Each has a dedicated entry point. See the [framework guides](/frameworks/react).
+React (`16.8`–`19`), Vue (`^3`), Angular (`^22`), and vanilla JavaScript. Each has a dedicated entry point. See the [framework guides](/frameworks/react).
 
 ## How do I change log verbosity?
 
@@ -1254,9 +1311,41 @@ const routes: Routes = [
 
 `AuthService` surfaces the same account-management operations as the singleton — `linkAccount`, `unlinkAccount`, `revokeAccess`, `getIdToken`, `updateProfile`, and `deleteAccount` — each as an observable that delegates to the active provider and errors with `AuthErrorCode.OPERATION_NOT_ALLOWED` when unsupported.
 
+## What the guards do on a page reload
+
+`AuthGuard` looks at the sign-in state once and decides. It does not wait for a saved session to be read. On a reload
+of `/dashboard` that can mean a redirect to `/login` for somebody who is signed in. Initialize the service before the
+router starts, and pass the config so the call waits for the restore:
+
+```typescript
+import { inject, provideAppInitializer } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { AuthService } from 'capacitor-auth-manager/angular';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideAppInitializer(() =>
+      inject(AuthService).initialize({
+        providers: { google: { clientId: 'YOUR_WEB_OAUTH_CLIENT_ID' } },
+      }),
+    ),
+    provideRouter(routes),
+  ],
+});
+```
+
+This also covers standalone apps, which have no `AppModule` to put `AuthModule.forRoot()` in.
+
+- The login path and the home path are fixed at `/login` and `/`. If yours differ, write a small guard of your own over
+  `isAuthenticated$`.
+- `returnUrl` carries a leading slash from `canActivate`, and none from `canLoad`. Add it before you navigate back.
+
 ## Related
 
 - [Quick start](/getting-started/quick-start)
+- [Configuration](/getting-started/configuration)
+- [Errors and error codes](/api/errors)
 - [The auth singleton](/api/auth-singleton)
 - [Providers overview](/providers/overview)
 
@@ -1386,9 +1475,38 @@ function GoogleButton() {
 
 `useAuth()` surfaces the same account-management methods as the singleton: `linkAccount`, `unlinkAccount`, `revokeAccess`, `getIdToken`, `updateProfile`, and `deleteAccount`. Each delegates to the active provider and throws `AuthErrorCode.OPERATION_NOT_ALLOWED` when that provider does not implement the operation.
 
+## Guard a route without a false redirect
+
+After a reload, the hooks start from a signed-out state. The saved session comes back a moment later, and
+`isLoading` stays `false` while that happens. A guard that only reads `useIsAuthenticated()` can therefore send a
+signed-in person to the login page. Wait for the restore before the first render:
+
+```tsx
+import { createRoot } from 'react-dom/client';
+import { auth, AuthProvider } from 'capacitor-auth-manager';
+
+// Passing the config here makes initialize() wait for the restore.
+await auth.initialize({
+  providers: { [AuthProvider.GOOGLE]: { clientId: 'YOUR_WEB_OAUTH_CLIENT_ID' } },
+});
+
+createRoot(document.getElementById('root')!).render(<App />);
+```
+
+Two more things worth knowing:
+
+- Every component that calls `useAuth()` gets its own `error`. A failure in the header button does not appear in the
+  login form.
+- The action functions keep the same identity between renders, so they are safe in a dependency array.
+
+If Firebase owns your session, guard on Firebase's `onAuthStateChanged` instead, as in the
+[integration guide](/integration/ai).
+
 ## Related
 
 - [Quick start](/getting-started/quick-start)
+- [Errors and error codes](/api/errors)
+- [Where the web session is kept](/platforms/web)
 - [The auth singleton](/api/auth-singleton)
 - [Providers overview](/providers/overview)
 
@@ -1612,9 +1730,38 @@ configure({ providers: { google: { clientId: 'YOUR_CLIENT_ID' } } });
 
 `useAuth()` surfaces the same account-management methods as the singleton: `linkAccount`, `unlinkAccount`, `revokeAccess`, `getIdToken`, `updateProfile`, and `deleteAccount`. Each delegates to the active provider and throws `AuthErrorCode.OPERATION_NOT_ALLOWED` when the provider does not implement it.
 
+## Outside a component
+
+The composables clean up in `onUnmounted`, so call them inside `setup`. In a router guard or a Pinia store, use the
+`auth` singleton itself. This guard waits for the saved session before it decides:
+
+```typescript
+import { createRouter, createWebHistory } from 'vue-router';
+import { auth, AuthProvider } from 'capacitor-auth-manager';
+
+const ready = auth.initialize({
+  providers: { [AuthProvider.GOOGLE]: { clientId: 'YOUR_WEB_OAUTH_CLIENT_ID' } },
+});
+
+const router = createRouter({ history: createWebHistory(), routes });
+
+router.beforeEach(async (to) => {
+  await ready;
+  if (to.meta.requiresAuth && !auth.isAuthenticated()) {
+    return { path: '/login', query: { next: to.fullPath } };
+  }
+});
+```
+
+Without the `await`, a page reload on a protected route sees a signed-out state, because the saved session is still
+being read. In a template, remember that `user`, `error` and the rest are read-only refs: you change them by calling an
+action, never by assigning to them.
+
 ## Related
 
 - [Quick start](/getting-started/quick-start)
+- [Configuration](/getting-started/configuration)
+- [Errors and error codes](/api/errors)
 - [The auth singleton](/api/auth-singleton)
 - [Providers overview](/providers/overview)
 
@@ -1668,6 +1815,26 @@ auth.configure({
 | `logLevel` | `'debug' \| 'info' \| 'warn' \| 'error'` | `'info'` | Verbosity once logging is enabled. The shared logger also reads `VITE_LOG_LEVEL` / `LOG_LEVEL` at build time. |
 | `storage` | `StorageInterface` | `WebStorage` (localStorage) | A custom storage backend. See below. |
 
+## `configure` or `initialize`
+
+Both take the same object. The difference is whether you can wait:
+
+- `auth.configure(config)` returns at once and reads a saved session in the background. Use it when the first screen
+  looks the same signed in and signed out.
+- `await auth.initialize(config)` resolves after the saved session has been read. Use it when a route guard runs on the
+  first screen.
+
+Pass the config to `initialize`. In a browser the singleton initializes itself on first use, so a later
+`auth.initialize()` with no argument can return before your providers' session is restored.
+
+## Three setups
+
+| App | Settings |
+| --- | --- |
+| A web app where Firebase owns the session | `persistence: 'memory'`. This package then keeps nothing of its own between visits. |
+| A shared computer | `persistence: 'session'`, so closing the tab ends it |
+| A Capacitor app | `storage: new CapacitorPreferencesStorage()`, with `serverClientId` for Android and `iosClientId` for iOS |
+
 ## Persistence
 
 Tokens are not written through these storage adapters. `'local'` uses `localStorage` (survives reload and tab close), `'session'` uses `sessionStorage` (cleared when the tab closes), and `'memory'` keeps state in memory only. Changing persistence at runtime recreates the storage backend; a no-op re-`configure` does not discard in-memory state.
@@ -1693,6 +1860,7 @@ Each provider id under `providers` takes its own typed options interface. Today 
 
 ## Related
 
+- [Google provider options](/providers/google)
 - [Provider overview](/providers/overview)
 - [API reference — the auth singleton](/api/auth-singleton)
 - [Types reference](/api/types)
@@ -2095,7 +2263,7 @@ Right now **Google is the enabled provider** (web + iOS + Android). The package 
 
 ## Why this exists
 
-For native Google sign-in in a Capacitor app you normally reach for `@codetrix-studio/capacitor-google-auth`. This package does the same job (native Google ID token → your Firebase `signInWithCredential`) but is **yours to maintain**, uses the modern **Android Credential Manager** and **GoogleSignIn** SDKs, keeps the **same call on every platform**, and stays **Firebase-agnostic** (no `firebase` dependency is pulled in).
+For native Google sign-in in a Capacitor app you normally reach for `@codetrix-studio/capacitor-google-auth`. This package does the same job (native Google ID token → your Firebase `signInWithCredential`) but uses the modern **Android Credential Manager** and **GoogleSignIn** SDKs, keeps the **same call on every platform**, and stays **Firebase-agnostic** (no `firebase` dependency is pulled in).
 
 ## What it gives you
 
@@ -2505,7 +2673,7 @@ import { auth, AuthProvider } from 'capacitor-auth-manager';
 
 auth.configure({ providers: { [AuthProvider.GOOGLE]: { clientId: 'YOUR_WEB_OAUTH_CLIENT_ID' } } });
 const result = await auth.signIn(AuthProvider.GOOGLE);
-const idToken = result.credential.idToken; // web returns an idToken (no accessToken)
+const { idToken, accessToken } = result.credential; // One-Tap fills idToken; the popup fills accessToken
 ```
 
 :::info Google-first (4.x)
@@ -2519,7 +2687,7 @@ Google is the only enabled provider. Other provider ids throw `AuthErrorCode.PRO
 | Mechanism | Google Identity Services (GIS): One-Tap / FedCM and Google's rendered button return an ID token, with an OAuth2 popup fallback |
 | Backend required? | No. None of the three flows needs a client secret. |
 | Returns | One-Tap and the rendered button: `idToken`. Popup: `accessToken` (+ the Google profile). Never both from one call. |
-| Firebase handoff | `signInWithCredential(getAuth(), GoogleAuthProvider.credential(idToken ?? null, accessToken))` |
+| Firebase handoff | `signInWithCredential(getAuth(), GoogleAuthProvider.credential(idToken ?? null, accessToken ?? null))` |
 
 ### Which flow runs — `webFlow`
 
@@ -2549,12 +2717,32 @@ The library validates an OIDC `nonce` and the ID token's `exp` claim, but it doe
 
 On the web, the session is stored in `localStorage` by default (configurable to `sessionStorage` or in-memory via the `persistence` option). `localStorage` is readable by any script on the origin, so it is exposed to XSS. Stored profiles are UI metadata, not a verified authorization session. Tokens stay in memory; Firebase owns the application session. Biometric authentication is disabled. See [Storage](/api/storage) for backends and the security trade-offs.
 
+## Which flow to choose
+
+- **Your backend checks the ID token:** use `'button'` or `'one-tap'`. The popup never returns an ID token.
+- **You hand the result to Firebase:** keep `'auto'`. Firebase takes either token.
+- **You need one button that always opens something:** use `'popup'`, and expect an access token.
+- **You already show Google's own button:** use `'button'`, so a late One-Tap prompt can't finish the call.
+
+Call `auth.prepare(AuthProvider.GOOGLE)` while the page loads and enable your button when it resolves. Google's script
+is then ready before the click, and the browser still counts the popup as opened by the person.
+
+## When nothing happens after a click
+
+| You see | Usual cause |
+|---|---|
+| `POPUP_BLOCKED` | The call did not start in a click handler, or One-Tap was suppressed in `'one-tap'` mode |
+| An origin error in Google's window | The page's origin is missing from **Authorized JavaScript origins**. `http://localhost:5931` and `http://127.0.0.1:5931` are two origins. |
+| A signed-in person lands on the login page after a reload | The route guard ran before the saved session was read. Await `auth.initialize(config)` first. |
+
 ## Supported environments
 
 The library requires `@capacitor/core` `^9.0.0` even for a web-only import because its native bridge imports core. Framework adapters use optional peers: React `16.8`–`19`, Vue `^3`, and Angular `^22`. `@capacitor/preferences` `^9.0.0` is optional when using `CapacitorPreferencesStorage`.
 
 ## Related
 
+- [Errors and error codes](/api/errors)
+- [React](/frameworks/react), [Vue](/frameworks/vue) and [Angular](/frameworks/angular) route guards
 - [Installation](/getting-started/installation)
 - [Providers overview](/providers/overview)
 
@@ -2617,9 +2805,30 @@ From the `AppleAuthOptions` interface in `src/definitions.ts`:
 await auth.signIn('apple');
 ```
 
+## What the result will contain
+
+Apple tells an app less than Google does, so plan your user record around the gaps:
+
+| Field | With Apple |
+| --- | --- |
+| `user.uid` | The `sub` claim of the ID token |
+| `user.displayName` | Only when Apple's response carries a name, and otherwise `null`. Save it the first time you get one. |
+| `user.photoURL` | Always `null`. Apple sends no photo. |
+| `credential.idToken` | Present |
+| `credential.accessToken`, `credential.refreshToken` | Never present in the browser flow |
+
+`refreshToken()` throws `AuthErrorCode.OPERATION_NOT_ALLOWED` and asks for a new sign-in. `signOut()` clears your app's
+session only, since Apple's script has no sign-out call. The page must be on HTTPS; `localhost` is the one exception.
+
+## Until it is enabled
+
+The work left is registration, a native path on iOS, and a check on a real device. If your iOS app needs Apple sign-in
+today, use a plugin made for it beside this package, and keep Google here. Progress is in the
+[changelog](/changelog).
+
 ## Notes & caveats
 
-- The Sign in with Apple JS library must be loaded on the page (`window.AppleID`).
+- The provider loads the Sign in with Apple JS library from Apple's CDN if the page has not loaded it already. Allow `appleid.cdn-apple.com` in your content security policy.
 - `usePopup` defaults to `true`; with a popup blocked, the flow cannot complete.
 - The ID token's nonce and `exp` are validated client-side, but its signature is not. Re-validate the ID token on your server before trusting identity claims.
 
@@ -2627,6 +2836,7 @@ await auth.signIn('apple');
 
 - [Configuration](/getting-started/configuration)
 - [auth singleton API](/api/auth-singleton)
+- [Google, the provider you can use today](/providers/google)
 - [Providers overview](/providers/overview)
 
 
@@ -2934,6 +3144,23 @@ From the `FacebookAuthOptions` interface in `src/definitions.ts`:
 await auth.signIn('facebook');
 ```
 
+## What to check in the result
+
+- **`emailVerified` means "there is an email".** The provider sets it to `true` whenever Facebook returns an address.
+  Don't treat it as proof that the person owns the address.
+- **`credential.idToken` is not an ID token.** It holds Facebook's signed request, which is a different format. Send
+  the access token to your server and check it there.
+- **There is no refresh token.** `refreshToken()` asks Facebook for the current login status. If that has ended, the
+  login window opens again, so call it from a click.
+- **`revokeAccess()` removes your app's permissions** from the person's Facebook account and then clears the session.
+  `signOut()` also signs them out of the Facebook session the SDK knows about.
+
+## Until it is enabled
+
+The Facebook SDK script has no failure path yet. If a content blocker stops `connect.facebook.net`, initialization does
+not finish. That has to be fixed before the provider is switched on. The [provider overview](/providers/overview) shows
+what is live.
+
 ## Notes & caveats
 
 - The provider loads and initializes the Facebook JS SDK itself; the login depends on Facebook's SDK being reachable.
@@ -2944,6 +3171,8 @@ await auth.signIn('facebook');
 
 - [Configuration](/getting-started/configuration)
 - [auth singleton API](/api/auth-singleton)
+- [Google, the provider you can use today](/providers/google)
+- [Errors and error codes](/api/errors)
 - [Providers overview](/providers/overview)
 
 
@@ -3349,6 +3578,12 @@ From the `LinkedInAuthOptions` interface in `src/definitions.ts`:
 await auth.signIn('linkedin');
 ```
 
+## How long a session lasts
+
+LinkedIn's access token is a long one, about 60 days, and a web app usually gets no refresh token with it. When it runs
+out, `refreshToken()` fails with "No refresh token available" and the person signs in again. The profile holds an id, a
+name, a photo, an email and whether LinkedIn has verified that email. It has no job title and no connections.
+
 ## Notes & caveats
 
 - The flow uses S256 PKCE (`code_challenge_method=S256`) generated by the library.
@@ -3675,7 +3910,9 @@ The Slack provider signs users in with a manual OAuth authorization-code flow pr
 
 ## When you need a backend
 
-A backend is optional. The PKCE-protected code flow can complete in the browser. If your Slack app configuration requires a client secret for the token exchange, keep that secret on a server — do not embed `clientSecret` in the browser bundle.
+Plan for one. The flow opens Slack in a window and receives an authorization code, and the provider's own setup notes say
+that a backend service should exchange that code for a token. Keep your app's client secret there. The provider never reads
+`clientSecret`, so there is no reason to put it in the browser bundle.
 
 ## Configuration
 
@@ -3713,6 +3950,23 @@ From the `SlackAuthOptions` interface in `src/definitions.ts`:
 ```typescript
 await auth.signIn('slack');
 ```
+
+## One workspace or many
+
+Leave `teamId` out and a person can sign in from any Slack workspace they belong to. Set it, and Slack's authorization
+page opens for that workspace. The value comes from the browser, so it is a convenience and not a lock: check the
+workspace on your server before you let somebody in.
+
+The profile has the person's Slack id as `uid`, their name, photo and email, and whether Slack has verified the email.
+Slack usually issues no refresh token to a web app. `refreshToken()` then fails with "No refresh token available", and
+the person signs in again. `linkAccount()` and `unlinkAccount()` throw `AuthErrorCode.OPERATION_NOT_ALLOWED`.
+
+## The window and its redirect page
+
+The provider looks at the window once a second and reads the code when it reaches `redirectUri`. Two things follow:
+
+- `redirectUri` must be on the same origin as your app, or the browser hides the address from it.
+- Call `signIn` straight from a click, or the browser blocks the window.
 
 ## Notes & caveats
 
