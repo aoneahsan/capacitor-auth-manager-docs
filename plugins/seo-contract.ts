@@ -79,12 +79,12 @@ function htmlFiles(dir: string): string[] {
 }
 
 /** The checks every page passes. */
-function checkPage({route, html, main, graph}: Page): void {
+function checkPage({route, html, graph}: Page): void {
   const titles = [...html.matchAll(/<title[^>]*>([^<]*)<\/title>/g)].map(([, title = '']) => decode(title));
   if (titles.length !== 1) fail(route, `${String(titles.length)} titles`);
   if ((titles[0]?.length ?? 0) > 70) fail(route, `title of ${String(titles[0]?.length)} characters`);
   if ((html.match(/<meta[^>]+name=["']?description["'\s]/g) ?? []).length !== 1) fail(route, 'not exactly one description');
-  if ((main.match(/<h1\b/g) ?? []).length + (route === '/' ? (html.match(/<h1\b/g) ?? []).length : 0) !== 1) fail(route, 'not exactly one main heading');
+  if ((html.match(/<h1\b/g) ?? []).length !== 1) fail(route, 'not exactly one main heading');
   const canonicals = html.match(/<link[^>]+rel=["']?canonical["'\s][^>]*>/g) ?? [];
   if (canonicals.length !== 1 || attr(canonicals[0] ?? '', 'href') !== `${SITE}${route}`) fail(route, 'the canonical is not its own slashed address');
   if (/<meta[^>]+name=["']?robots["']?[^>]+noindex/i.test(html) && !UNLISTED.has(route)) fail(route, 'noindex on a public page');
