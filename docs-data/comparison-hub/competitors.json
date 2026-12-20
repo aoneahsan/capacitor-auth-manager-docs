@@ -1,7 +1,7 @@
 {
   "product": "Capacitor Auth Manager",
   "variant": "product",
-  "lastChecked": "2026-11-07",
+  "lastChecked": "2026-12-20",
   "productLines": [{ "key": "capacitor-sign-in", "label": "Sign-in for Capacitor apps" }],
   "features": [
     { "key": "google", "label": "Google sign-in" },
@@ -59,36 +59,36 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://github.com/capawesome-team/capacitor-firebase/tree/main/packages/authentication",
       "whatItIs": "Capawesome's Capacitor plugin that signs users in natively through Firebase Authentication on Android, iOS and web.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "Apache-2.0 license, version 8.6.0 on the npm registry", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-11-07" }
+        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "Apache-2.0 license, version 9.0.0 on the npm registry", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
-        "apple": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
-        "facebook": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
-        "microsoft": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
-        "github": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
+        "apple": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
+        "facebook": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
+        "microsoft": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
+        "github": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
         "linkedin": { "status": "not-stated" },
         "slack": { "status": "not-stated" },
-        "x-twitter": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
-        "email-password": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
-        "phone-sms": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
-        "magic-link": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
-        "web": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-11-07" },
-        "android": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-11-07" },
-        "capacitor-plugin": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-11-07" },
-        "no-hosted-service": { "status": "no", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-11-07" },
+        "x-twitter": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
+        "email-password": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
+        "phone-sms": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
+        "magic-link": { "status": "yes", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
+        "web": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-12-20" },
+        "android": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-12-20" },
+        "capacitor-plugin": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-12-20" },
+        "no-hosted-service": { "status": "no", "source": "https://github.com/capawesome-team/capacitor-firebase/blob/main/packages/authentication/README.md", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-firebase/authentication", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose @capacitor-firebase/authentication if your app already lives on Firebase Authentication and you want many providers, phone and email sign-in from one plugin today.",
       "strongerHere": "Choose Capacitor Auth Manager if you want Google sign-in that hands you the token without a Firebase dependency in the web bundle, so the same call works with Firebase or your own backend.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "npm latest moved from 8.6.0 to 9.0.0 (published 2026-12-14); licence Apache-2.0, not deprecated" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "codetrix-capacitor-google-auth",
@@ -96,12 +96,12 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://github.com/CodetrixStudio/CapacitorGoogleAuth",
       "whatItIs": "The long-standing Google-only Capacitor plugin many apps started with, now marked as virtually archived by its own README.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "MIT license, latest 3.4.0-rc.4 published 2024-05-01 on the npm registry", "source": "https://registry.npmjs.org/@codetrix-studio/capacitor-google-auth", "checkedOn": "2026-11-07" }
+        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "MIT license, latest 3.4.0-rc.4 published 2024-05-01 on the npm registry", "source": "https://registry.npmjs.org/@codetrix-studio/capacitor-google-auth", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-12-20" },
         "apple": { "status": "not-stated" },
         "facebook": { "status": "not-stated" },
         "microsoft": { "status": "not-stated" },
@@ -112,20 +112,20 @@
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "android": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "capacitor-plugin": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "no-hosted-service": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "android": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "capacitor-plugin": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "no-hosted-service": { "status": "yes", "source": "https://github.com/CodetrixStudio/CapacitorGoogleAuth/blob/master/README.md", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@codetrix-studio/capacitor-google-auth", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@codetrix-studio/capacitor-google-auth", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose @codetrix-studio/capacitor-google-auth if you are on Capacitor 6 or older with a working integration and are not ready to move.",
       "strongerHere": "Choose Capacitor Auth Manager if you want a maintained Google sign-in for Capacitor 7 and 8 that keeps the same account chooser on Android and moves the token to result.credential.idToken.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Registry and README read again: latest is still 3.4.0-rc.4 from 2024-05-01, MIT, no registry deprecation notice; the README still calls the plugin \"virtually\" archived" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "capgo-capacitor-social-login",
@@ -133,36 +133,36 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://github.com/Cap-go/capacitor-social-login",
       "whatItIs": "Capgo's one-plugin bundle of social logins for Capacitor, the alternative the codetrix README itself points to.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "MPL-2.0 license, version 8.7.7 on the npm registry", "source": "https://registry.npmjs.org/@capgo/capacitor-social-login", "checkedOn": "2026-11-07" }
+        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "MPL-2.0 license, version 9.0.3 on the npm registry", "source": "https://registry.npmjs.org/@capgo/capacitor-social-login", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-11-07" },
-        "apple": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-11-07" },
-        "facebook": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-12-20" },
+        "apple": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-12-20" },
+        "facebook": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-12-20" },
         "microsoft": { "status": "not-stated" },
         "github": { "status": "not-stated" },
-        "linkedin": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-11-07" },
+        "linkedin": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-12-20" },
         "slack": { "status": "not-stated" },
-        "x-twitter": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-11-07" },
+        "x-twitter": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-12-20" },
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
         "web": { "status": "not-stated" },
         "ios": { "status": "not-stated" },
-        "android": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-11-07" },
-        "capacitor-plugin": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-11-07" },
-        "no-hosted-service": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-11-07" },
+        "android": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-12-20" },
+        "capacitor-plugin": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-12-20" },
+        "no-hosted-service": { "status": "yes", "source": "https://github.com/Cap-go/capacitor-social-login/blob/main/README.md", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@capgo/capacitor-social-login", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@capgo/capacitor-social-login", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose @capgo/capacitor-social-login if you need Apple, Facebook, LinkedIn, TikTok, Telegram or generic OAuth2 sign-in in a Capacitor app today.",
       "strongerHere": "Choose Capacitor Auth Manager if Google is the provider you ship now and you want a legacy GoogleSignIn account chooser on Android with Credential Manager as the fallback, plus typed React, Vue and Angular bindings under an MIT license.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "npm latest moved from 8.7.7 to 9.0.3 (published 2026-12-13); licence MPL-2.0, not deprecated" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "capacitor-community-facebook-login",
@@ -170,14 +170,14 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://github.com/capacitor-community/facebook-login",
       "whatItIs": "The Capacitor Community plugin for Facebook Login and App Events on Android, iOS and web.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "MIT license, version 8.1.0 on the npm registry", "source": "https://registry.npmjs.org/@capacitor-community/facebook-login", "checkedOn": "2026-11-07" }
+        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "MIT license, version 9.0.0 on the npm registry", "source": "https://registry.npmjs.org/@capacitor-community/facebook-login", "checkedOn": "2026-12-20" }
       ],
       "features": {
         "google": { "status": "not-stated" },
         "apple": { "status": "not-stated" },
-        "facebook": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-11-07" },
+        "facebook": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-12-20" },
         "microsoft": { "status": "not-stated" },
         "github": { "status": "not-stated" },
         "linkedin": { "status": "not-stated" },
@@ -186,20 +186,20 @@
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-11-07" },
-        "android": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-11-07" },
-        "capacitor-plugin": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-12-20" },
+        "android": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-12-20" },
+        "capacitor-plugin": { "status": "yes", "source": "https://github.com/capacitor-community/facebook-login/blob/main/README.md", "checkedOn": "2026-12-20" },
         "no-hosted-service": { "status": "not-stated" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-community/facebook-login", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-community/facebook-login", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose @capacitor-community/facebook-login if Facebook is the provider you need, including iOS Limited Login and App Events, on Capacitor 8.",
       "strongerHere": "Choose Capacitor Auth Manager if the provider you need is Google and you want the same signIn call and result shape on web, iOS and Android.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "npm latest moved from 8.1.0 to 9.0.0 (published 2026-12-01); licence MIT, not deprecated" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "capacitor-community-apple-sign-in",
@@ -207,13 +207,13 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://github.com/capacitor-community/apple-sign-in",
       "whatItIs": "The Capacitor Community plugin for Sign in with Apple, written for iOS and web.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "MIT license, version 7.1.0 on the npm registry", "source": "https://registry.npmjs.org/@capacitor-community/apple-sign-in", "checkedOn": "2026-11-07" }
+        { "plan": "npm package", "amount": 0, "currency": "USD", "period": "once", "note": "MIT license, version 7.1.0 on the npm registry", "source": "https://registry.npmjs.org/@capacitor-community/apple-sign-in", "checkedOn": "2026-12-20" }
       ],
       "features": {
         "google": { "status": "not-stated" },
-        "apple": { "status": "yes", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-11-07" },
+        "apple": { "status": "yes", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-12-20" },
         "facebook": { "status": "not-stated" },
         "microsoft": { "status": "not-stated" },
         "github": { "status": "not-stated" },
@@ -223,20 +223,20 @@
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "android": { "status": "no", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "capacitor-plugin": { "status": "yes", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "android": { "status": "no", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "capacitor-plugin": { "status": "yes", "source": "https://github.com/capacitor-community/apple-sign-in/blob/master/README.md", "checkedOn": "2026-12-20" },
         "no-hosted-service": { "status": "not-stated" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-community/apple-sign-in", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@capacitor-community/apple-sign-in", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose @capacitor-community/apple-sign-in if you need Sign in with Apple on iOS and web today.",
       "strongerHere": "Choose Capacitor Auth Manager if you need Google sign-in on all three platforms, including Android, from one package.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Registry and README read again: still 7.1.0 (published 2025-10-02), MIT, not deprecated" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "firebase-authentication",
@@ -244,37 +244,37 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://firebase.google.com/docs/auth",
       "whatItIs": "Google's hosted identity service with SDKs for iOS, Android, web, Flutter, Unity and C++, priced by monthly active users.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "Spark", "amount": 0, "currency": "USD", "period": "month", "note": "50K MAUs; phone auth not applicable", "source": "https://firebase.google.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Blaze", "amount": null, "currency": "USD", "period": "month", "note": "No-cost up to 50K MAUs, then Google Cloud pricing; phone auth billed per SMS sent", "source": "https://firebase.google.com/pricing", "checkedOn": "2026-11-07" }
+        { "plan": "Spark", "amount": 0, "currency": "USD", "period": "month", "note": "50K MAUs; phone auth not applicable", "source": "https://firebase.google.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Blaze", "amount": null, "currency": "USD", "period": "month", "note": "No-cost up to 50K MAUs, then Google Cloud pricing; phone auth billed per SMS sent", "source": "https://firebase.google.com/pricing", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
-        "apple": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
-        "facebook": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
+        "apple": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
+        "facebook": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
         "microsoft": { "status": "not-stated" },
-        "github": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
+        "github": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
         "linkedin": { "status": "not-stated" },
         "slack": { "status": "not-stated" },
-        "x-twitter": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
-        "email-password": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
-        "phone-sms": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
+        "x-twitter": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
+        "email-password": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
+        "phone-sms": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
-        "android": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
+        "android": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
         "capacitor-plugin": { "status": "not-stated" },
-        "no-hosted-service": { "status": "no", "source": "https://firebase.google.com/pricing", "checkedOn": "2026-11-07" },
+        "no-hosted-service": { "status": "no", "source": "https://firebase.google.com/pricing", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
-        "flutter": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-11-07" },
+        "flutter": { "status": "yes", "source": "https://firebase.google.com/docs/auth", "checkedOn": "2026-12-20" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/firebase", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/firebase", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose Firebase Authentication if you want a hosted user store, many sign-in methods and a no-cost tier up to 50K monthly active users.",
       "strongerHere": "Choose Capacitor Auth Manager if you keep Firebase, or your own backend, for the session and only want the native Google credential delivered to it without the Firebase popup inside a Capacitor webview.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Pricing and docs pages read again; no price changed" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "supabase-auth",
@@ -282,39 +282,39 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://supabase.com/docs/guides/auth",
       "whatItIs": "The authentication half of Supabase, with 19 listed social providers and pricing per project by monthly active users.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "Free", "amount": 0, "currency": "USD", "period": "month", "note": "50,000 monthly active users", "source": "https://supabase.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Pro", "amount": 25, "currency": "USD", "period": "month", "note": "from; 100,000 monthly active users, then $0.00325 per MAU", "source": "https://supabase.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Team", "amount": 599, "currency": "USD", "period": "month", "note": "from; 100,000 MAU included, then $0.00325 per MAU", "source": "https://supabase.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Enterprise", "amount": null, "currency": "USD", "period": "month", "note": "Quote only", "source": "https://supabase.com/pricing", "checkedOn": "2026-11-07" }
+        { "plan": "Free", "amount": 0, "currency": "USD", "period": "month", "note": "50,000 monthly active users", "source": "https://supabase.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Pro", "amount": 25, "currency": "USD", "period": "month", "note": "from; 100,000 monthly active users, then $0.00325 per MAU", "source": "https://supabase.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Team", "amount": 599, "currency": "USD", "period": "month", "note": "from; 100,000 MAU included, then $0.00325 per MAU", "source": "https://supabase.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Enterprise", "amount": null, "currency": "USD", "period": "month", "note": "Quote only", "source": "https://supabase.com/pricing", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-11-07" },
-        "apple": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-11-07" },
-        "facebook": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-11-07" },
-        "microsoft": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-11-07" },
-        "github": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-11-07" },
-        "linkedin": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-11-07" },
-        "slack": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-11-07" },
-        "x-twitter": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-12-20" },
+        "apple": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-12-20" },
+        "facebook": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-12-20" },
+        "microsoft": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-12-20" },
+        "github": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-12-20" },
+        "linkedin": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-12-20" },
+        "slack": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-12-20" },
+        "x-twitter": { "status": "yes", "source": "https://supabase.com/docs/guides/auth/social-login", "checkedOn": "2026-12-20" },
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://registry.npmjs.org/@supabase/supabase-js", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://registry.npmjs.org/@supabase/supabase-js", "checkedOn": "2026-12-20" },
         "ios": { "status": "not-stated" },
         "android": { "status": "not-stated" },
         "capacitor-plugin": { "status": "not-stated" },
-        "no-hosted-service": { "status": "no", "source": "https://supabase.com/pricing", "checkedOn": "2026-11-07" },
+        "no-hosted-service": { "status": "no", "source": "https://supabase.com/pricing", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@supabase/supabase-js", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@supabase/supabase-js", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose Supabase Auth if you want your users, database and 19 social providers in one hosted project with a free tier of 50,000 monthly active users.",
       "strongerHere": "Choose Capacitor Auth Manager if your Capacitor app needs the native Google account chooser on Android and the GoogleSignIn SDK on iOS, with the token handed to whichever backend you run.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Pricing and social-login pages read again; no price changed, 19 social providers still listed" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "auth0",
@@ -322,17 +322,17 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://auth0.com/",
       "whatItIs": "Okta's hosted identity platform with an Ionic and Capacitor quickstart, priced by monthly active users and by B2C or B2B use.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "Free", "amount": 0, "currency": "USD", "period": "month", "note": "Up to 25,000 monthly active users; unlimited social connections, subject to system limitations", "source": "https://auth0.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Essentials (B2C)", "amount": 35, "currency": "USD", "period": "month", "note": "from; 500 MAUs at the starting price; B2B from $150/month", "source": "https://auth0.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Professional (B2C)", "amount": 240, "currency": "USD", "period": "month", "note": "from; 500 MAUs at the starting price; B2B from $800/month", "source": "https://auth0.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Enterprise", "amount": null, "currency": "USD", "period": "month", "note": "Quote only", "source": "https://auth0.com/pricing", "checkedOn": "2026-11-07" }
+        { "plan": "Free", "amount": 0, "currency": "USD", "period": "month", "note": "Up to 25,000 monthly active users; unlimited social connections, subject to system limitations", "source": "https://auth0.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Essentials (B2C)", "amount": 35, "currency": "USD", "period": "month", "note": "from; 500 MAUs at the starting price; B2B from $150/month", "source": "https://auth0.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Professional (B2C)", "amount": 240, "currency": "USD", "period": "month", "note": "from; 500 MAUs at the starting price; B2B from $800/month", "source": "https://auth0.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Enterprise", "amount": null, "currency": "USD", "period": "month", "note": "Quote only", "source": "https://auth0.com/pricing", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://auth0.com/docs/authenticate/identity-providers/social-identity-providers", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://auth0.com/docs/authenticate/identity-providers/social-identity-providers", "checkedOn": "2026-12-20" },
         "apple": { "status": "not-stated" },
-        "facebook": { "status": "yes", "source": "https://auth0.com/docs/authenticate/identity-providers/social-identity-providers", "checkedOn": "2026-11-07" },
+        "facebook": { "status": "yes", "source": "https://auth0.com/docs/authenticate/identity-providers/social-identity-providers", "checkedOn": "2026-12-20" },
         "microsoft": { "status": "not-stated" },
         "github": { "status": "not-stated" },
         "linkedin": { "status": "not-stated" },
@@ -341,59 +341,60 @@
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://registry.npmjs.org/@auth0/auth0-spa-js", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://auth0.com/docs/quickstart/native/ionic-react", "checkedOn": "2026-11-07" },
-        "android": { "status": "yes", "source": "https://auth0.com/docs/quickstart/native/ionic-react", "checkedOn": "2026-11-07" },
-        "capacitor-plugin": { "status": "partial", "source": "https://auth0.com/docs/quickstart/native/ionic-react", "checkedOn": "2026-11-07" },
-        "no-hosted-service": { "status": "no", "source": "https://auth0.com/pricing", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://registry.npmjs.org/@auth0/auth0-spa-js", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://auth0.com/docs/quickstart/native/ionic-react", "checkedOn": "2026-12-20" },
+        "android": { "status": "yes", "source": "https://auth0.com/docs/quickstart/native/ionic-react", "checkedOn": "2026-12-20" },
+        "capacitor-plugin": { "status": "partial", "source": "https://auth0.com/docs/quickstart/native/ionic-react", "checkedOn": "2026-12-20" },
+        "no-hosted-service": { "status": "no", "source": "https://auth0.com/pricing", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "partial", "source": "https://registry.npmjs.org/@auth0/auth0-spa-js", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "partial", "source": "https://registry.npmjs.org/@auth0/auth0-spa-js", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose Auth0 if you want a hosted login page, enterprise connections and an Ionic and Capacitor quickstart maintained by the vendor, with a free tier up to 25,000 monthly active users.",
       "strongerHere": "Choose Capacitor Auth Manager if you do not want a hosted identity provider in the loop and only need the native Google credential delivered to Firebase or your own API.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Pricing page read again; Free, Essentials $35 and Professional $240 unchanged. The B2B figures sit behind a toggle: the page data gives B2B Essentials at $0.30 a user (500 users = $150); the $800 B2B Professional figure was not shown in the text read" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "clerk",
       "name": "Clerk",
       "line": "capacitor-sign-in",
       "officialUrl": "https://clerk.com/",
-      "whatItIs": "A hosted authentication and user-management service with prebuilt UI, 26 listed social connections and an Expo quickstart for mobile.",
-      "lastChecked": "2026-11-07",
+      "whatItIs": "A hosted authentication and user-management service with prebuilt UI, 28 listed social connections and an Expo quickstart for mobile.",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "Free", "amount": 0, "currency": "USD", "period": "month", "note": "50,000 monthly retained users (MRU) limit per app", "source": "https://clerk.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Pro", "amount": 25, "currency": "USD", "period": "month", "note": "$20/mo billed annually; 50,000 MRU included per app, additional $0.02/mo each", "source": "https://clerk.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Enterprise", "amount": null, "currency": "USD", "period": "month", "note": "Quote only; billed annually", "source": "https://clerk.com/pricing", "checkedOn": "2026-11-07" }
+        { "plan": "Free", "amount": 0, "currency": "USD", "period": "month", "note": "Named Hobby on the page; 50,000 monthly retained users (MRU) limit per app", "source": "https://clerk.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Pro", "amount": 25, "currency": "USD", "period": "month", "note": "$20/mo billed annually; 50,000 MRU included per app, additional $0.02/mo each", "source": "https://clerk.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Business", "amount": 300, "currency": "USD", "period": "month", "note": "$250/mo billed annually; 10 dashboard seats included, additional $20/mo each", "source": "https://clerk.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Enterprise", "amount": null, "currency": "USD", "period": "month", "note": "Quote only; billed annually", "source": "https://clerk.com/pricing", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-11-07" },
-        "apple": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-11-07" },
-        "facebook": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-11-07" },
-        "microsoft": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-11-07" },
-        "github": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-11-07" },
-        "linkedin": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-11-07" },
-        "slack": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-11-07" },
-        "x-twitter": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-12-20" },
+        "apple": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-12-20" },
+        "facebook": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-12-20" },
+        "microsoft": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-12-20" },
+        "github": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-12-20" },
+        "linkedin": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-12-20" },
+        "slack": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-12-20" },
+        "x-twitter": { "status": "yes", "source": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/all-providers", "checkedOn": "2026-12-20" },
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://registry.npmjs.org/@clerk/clerk-js", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://clerk.com/docs/expo/getting-started/quickstart", "checkedOn": "2026-11-07" },
-        "android": { "status": "yes", "source": "https://clerk.com/docs/expo/getting-started/quickstart", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://registry.npmjs.org/@clerk/clerk-js", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://clerk.com/docs/expo/getting-started/quickstart", "checkedOn": "2026-12-20" },
+        "android": { "status": "yes", "source": "https://clerk.com/docs/expo/getting-started/quickstart", "checkedOn": "2026-12-20" },
         "capacitor-plugin": { "status": "not-stated" },
-        "no-hosted-service": { "status": "no", "source": "https://clerk.com/pricing", "checkedOn": "2026-11-07" },
+        "no-hosted-service": { "status": "no", "source": "https://clerk.com/pricing", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
-        "react-native": { "status": "yes", "source": "https://clerk.com/docs/expo/getting-started/quickstart", "checkedOn": "2026-11-07" },
-        "open-source": { "status": "partial", "source": "https://registry.npmjs.org/@clerk/clerk-js", "checkedOn": "2026-11-07" }
+        "react-native": { "status": "yes", "source": "https://clerk.com/docs/expo/getting-started/quickstart", "checkedOn": "2026-12-20" },
+        "open-source": { "status": "partial", "source": "https://registry.npmjs.org/@clerk/clerk-js", "checkedOn": "2026-12-20" }
       },
-      "strongerThere": "Choose Clerk if you want prebuilt sign-in components, a hosted user store and 26 social connections, and your mobile app is Expo rather than Capacitor.",
+      "strongerThere": "Choose Clerk if you want prebuilt sign-in components, a hosted user store and 28 social connections, and your mobile app is Expo rather than Capacitor.",
       "strongerHere": "Choose Capacitor Auth Manager if your app is Capacitor, you keep your own session layer, and you want the native Google SDKs on iOS and Android behind one call.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Pricing page read again: a Business plan at $300 a month ($250 billed annually) is now recorded between Pro and Enterprise; the free plan is named Hobby; Pro unchanged. The docs now list 28 social connection guides (was 26)" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "authjs",
@@ -401,12 +402,12 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://authjs.dev/",
       "whatItIs": "The free and open source server-side auth library for Next.js, SvelteKit, Express and Qwik, now part of Better Auth, with over 80 preconfigured providers.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "npm package (next-auth)", "amount": 0, "currency": "USD", "period": "once", "note": "Free and open source per authjs.dev; ISC license, version 4.24.15 on the npm registry", "source": "https://registry.npmjs.org/next-auth", "checkedOn": "2026-11-07" }
+        { "plan": "npm package (next-auth)", "amount": 0, "currency": "USD", "period": "once", "note": "Free and open source per authjs.dev; ISC license, version 4.24.15 on the npm registry", "source": "https://registry.npmjs.org/next-auth", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://authjs.dev/getting-started/providers", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://authjs.dev/getting-started/providers", "checkedOn": "2026-12-20" },
         "apple": { "status": "not-stated" },
         "facebook": { "status": "not-stated" },
         "microsoft": { "status": "not-stated" },
@@ -414,23 +415,23 @@
         "linkedin": { "status": "not-stated" },
         "slack": { "status": "not-stated" },
         "x-twitter": { "status": "not-stated" },
-        "email-password": { "status": "yes", "source": "https://authjs.dev/getting-started/providers", "checkedOn": "2026-11-07" },
+        "email-password": { "status": "yes", "source": "https://authjs.dev/getting-started/providers", "checkedOn": "2026-12-20" },
         "phone-sms": { "status": "not-stated" },
-        "magic-link": { "status": "yes", "source": "https://authjs.dev/getting-started/providers", "checkedOn": "2026-11-07" },
-        "web": { "status": "yes", "source": "https://authjs.dev/", "checkedOn": "2026-11-07" },
+        "magic-link": { "status": "yes", "source": "https://authjs.dev/getting-started/providers", "checkedOn": "2026-12-20" },
+        "web": { "status": "yes", "source": "https://authjs.dev/", "checkedOn": "2026-12-20" },
         "ios": { "status": "not-stated" },
         "android": { "status": "not-stated" },
         "capacitor-plugin": { "status": "not-stated" },
-        "no-hosted-service": { "status": "yes", "source": "https://authjs.dev/", "checkedOn": "2026-11-07" },
-        "framework-bindings": { "status": "partial", "source": "https://authjs.dev/", "checkedOn": "2026-11-07" },
+        "no-hosted-service": { "status": "yes", "source": "https://authjs.dev/", "checkedOn": "2026-12-20" },
+        "framework-bindings": { "status": "partial", "source": "https://authjs.dev/", "checkedOn": "2026-12-20" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/next-auth", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/next-auth", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose Auth.js if you run a Next.js, SvelteKit, Express or Qwik server and want sessions and over 80 OAuth providers handled there.",
       "strongerHere": "Choose Capacitor Auth Manager if the sign-in has to happen inside a Capacitor shell on iOS and Android, where a server-rendered redirect flow is not the path you want.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Registry and authjs.dev read again: next-auth still 4.24.15 (published 2026-07-20), ISC; still \"over 80 providers preconfigured\" and \"now part of Better Auth\"" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "better-auth",
@@ -438,39 +439,39 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://www.better-auth.com/",
       "whatItIs": "A TypeScript authentication framework that lives inside your app, free and open source, with a paid managed infrastructure tier.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "Framework (npm package)", "amount": 0, "currency": "USD", "period": "once", "note": "The Better Auth framework is free and open source; MIT license, version 1.7.18 on the npm registry", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Infrastructure Starter", "amount": 0, "currency": "USD", "period": "month", "note": "one dashboard seat, 10,000 audit logs per month", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Infrastructure Pro", "amount": 20, "currency": "USD", "period": "month", "note": "unlimited seats, 20,000 audit logs per month, email $0.001 per message, SMS $0.09 per message", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-11-07" },
-        { "plan": "Infrastructure Enterprise", "amount": null, "currency": "USD", "period": "month", "note": "Quote only", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-11-07" }
+        { "plan": "Framework (npm package)", "amount": 0, "currency": "USD", "period": "once", "note": "The Better Auth framework is free and open source; MIT license, version 1.7.31 on the npm registry", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Infrastructure Starter", "amount": 0, "currency": "USD", "period": "month", "note": "one dashboard seat, 10,000 audit logs per month", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Infrastructure Pro", "amount": 20, "currency": "USD", "period": "month", "note": "unlimited seats, 20,000 audit logs per month, email $0.001 per message, SMS $0.09 per message", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-12-20" },
+        { "plan": "Infrastructure Enterprise", "amount": null, "currency": "USD", "period": "month", "note": "Quote only", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://www.better-auth.com/", "checkedOn": "2026-11-07" },
-        "apple": { "status": "yes", "source": "https://www.better-auth.com/", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://www.better-auth.com/", "checkedOn": "2026-12-20" },
+        "apple": { "status": "yes", "source": "https://www.better-auth.com/", "checkedOn": "2026-12-20" },
         "facebook": { "status": "not-stated" },
         "microsoft": { "status": "not-stated" },
-        "github": { "status": "yes", "source": "https://www.better-auth.com/", "checkedOn": "2026-11-07" },
+        "github": { "status": "yes", "source": "https://www.better-auth.com/", "checkedOn": "2026-12-20" },
         "linkedin": { "status": "not-stated" },
         "slack": { "status": "not-stated" },
         "x-twitter": { "status": "not-stated" },
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://www.better-auth.com/", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://www.better-auth.com/", "checkedOn": "2026-12-20" },
         "ios": { "status": "not-stated" },
         "android": { "status": "not-stated" },
         "capacitor-plugin": { "status": "not-stated" },
-        "no-hosted-service": { "status": "yes", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-11-07" },
-        "framework-bindings": { "status": "partial", "source": "https://www.better-auth.com/", "checkedOn": "2026-11-07" },
+        "no-hosted-service": { "status": "yes", "source": "https://www.better-auth.com/pricing", "checkedOn": "2026-12-20" },
+        "framework-bindings": { "status": "partial", "source": "https://www.better-auth.com/", "checkedOn": "2026-12-20" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
         "react-native": { "status": "not-stated" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/better-auth", "checkedOn": "2026-11-07" }
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/better-auth", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose Better Auth if you want a self-hosted TypeScript auth layer with plugins, sessions and social sign-on across Next.js, Nuxt, SvelteKit, Astro, Hono and more.",
       "strongerHere": "Choose Capacitor Auth Manager if you need the native Google sign-in step itself on iOS and Android in a Capacitor app, feeding whichever session layer you already run.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "npm latest moved from 1.7.18 to 1.7.31 (published 2026-12-18); infrastructure prices read again, unchanged" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "react-native-google-signin",
@@ -478,14 +479,14 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://github.com/react-native-google-signin/google-signin",
       "whatItIs": "Google sign-in for React Native and Expo, free on Android and iOS, with a paid Universal Sign In edition that adds web and macOS.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "Free (public) version", "amount": 0, "currency": "USD", "period": "once", "note": "MIT license, version 17.0.0 on the npm registry; Android and iOS, legacy Google Sign-In SDK on Android", "source": "https://registry.npmjs.org/@react-native-google-signin/google-signin", "checkedOn": "2026-11-07" },
-        { "plan": "Universal Sign In Personal", "amount": 79, "currency": "USD", "period": "year", "note": "local taxes may apply; for solo developers and freelancers", "source": "https://universal-sign-in.com/", "checkedOn": "2026-11-07" },
-        { "plan": "Universal Sign In Team", "amount": 249, "currency": "USD", "period": "year", "note": "up to 15 developers per license", "source": "https://universal-sign-in.com/", "checkedOn": "2026-11-07" }
+        { "plan": "Free (public) version", "amount": 0, "currency": "USD", "period": "once", "note": "MIT license, version 17.0.0 on the npm registry; Android and iOS, legacy Google Sign-In SDK on Android", "source": "https://registry.npmjs.org/@react-native-google-signin/google-signin", "checkedOn": "2026-12-20" },
+        { "plan": "Universal Sign In Personal", "amount": 79, "currency": "USD", "period": "year", "note": "local taxes may apply; for solo developers and freelancers", "source": "https://universal-sign-in.com/", "checkedOn": "2026-12-20" },
+        { "plan": "Universal Sign In Team", "amount": 249, "currency": "USD", "period": "year", "note": "up to 15 developers per license", "source": "https://universal-sign-in.com/", "checkedOn": "2026-12-20" }
       ],
       "features": {
-        "google": { "status": "yes", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-11-07" },
+        "google": { "status": "yes", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-12-20" },
         "apple": { "status": "not-stated" },
         "facebook": { "status": "not-stated" },
         "microsoft": { "status": "not-stated" },
@@ -496,20 +497,20 @@
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "partial", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "android": { "status": "yes", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-11-07" },
+        "web": { "status": "partial", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "android": { "status": "yes", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-12-20" },
         "capacitor-plugin": { "status": "not-stated" },
         "no-hosted-service": { "status": "not-stated" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
-        "react-native": { "status": "yes", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-11-07" },
-        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@react-native-google-signin/google-signin", "checkedOn": "2026-11-07" }
+        "react-native": { "status": "yes", "source": "https://github.com/react-native-google-signin/google-signin/blob/master/README.md", "checkedOn": "2026-12-20" },
+        "open-source": { "status": "yes", "source": "https://registry.npmjs.org/@react-native-google-signin/google-signin", "checkedOn": "2026-12-20" }
       },
       "strongerThere": "Choose @react-native-google-signin/google-signin if your app is React Native or Expo; the paid Universal Sign In edition adds Credential Manager on Android, web and macOS.",
       "strongerHere": "Choose Capacitor Auth Manager if your app is Capacitor and you want web, iOS and Android Google sign-in, with Credential Manager as the Android fallback, in one MIT package.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Registry, README and universal-sign-in.com read again: still 17.0.0 (published 2026-10-29), MIT; Personal $79 and Team $249 a year unchanged" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "amazon-cognito",
@@ -517,11 +518,11 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://aws.amazon.com/cognito/",
       "whatItIs": "AWS's hosted user pools, billed per monthly active user in Lite, Essentials and Plus tiers.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "Lite", "amount": 0.0055, "currency": "USD", "period": "MAU", "note": "past the 10,000 free tier; user pools created before 2024-11-22 keep a 50,000 MAU free tier", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-11-07" },
-        { "plan": "Essentials", "amount": 0.015, "currency": "USD", "period": "MAU", "note": "above the free tier of 10,000 MAU per month per account", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-11-07" },
-        { "plan": "Plus", "amount": 0.02, "currency": "USD", "period": "MAU", "note": "no free tier; SMS for MFA billed separately through Amazon SNS", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-11-07" }
+        { "plan": "Lite", "amount": 0.0055, "currency": "USD", "period": "MAU", "note": "past the 10,000 free tier; user pools created before 2024-11-22 keep a 50,000 MAU free tier", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-12-20" },
+        { "plan": "Essentials", "amount": 0.015, "currency": "USD", "period": "MAU", "note": "above the free tier of 10,000 MAU per month per account", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-12-20" },
+        { "plan": "Plus", "amount": 0.02, "currency": "USD", "period": "MAU", "note": "no free tier; SMS for MFA billed separately through Amazon SNS", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-12-20" }
       ],
       "features": {
         "google": { "status": "not-stated" },
@@ -533,13 +534,13 @@
         "slack": { "status": "not-stated" },
         "x-twitter": { "status": "not-stated" },
         "email-password": { "status": "not-stated" },
-        "phone-sms": { "status": "partial", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-11-07" },
+        "phone-sms": { "status": "partial", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-12-20" },
         "magic-link": { "status": "not-stated" },
         "web": { "status": "not-stated" },
         "ios": { "status": "not-stated" },
         "android": { "status": "not-stated" },
         "capacitor-plugin": { "status": "not-stated" },
-        "no-hosted-service": { "status": "no", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-11-07" },
+        "no-hosted-service": { "status": "no", "source": "https://aws.amazon.com/cognito/pricing/", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
@@ -548,7 +549,7 @@
       },
       "strongerThere": "Choose Amazon Cognito if your backend is on AWS and you want a user pool billed per monthly active user next to the rest of your stack.",
       "strongerHere": "Choose Capacitor Auth Manager if you want a client-side Google sign-in for a Capacitor app with no per-user bill and no hosted pool to run.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Pricing page read again; Lite $0.0055, Essentials $0.015 and Plus $0.020 per MAU unchanged" }, { "on": "2026-11-07", "what": "First checked" }]
     },
     {
       "slug": "ionic-auth-connect",
@@ -556,15 +557,15 @@
       "line": "capacitor-sign-in",
       "officialUrl": "https://ionic.io/docs/auth-connect",
       "whatItIs": "Ionic's subscription plugin that adds OpenID Connect single sign-on to Ionic apps on web, iOS and Android through providers such as Auth0, AWS Cognito and Azure AD.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
-        { "plan": "Auth Connect subscription", "amount": null, "currency": "USD", "period": "month", "note": "Quote only; the page offers a free trial and states no amount", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-11-07" }
+        { "plan": "Auth Connect subscription", "amount": null, "currency": "USD", "period": "month", "note": "Quote only; the page offers a free trial and states no amount", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-12-20" }
       ],
       "features": {
         "google": { "status": "not-stated" },
         "apple": { "status": "not-stated" },
         "facebook": { "status": "not-stated" },
-        "microsoft": { "status": "partial", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-11-07" },
+        "microsoft": { "status": "partial", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-12-20" },
         "github": { "status": "not-stated" },
         "linkedin": { "status": "not-stated" },
         "slack": { "status": "not-stated" },
@@ -572,11 +573,11 @@
         "email-password": { "status": "not-stated" },
         "phone-sms": { "status": "not-stated" },
         "magic-link": { "status": "not-stated" },
-        "web": { "status": "yes", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-11-07" },
-        "ios": { "status": "yes", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-11-07" },
-        "android": { "status": "yes", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-11-07" },
+        "web": { "status": "yes", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-12-20" },
+        "ios": { "status": "yes", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-12-20" },
+        "android": { "status": "yes", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-12-20" },
         "capacitor-plugin": { "status": "not-stated" },
-        "no-hosted-service": { "status": "no", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-11-07" },
+        "no-hosted-service": { "status": "no", "source": "https://ionic.io/docs/auth-connect", "checkedOn": "2026-12-20" },
         "framework-bindings": { "status": "not-stated" },
         "esm-side-effects-free": { "status": "not-stated" },
         "flutter": { "status": "not-stated" },
@@ -585,7 +586,7 @@
       },
       "strongerThere": "Choose Ionic Auth Connect if your company already uses an OpenID Connect identity provider such as Auth0, Cognito or Azure AD and wants vendor-supported single sign-on with token refresh.",
       "strongerHere": "Choose Capacitor Auth Manager if you want an MIT-licensed Google sign-in with no subscription and no identity provider between your app and Google.",
-      "changeLog": [{ "on": "2026-11-07", "what": "First checked" }]
+      "changeLog": [{ "on": "2026-12-20", "what": "Docs page read again; still no amount stated" }, { "on": "2026-11-07", "what": "First checked" }]
     }
   ]
 }

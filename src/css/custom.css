@@ -68,6 +68,17 @@ html[data-theme='dark'] {
 }
 
 /* ---------------------------------------------------------------------------
+ * Footer links. The footer is the same slate (#303846) in both themes, and the
+ * brand purple (#a855f7) reads at 3.0:1 on it. These are lighter steps of that
+ * purple: #d8b4fe is 6.7:1 on the slate, and the hover step #e9d5ff is 8.7:1.
+ * The copyright line takes the same colour through --ifm-footer-color.
+ * ------------------------------------------------------------------------- */
+.footer--dark {
+  --ifm-footer-link-color: #d8b4fe;
+  --ifm-footer-link-hover-color: #e9d5ff;
+}
+
+/* ---------------------------------------------------------------------------
  * Code block polish
  * ------------------------------------------------------------------------- */
 .theme-code-block {

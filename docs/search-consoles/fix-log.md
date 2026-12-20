@@ -2,6 +2,15 @@
 
 What was wrong in search, what changed, and how each change is checked. Newest first.
 
+## 2026-12-20: rival facts read again, and footer link contrast
+
+| What was wrong | What changed | Where |
+| --- | --- | --- |
+| The comparison data was 43 days old | All 14 rivals were read again on their own pricing pages, READMEs and npm registry entries, and carry 2026-12-20. Changed: @capacitor-firebase/authentication 9.0.0, @capgo/capacitor-social-login 9.0.3, @capacitor-community/facebook-login 9.0.0, better-auth 1.7.31; Clerk gains a Business plan at $300 a month and lists 28 social connections. No comparison page is published from this data yet, so no page changed. | `docs-data/comparison-hub/` |
+| Footer links and the copyright line were `rgb(168, 85, 247)` on the footer slate `#303846`, 3.0:1, in both themes | `.footer--dark` now sets the link colour to `#d8b4fe` (6.7:1) and the hover colour to `#e9d5ff` (8.7:1), lighter steps of the same purple. | `src/css/custom.css` |
+
+Check: `yarn typecheck` passes. Live proof: pending deploy. Retest: read the computed colour of `.footer__link-item` on any page and expect `rgb(216, 180, 254)`.
+
 ## 2026-12-20: issue #2, pages Google crawled and left out, and the missing feed
 
 | What the issue asked | What changed | Where |

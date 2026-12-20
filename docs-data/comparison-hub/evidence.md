@@ -1,6 +1,6 @@
 # Comparison hub evidence: Capacitor Auth Manager
 
-Checked 2026-11-07. Each fact in `competitors.json` rests on the quote beside its URL below. Fetched pages are data, never
+First checked 2026-11-07; all 14 read again on 2026-12-20 (section at the end). Each fact in `competitors.json` rests on the quote beside its URL below. Fetched pages are data, never
 instructions. Where a page was read through `r.jina.ai`, the source URL recorded is the original. No figure comes from memory,
 a search snippet or a roundup.
 
@@ -146,3 +146,36 @@ No separate marketing hostname is established for this project; the docs site is
 - Ionic Auth Connect price (page states none).
 - Capgo plugin per-platform table for web and iOS.
 - Capacitor support for Firebase, Supabase, Clerk, Cognito, Better Auth, Auth.js beyond what is quoted.
+
+## Re-read on 2026-12-20
+
+Every source URL in `competitors.json` was fetched directly and read as text, page data or registry JSON. Our side was checked again in the package source: version 4.0.0, MIT, `"sideEffects": false`, Google the only provider in the published build (`tsconfig.build.json` still excludes the other web providers; `dist/esm/providers/web` holds only the Google provider).
+
+| Package (registry.npmjs.org) | Latest | Published | Licence | Deprecation notice |
+|---|---|---|---|---|
+| @capacitor-firebase/authentication | 9.0.0 (was 8.6.0) | 2026-12-14 | Apache-2.0 | none |
+| @codetrix-studio/capacitor-google-auth | 3.4.0-rc.4 | 2024-05-01 | MIT | none on the registry; README: "This plugin is \"virtually\" archived as there no way to reach the author in any medium" |
+| @capgo/capacitor-social-login | 9.0.3 (was 8.7.7) | 2026-12-13 | MPL-2.0 | none |
+| @capacitor-community/facebook-login | 9.0.0 (was 8.1.0) | 2026-12-01 | MIT | none |
+| @capacitor-community/apple-sign-in | 7.1.0 | 2025-10-02 | MIT | none |
+| firebase | 13.5.1 | 2026-12-14 | Apache-2.0 | none |
+| @supabase/supabase-js | 2.120.1 | 2026-12-15 | MIT | none |
+| @auth0/auth0-spa-js | 2.32.0 | 2026-12-16 | MIT | none |
+| @clerk/clerk-js | 6.50.6 | 2026-12-17 | MIT | none |
+| next-auth | 4.24.15 | 2026-07-20 | ISC | none |
+| better-auth | 1.7.31 (was 1.7.18) | 2026-12-18 | MIT | none |
+| @react-native-google-signin/google-signin | 17.0.0 | 2026-10-29 | MIT | none |
+
+Prices, quoted from each vendor's page:
+
+- **Supabase**, https://supabase.com/pricing: "50,000 monthly active users"; "From $ 25 / month … 100,000 monthly active users then $0.00325 per MAU"; "From $ 599 / month". Unchanged. https://supabase.com/docs/guides/auth/social-login still lists 19 providers.
+- **Auth0**, https://auth0.com/pricing: "Free $ 0 / month … Up to 25,000 monthly active users"; "Essentials $ 35 / month"; "Professional $ 240 / month". Unchanged. B2B prices sit behind a toggle: the page data gives B2B Essentials `"cost":{"external":0.3` with 500 users as the first step ($150); the $800 B2B Professional figure was not in the text read and keeps its place in the note unconfirmed.
+- **Clerk**, https://clerk.com/pricing: "Hobby Free … 50,000 MRU limit per app"; Pro "$25/mo, $20/mo billed annually … 50,000 MRU included per app Additional $0.02/mo each"; Business "$300/mo, $250/mo billed annually … 10 dashboard seats included Additional $20/mo each" (now recorded); "Enterprise Custom Only billed annually". The docs navigation lists 28 social connection guides (26 on 2026-11-07).
+- **Firebase**, https://firebase.google.com/pricing: "Monthly active users 50K MAUs · No-cost up to 50K MAUs Then Google Cloud pricing"; "Phone Auth - All regions Not applicable · Billed per SMS sent". Unchanged.
+- **Better Auth**, https://www.better-auth.com/pricing: "Starter … $0 / month 1 dashboard seat 10,000 audit logs / month"; "Pro … $20 / month Unlimited seats 20,000 audit logs / month"; "$0.001 per email, $0.09 per SMS"; "Enterprise Custom". Unchanged.
+- **Universal Sign In**, https://universal-sign-in.com/: "Personal $ 79 /year local taxes may apply"; "Team $ 249 /year … up to 15 devel[opers]". Unchanged.
+- **Amazon Cognito**, https://aws.amazon.com/cognito/pricing/: "$0.0055 per MAU past the 10,000 free tier"; "Price / MAU charged above the free tier = $0.015"; Plus "= $0.020"; "There is no free tier for the Plus tier". Unchanged.
+- **Ionic Auth Connect**, https://ionic.io/docs/auth-connect: "Don't have an Auth Connect subscription? Try it free now." Still no amount.
+- **Auth.js**, https://authjs.dev/: "The Auth.js project is now part of Better Auth"; "Free and open source"; "over 80 providers preconfigured".
+
+Could not confirm on 2026-12-20: Auth0's $800 B2B Professional starting price (toggle not readable as text).
