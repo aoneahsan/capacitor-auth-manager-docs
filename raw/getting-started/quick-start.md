@@ -2,7 +2,7 @@
 id: quick-start
 title: Quick Start
 sidebar_label: Quick Start
-description: Configure Google and sign a user in with capacitor-auth-manager in about five minutes — the same call on web, iOS, and Android — then hand the credential to Firebase.
+description: "Configure Google and sign a user in with capacitor-auth-manager in about five minutes, with the same call on web, iOS and Android, then hand it to Firebase."
 ---
 
 # Quick Start

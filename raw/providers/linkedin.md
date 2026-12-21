@@ -2,7 +2,7 @@
 id: linkedin
 title: LinkedIn authentication
 sidebar_label: LinkedIn
-description: Configure and use the LinkedIn provider in capacitor-auth-manager. It runs a manual OAuth code flow with S256 PKCE and fetches the real profile via LinkedIn userinfo.
+description: "Configure the LinkedIn provider in capacitor-auth-manager. It runs a manual OAuth code flow with S256 PKCE and reads the profile from LinkedIn userinfo."
 ---
 
 # LinkedIn authentication

@@ -1,6 +1,6 @@
 ---
 id: magic-link
-title: Email magic link authentication
+title: Email magic link sign-in
 sidebar_label: Magic Link
 description: "Configure the passwordless email magic link provider in capacitor-auth-manager: a backend you supply sends the link and sign-in completes on its click."
 ---

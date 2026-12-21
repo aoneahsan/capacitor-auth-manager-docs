@@ -2,7 +2,7 @@
 id: overview
 title: Provider Overview
 sidebar_label: Overview
-description: Which capacitor-auth-manager providers are enabled today — Google is live on web, iOS, and Android; the other 14 are coming one at a time and throw PROVIDER_NOT_ENABLED.
+description: "Which capacitor-auth-manager providers work today: Google is live on web, iOS and Android; the other 14 come one at a time and throw PROVIDER_NOT_ENABLED."
 ---
 
 # Provider overview

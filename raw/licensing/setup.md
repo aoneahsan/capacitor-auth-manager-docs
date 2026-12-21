@@ -1,5 +1,5 @@
 ---
-title: Setup, from request to first publish
+title: From request to first publish
 sidebar_label: Setup
 description: The steps from a white-label request to the first Capacitor Auth Manager build published under your npm scope, and what we need from you at each one.
 keywords: [white label setup npm scope, publish rebranded package, docs domain dns]

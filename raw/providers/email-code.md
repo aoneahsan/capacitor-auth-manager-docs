@@ -1,6 +1,6 @@
 ---
 id: email-code
-title: Email code (OTP) authentication
+title: Email code (OTP) sign-in
 sidebar_label: Email Code
 description: "Configure the passwordless email code (OTP) provider in capacitor-auth-manager: a backend you supply sends the code and verifies it in two steps."
 ---

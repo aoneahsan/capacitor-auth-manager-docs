@@ -2,7 +2,7 @@
 id: vue
 title: Vue 3 composables
 sidebar_label: Vue
-description: Use capacitor-auth-manager in Vue 3 with the useAuth, useAuthState, useUser, useAuthProvider, and useAuthConfig composables — reactive refs, no plugin to install.
+description: "Use capacitor-auth-manager in Vue 3 with the useAuth, useAuthState, useUser, useAuthProvider and useAuthConfig composables: reactive refs, no plugin needed."
 ---
 
 # Vue 3 composables

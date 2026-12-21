@@ -119,7 +119,7 @@
     },
     {
       "id": "licensing/setup",
-      "title": "Setup, from request to first publish",
+      "title": "From request to first publish",
       "url": "https://capacitor-auth-manager-docs.aoneahsan.com/licensing/setup",
       "rawUrl": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/licensing/setup.md"
     },
@@ -167,13 +167,13 @@
     },
     {
       "id": "providers/email-code",
-      "title": "Email code (OTP) authentication",
+      "title": "Email code (OTP) sign-in",
       "url": "https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-code",
       "rawUrl": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/email-code.md"
     },
     {
       "id": "providers/email-password",
-      "title": "Email and password authentication",
+      "title": "Email and password sign-in",
       "url": "https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-password",
       "rawUrl": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/email-password.md"
     },
@@ -209,7 +209,7 @@
     },
     {
       "id": "providers/magic-link",
-      "title": "Email magic link authentication",
+      "title": "Email magic link sign-in",
       "url": "https://capacitor-auth-manager-docs.aoneahsan.com/providers/magic-link",
       "rawUrl": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/magic-link.md"
     },
@@ -227,7 +227,7 @@
     },
     {
       "id": "providers/phone-password",
-      "title": "Phone and password authentication",
+      "title": "Phone and password sign-in",
       "url": "https://capacitor-auth-manager-docs.aoneahsan.com/providers/phone-password",
       "rawUrl": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/phone-password.md"
     },
@@ -245,7 +245,7 @@
     },
     {
       "id": "providers/username-password",
-      "title": "Username and password authentication",
+      "title": "Username and password sign-in",
       "url": "https://capacitor-auth-manager-docs.aoneahsan.com/providers/username-password",
       "rawUrl": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/username-password.md"
     }

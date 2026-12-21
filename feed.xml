@@ -33,14 +33,14 @@
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/faq/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/faq/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Common questions about capacitor-auth-manager — Capacitor requirement, backends, security, framework support, and provider parity.</description>
+      <description>Common questions about capacitor-auth-manager: which providers work today, how it differs from codetrix, the Capacitor peer, backends and token security.</description>
     </item>
     <item>
       <title>Angular service</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/frameworks/angular/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/frameworks/angular/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Use capacitor-auth-manager in Angular with AuthService, AuthModule.forRoot, and the AuthGuard / NoAuthGuard route guards — RxJS observables over the auth singleton.</description>
+      <description>Use capacitor-auth-manager in Angular with AuthService, AuthModule.forRoot and the AuthGuard and NoAuthGuard route guards, as RxJS observables over auth.</description>
     </item>
     <item>
       <title>React hooks</title>
@@ -54,35 +54,35 @@
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/frameworks/vue/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/frameworks/vue/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Use capacitor-auth-manager in Vue 3 with the useAuth, useAuthState, useUser, useAuthProvider, and useAuthConfig composables — reactive refs, no plugin to install.</description>
+      <description>Use capacitor-auth-manager in Vue 3 with the useAuth, useAuthState, useUser, useAuthProvider and useAuthConfig composables: reactive refs, no plugin needed.</description>
     </item>
     <item>
       <title>Configuration</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/getting-started/configuration/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/getting-started/configuration/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>The full auth.configure() shape for capacitor-auth-manager — providers, persistence, token refresh, logging, and pluggable secure storage.</description>
+      <description>The full auth.configure() shape for capacitor-auth-manager: providers, persistence, token refresh, logging and secure storage. Repeat calls merge the config.</description>
     </item>
     <item>
       <title>Capacitor Auth Manager</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/intro/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/intro/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>capacitor-auth-manager is a Firebase-agnostic Google authentication library for Capacitor and the web — a drop-in alternative to @codetrix-studio/capacitor-google-auth, with one signIn call on web, iOS, and Android.</description>
+      <description>capacitor-auth-manager is Firebase-agnostic Google sign-in for Capacitor and the web: one signIn call on web, iOS and Android, a drop-in codetrix alternative.</description>
     </item>
     <item>
       <title>Web platform</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/platforms/web/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/platforms/web/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>How capacitor-auth-manager runs Google sign-in on the web with Google Identity Services — no backend required, returning an ID or access token you hand to Firebase.</description>
+      <description>How capacitor-auth-manager runs Google sign-in on the web with Google Identity Services, no backend needed, returning an ID or access token for Firebase.</description>
     </item>
     <item>
       <title>Apple authentication</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/apple/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/apple/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Configure and use the Apple provider in capacitor-auth-manager. Sign in with Apple JS handles the web flow; re-validate the ID token server-side before trusting claims.</description>
+      <description>Configure the Apple provider in capacitor-auth-manager. Sign in with Apple JS runs the web flow; re-validate the ID token on your server before trusting it.</description>
     </item>
     <item>
       <title>Facebook authentication</title>
@@ -96,14 +96,14 @@
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/linkedin/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/linkedin/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Configure and use the LinkedIn provider in capacitor-auth-manager. It runs a manual OAuth code flow with S256 PKCE and fetches the real profile via LinkedIn userinfo.</description>
+      <description>Configure the LinkedIn provider in capacitor-auth-manager. It runs a manual OAuth code flow with S256 PKCE and reads the profile from LinkedIn userinfo.</description>
     </item>
     <item>
       <title>Slack authentication</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/slack/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/slack/?changed=2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Configure and use the Slack provider in capacitor-auth-manager. It runs a manual OAuth code flow with S256 PKCE and fetches the real profile via Slack OpenID Connect.</description>
+      <description>Configure the Slack provider in capacitor-auth-manager. It runs a manual OAuth code flow with S256 PKCE and reads the profile through Slack OpenID Connect.</description>
     </item>
     <item>
       <title>Version 4.0.0</title>
@@ -117,42 +117,42 @@
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/changelog/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/changelog/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Version history and migration requirements for capacitor-auth-manager.</description>
+      <description>Every capacitor-auth-manager release with its date, breaking changes and migration steps, newest first, from 4.0.0: Capacitor 9, iOS 16 and Android SDK 26.</description>
     </item>
     <item>
       <title>Vanilla JavaScript</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/frameworks/vanilla-js/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/frameworks/vanilla-js/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Use the capacitor-auth-manager auth singleton in plain JavaScript or TypeScript with no framework — configure providers, sign in, and subscribe to auth state changes.</description>
+      <description>Use the capacitor-auth-manager auth singleton in plain JavaScript or TypeScript with no framework: configure providers, sign in and follow auth state.</description>
     </item>
     <item>
       <title>Installation</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/getting-started/installation/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/getting-started/installation/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Install capacitor-auth-manager with npm or yarn, plus its optional peer dependencies for Capacitor, React, Vue, and Angular.</description>
+      <description>Install capacitor-auth-manager with npm or yarn, add @capacitor/core 9 as its required peer, run cap sync for native builds, and add framework peers as needed.</description>
     </item>
     <item>
       <title>Quick Start</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/getting-started/quick-start/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/getting-started/quick-start/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Configure Google and sign a user in with capacitor-auth-manager in about five minutes — the same call on web, iOS, and Android — then hand the credential to Firebase.</description>
+      <description>Configure Google and sign a user in with capacitor-auth-manager in about five minutes, with the same call on web, iOS and Android, then hand it to Firebase.</description>
     </item>
     <item>
       <title>AI integration guide</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/integration/ai/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/integration/ai/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Exact React and Firebase integration contract for capacitor-auth-manager 4.0.0 on web, Android, and iOS, including imports, tokens, sessions, errors, and acceptance checks.</description>
+      <description>The exact React and Firebase integration contract for capacitor-auth-manager 4.0.0 on web, Android and iOS: imports, tokens, sessions, errors and checks.</description>
     </item>
     <item>
       <title>White-label questions</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/licensing/faq/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/licensing/faq/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Answers about white-label Capacitor Auth Manager builds, covering source code, providers, exclusivity, lapsed updates and forks.</description>
+      <description>Answers about white-label Capacitor Auth Manager builds: whether you get the source, which providers ship, exclusivity, lapsed updates and forking it.</description>
     </item>
     <item>
       <title>White-label and licensing</title>
@@ -166,14 +166,14 @@
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/platforms/android/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/platforms/android/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Using capacitor-auth-manager on Android via Capacitor — native Google sign-in through GoogleSignIn with an Android Credential Manager fallback, returning an id token you hand to Firebase or Supabase.</description>
+      <description>capacitor-auth-manager on Android: native Google sign-in through GoogleSignIn with a Credential Manager fallback, returning an ID token for your backend.</description>
     </item>
     <item>
       <title>iOS platform</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/platforms/ios/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/platforms/ios/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Using capacitor-auth-manager on iOS via Capacitor — native Google sign-in through the GoogleSignIn SDK, returning an id token (plus access token) you hand to Firebase.</description>
+      <description>capacitor-auth-manager on iOS: native Google sign-in through the GoogleSignIn SDK, returning an ID token plus an access token that you hand to Firebase.</description>
     </item>
     <item>
       <title>Biometric authentication</title>
@@ -183,14 +183,14 @@
       <description>Configure the device-local biometric provider in capacitor-auth-manager: no backend, it runs through the optional native plugin over stored credentials.</description>
     </item>
     <item>
-      <title>Email code (OTP) authentication</title>
+      <title>Email code (OTP) sign-in</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-code/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-code/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>Configure the passwordless email code (OTP) provider in capacitor-auth-manager: a backend you supply sends the code and verifies it in two steps.</description>
     </item>
     <item>
-      <title>Email and password authentication</title>
+      <title>Email and password sign-in</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-password/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-password/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
@@ -208,17 +208,17 @@
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/github/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/github/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Configure and use the GitHub provider in capacitor-auth-manager. GitHub requires a backend token-exchange proxy because it blocks browser-side code-to-token exchange.</description>
+      <description>Configure the GitHub provider in capacitor-auth-manager. GitHub needs a backend token-exchange proxy, as it blocks the code-to-token swap in the browser.</description>
     </item>
     <item>
       <title>Google authentication</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/google/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/google/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Configure and use the Google provider in capacitor-auth-manager — the same signIn call on web, iOS, and Android, returning a Google ID or access token you hand to Firebase. Native setup and the codetrix migration.</description>
+      <description>Configure Google in capacitor-auth-manager: one signIn call on web, iOS and Android that returns a Google ID or access token, native setup, codetrix migration.</description>
     </item>
     <item>
-      <title>Email magic link authentication</title>
+      <title>Email magic link sign-in</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/magic-link/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/magic-link/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
@@ -236,10 +236,10 @@
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/overview/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/overview/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Which capacitor-auth-manager providers are enabled today — Google is live on web, iOS, and Android; the other 14 are coming one at a time and throw PROVIDER_NOT_ENABLED.</description>
+      <description>Which capacitor-auth-manager providers work today: Google is live on web, iOS and Android; the other 14 come one at a time and throw PROVIDER_NOT_ENABLED.</description>
     </item>
     <item>
-      <title>Phone and password authentication</title>
+      <title>Phone and password sign-in</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/phone-password/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/phone-password/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
@@ -253,7 +253,7 @@
       <description>Configure the passwordless SMS (OTP) provider in capacitor-auth-manager: a backend you supply sends the code and verifies it in a two-step flow.</description>
     </item>
     <item>
-      <title>Username and password authentication</title>
+      <title>Username and password sign-in</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/providers/username-password/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/providers/username-password/?changed=2026-12-01</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
@@ -274,7 +274,7 @@
       <description>Maintenance release: no API or behaviour change.</description>
     </item>
     <item>
-      <title>Setup, from request to first publish</title>
+      <title>From request to first publish</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/licensing/setup/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/licensing/setup/?changed=2026-11-16</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
@@ -285,21 +285,21 @@
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/licensing/delivery/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/licensing/delivery/?changed=2026-11-14</guid>
       <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The parts of a white-label Capacitor Auth Manager build, from the renamed npm package and its iOS and Android plugin code to the docs site and license file, and what stays outside it.</description>
+      <description>The parts of a white-label Capacitor Auth Manager build, from the renamed npm package and its native plugin code to the docs site and the license file.</description>
     </item>
     <item>
       <title>Updates and renewals</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/licensing/updates/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/licensing/updates/?changed=2026-11-14</guid>
       <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-      <description>How releases of capacitor-auth-manager reach a white-label build, how long updates are included, and what happens when they lapse.</description>
+      <description>How releases of capacitor-auth-manager reach a white-label build, how long updates are included, how 3, 6 or 12 month renewals count, and what lapses.</description>
     </item>
     <item>
       <title>Verifying a license</title>
       <link>https://capacitor-auth-manager-docs.aoneahsan.com/licensing/verify/</link>
       <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/licensing/verify/?changed=2026-11-14</guid>
       <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-      <description>How to check a Capacitor Auth Manager white-label license by its CAPAUTH-WL- key or by the license file its docs domain serves.</description>
+      <description>How to check a Capacitor Auth Manager white-label license by its CAPAUTH-WL- key, or by the JSON and PDF license files that its docs domain serves.</description>
     </item>
     <item>
       <title>Version 3.2.0</title>

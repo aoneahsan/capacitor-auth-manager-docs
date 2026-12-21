@@ -2,7 +2,7 @@
 id: github
 title: GitHub authentication
 sidebar_label: GitHub
-description: Configure and use the GitHub provider in capacitor-auth-manager. GitHub requires a backend token-exchange proxy because it blocks browser-side code-to-token exchange.
+description: "Configure the GitHub provider in capacitor-auth-manager. GitHub needs a backend token-exchange proxy, as it blocks the code-to-token swap in the browser."
 ---
 
 # GitHub authentication

@@ -2,7 +2,7 @@
 id: vanilla-js
 title: Vanilla JavaScript
 sidebar_label: Vanilla JS
-description: Use the capacitor-auth-manager auth singleton in plain JavaScript or TypeScript with no framework — configure providers, sign in, and subscribe to auth state changes.
+description: "Use the capacitor-auth-manager auth singleton in plain JavaScript or TypeScript with no framework: configure providers, sign in and follow auth state."
 ---
 
 # Vanilla JavaScript

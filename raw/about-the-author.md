@@ -2,7 +2,7 @@
 id: about-the-author
 title: About the Author
 sidebar_label: About
-description: capacitor-auth-manager is built and maintained by Ahsan Mahmood, a full-stack engineer and open-source author.
+description: "capacitor-auth-manager is built and maintained by Ahsan Mahmood, a full-stack engineer who ships open-source libraries for React, Capacitor and TypeScript."
 ---
 
 # About the author

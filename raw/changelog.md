@@ -2,7 +2,7 @@
 id: changelog
 title: Changelog
 sidebar_label: Changelog
-description: Version history and migration requirements for capacitor-auth-manager.
+description: "Every capacitor-auth-manager release with its date, breaking changes and migration steps, newest first, from 4.0.0: Capacitor 9, iOS 16 and Android SDK 26."
 ---
 
 # Changelog

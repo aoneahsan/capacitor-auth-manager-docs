@@ -2,7 +2,7 @@
 id: ios
 title: iOS platform
 sidebar_label: iOS
-description: Using capacitor-auth-manager on iOS via Capacitor — native Google sign-in through the GoogleSignIn SDK, returning an id token (plus access token) you hand to Firebase.
+description: "capacitor-auth-manager on iOS: native Google sign-in through the GoogleSignIn SDK, returning an ID token plus an access token that you hand to Firebase."
 ---
 
 # iOS platform
