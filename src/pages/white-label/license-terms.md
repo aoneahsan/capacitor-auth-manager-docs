@@ -1,6 +1,6 @@
 ---
 title: White-label license terms
-description: The white-label license for Capacitor Auth Manager in plain words, covering the managed build, the MIT code and the brand right, updates, custom work, verification and revocation.
+description: "The white-label license for Capacitor Auth Manager in plain words: the managed build, the MIT code, the brand right, updates, custom work and revocation."
 ---
 
 # White-label license terms

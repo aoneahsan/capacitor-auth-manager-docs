@@ -1,7 +1,7 @@
 ---
 title: White-label questions
 sidebar_label: Questions
-description: Answers about white-label Capacitor Auth Manager builds, covering source code, providers, exclusivity, lapsed updates and forks.
+description: "Answers about white-label Capacitor Auth Manager builds: whether you get the source, which providers ship, exclusivity, lapsed updates and forking it."
 keywords: [capacitor-auth-manager white label faq, mit license brand right, white label exclusivity]
 last_update:
   date: 2026-11-14

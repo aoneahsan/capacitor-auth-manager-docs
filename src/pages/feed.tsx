@@ -13,7 +13,7 @@ export default function Feed(): ReactNode {
   const {entries} = usePluginData('site-pages') as {entries: SiteEntry[]};
   const months = [...new Set(entries.map((entry) => month(entry.date)))];
   return (
-    <Layout title="Releases and guide updates" description="What changed in capacitor-auth-manager and in its guides, newest first, with an RSS feed you can follow.">
+    <Layout title="Releases and guide updates" description="What changed in capacitor-auth-manager and in its guides, newest first: package releases and documentation updates, with an RSS feed for any reader.">
       <main className={`container ${styles.page}`}>
         <Heading as="h1">Releases and guide updates</Heading>
         <p>

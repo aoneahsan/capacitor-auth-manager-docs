@@ -2,7 +2,7 @@
 id: google
 title: Google authentication
 sidebar_label: Google
-description: Configure and use the Google provider in capacitor-auth-manager — the same signIn call on web, iOS, and Android, returning a Google ID or access token you hand to Firebase. Native setup and the codetrix migration.
+description: "Configure Google in capacitor-auth-manager: one signIn call on web, iOS and Android that returns a Google ID or access token, native setup, codetrix migration."
 ---
 
 # Google authentication

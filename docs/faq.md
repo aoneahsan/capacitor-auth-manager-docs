@@ -2,7 +2,7 @@
 id: faq
 title: FAQ
 sidebar_label: FAQ
-description: Common questions about capacitor-auth-manager — Capacitor requirement, backends, security, framework support, and provider parity.
+description: "Common questions about capacitor-auth-manager: which providers work today, how it differs from codetrix, the Capacitor peer, backends and token security."
 ---
 
 # Frequently asked questions
@@ -65,7 +65,7 @@ The shared logger defaults to `warn`. Set `logLevel` in `auth.configure()`, the 
 
 ## Where do I report a security issue?
 
-Email aoneahsan@gmail.com — see the [security policy](/.well-known/security.txt). Auth is sensitive; reports are prioritized.
+Email aoneahsan@gmail.com — see the [security policy](pathname:///.well-known/security.txt). Auth is sensitive; reports are prioritized.
 
 ## Related
 

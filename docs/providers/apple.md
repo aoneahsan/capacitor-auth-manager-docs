@@ -2,7 +2,7 @@
 id: apple
 title: Apple authentication
 sidebar_label: Apple
-description: Configure and use the Apple provider in capacitor-auth-manager. Sign in with Apple JS handles the web flow; re-validate the ID token server-side before trusting claims.
+description: "Configure the Apple provider in capacitor-auth-manager. Sign in with Apple JS runs the web flow; re-validate the ID token on your server before trusting it."
 ---
 
 # Apple authentication

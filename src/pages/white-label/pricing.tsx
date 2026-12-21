@@ -93,13 +93,15 @@ export default function WhiteLabelPricing(): ReactNode {
     }
   }
 
+  const description = t(
+    'meta.description',
+    'The price of a managed, rebranded capacitor-auth-manager build published under your npm scope, quoted live by our licensing service, with the request form.',
+  );
+
   return (
     <Layout
       title={t('meta.title', 'White-label license pricing')}
-      description={t(
-        'meta.description',
-        'The price of a managed, rebranded capacitor-auth-manager build published under your npm scope, quoted live by our licensing service, with the request form.',
-      )}
+      description={description}
     >
       {catalog && (
         <JsonLd
@@ -107,6 +109,8 @@ export default function WhiteLabelPricing(): ReactNode {
             '@context': 'https://schema.org',
             '@type': 'Product',
             name: 'Capacitor Auth Manager white-label license',
+            description,
+            image: `${SITE}/img/white-label-card.png`,
             url: `${SITE}/white-label/pricing`,
             offers: {
               '@type': 'AggregateOffer',

@@ -43,7 +43,7 @@ export default function Sitemap(): ReactNode {
     .map(({title, pages}) => ({title, pages: pages.filter((page) => words.every((word) => `${page.title} ${page.description}`.toLowerCase().includes(word)))}))
     .filter(({pages}) => pages.length > 0);
   return (
-    <Layout title="All pages" description="Every page of the Capacitor Auth Manager documentation in one list: setup, frameworks, platforms, providers, API reference and licensing.">
+    <Layout title="All pages" description="Every page of the Capacitor Auth Manager documentation in one list: setup, frameworks, platforms, providers, API reference, licensing and white-label pages.">
       <main className={`container ${styles.page}`}>
         <Heading as="h1">All pages</Heading>
         <p>

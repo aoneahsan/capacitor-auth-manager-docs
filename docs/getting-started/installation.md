@@ -2,7 +2,7 @@
 id: installation
 title: Installation
 sidebar_label: Installation
-description: Install capacitor-auth-manager with npm or yarn, plus its optional peer dependencies for Capacitor, React, Vue, and Angular.
+description: "Install capacitor-auth-manager with npm or yarn, add @capacitor/core 9 as its required peer, run cap sync for native builds, and add framework peers as needed."
 ---
 
 # Installation

@@ -1,7 +1,7 @@
 ---
 title: Updates and renewals
 sidebar_label: Updates and renewals
-description: How releases of capacitor-auth-manager reach a white-label build, how long updates are included, and what happens when they lapse.
+description: "How releases of capacitor-auth-manager reach a white-label build, how long updates are included, how 3, 6 or 12 month renewals count, and what lapses."
 keywords: [white label updates renewal, capacitor-auth-manager releases, renew white label license]
 last_update:
   date: 2026-11-14

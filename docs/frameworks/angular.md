@@ -2,7 +2,7 @@
 id: angular
 title: Angular service
 sidebar_label: Angular
-description: Use capacitor-auth-manager in Angular with AuthService, AuthModule.forRoot, and the AuthGuard / NoAuthGuard route guards — RxJS observables over the auth singleton.
+description: "Use capacitor-auth-manager in Angular with AuthService, AuthModule.forRoot and the AuthGuard and NoAuthGuard route guards, as RxJS observables over auth."
 ---
 
 # Angular service

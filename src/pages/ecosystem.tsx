@@ -26,7 +26,7 @@ const list = {
 /** `/ecosystem`: every other product by the package's author, with its site and its documentation. */
 export default function Ecosystem(): ReactNode {
   return (
-    <Layout title="Other products by the same author" description="Apps, packages and tools from the author of capacitor-auth-manager, each with its most telling design choice and a link to its site and docs.">
+    <Layout title="More from Zaions" description="Apps, packages and tools from the author of capacitor-auth-manager, each with its most telling design choice and a link to its site and docs.">
       <Head><script type="application/ld+json">{JSON.stringify(list)}</script></Head>
       <main className={`container ${styles.page}`}>
         <Heading as="h1">More from Zaions</Heading>

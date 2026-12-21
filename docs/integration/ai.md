@@ -2,7 +2,7 @@
 id: ai
 title: AI integration guide
 sidebar_label: AI integration
-description: Exact React and Firebase integration contract for capacitor-auth-manager 4.0.0 on web, Android, and iOS, including imports, tokens, sessions, errors, and acceptance checks.
+description: "The exact React and Firebase integration contract for capacitor-auth-manager 4.0.0 on web, Android and iOS: imports, tokens, sessions, errors and checks."
 ---
 
 # Capacitor Auth Manager: AI integration guide

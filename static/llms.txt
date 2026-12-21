@@ -45,7 +45,7 @@ Capacitor Auth Manager can be published under a buyer's npm scope as a managed, 
 - [What a managed build contains](https://capacitor-auth-manager-docs.aoneahsan.com/licensing/delivery): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/licensing/delivery.md
 - [White-label questions](https://capacitor-auth-manager-docs.aoneahsan.com/licensing/faq): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/licensing/faq.md
 - [White-label and licensing](https://capacitor-auth-manager-docs.aoneahsan.com/licensing/overview): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/licensing/overview.md
-- [Setup, from request to first publish](https://capacitor-auth-manager-docs.aoneahsan.com/licensing/setup): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/licensing/setup.md
+- [From request to first publish](https://capacitor-auth-manager-docs.aoneahsan.com/licensing/setup): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/licensing/setup.md
 - [Updates and renewals](https://capacitor-auth-manager-docs.aoneahsan.com/licensing/updates): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/licensing/updates.md
 - [Verifying a license](https://capacitor-auth-manager-docs.aoneahsan.com/licensing/verify): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/licensing/verify.md
 - [Android platform](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/android): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/platforms/android.md
@@ -53,17 +53,17 @@ Capacitor Auth Manager can be published under a buyer's npm scope as a managed, 
 - [Web platform](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/web): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/platforms/web.md
 - [Apple authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/apple): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/apple.md
 - [Biometric authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/biometric): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/biometric.md
-- [Email code (OTP) authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-code): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/email-code.md
-- [Email and password authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-password): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/email-password.md
+- [Email code (OTP) sign-in](https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-code): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/email-code.md
+- [Email and password sign-in](https://capacitor-auth-manager-docs.aoneahsan.com/providers/email-password): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/email-password.md
 - [Facebook authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/facebook): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/facebook.md
 - [Firebase authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/firebase): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/firebase.md
 - [GitHub authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/github): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/github.md
 - [Google authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/google): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/google.md
 - [LinkedIn authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/linkedin): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/linkedin.md
-- [Email magic link authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/magic-link): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/magic-link.md
+- [Email magic link sign-in](https://capacitor-auth-manager-docs.aoneahsan.com/providers/magic-link): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/magic-link.md
 - [Microsoft authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/microsoft): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/microsoft.md
 - [Provider Overview](https://capacitor-auth-manager-docs.aoneahsan.com/providers/overview): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/overview.md
-- [Phone and password authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/phone-password): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/phone-password.md
+- [Phone and password sign-in](https://capacitor-auth-manager-docs.aoneahsan.com/providers/phone-password): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/phone-password.md
 - [Slack authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/slack): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/slack.md
 - [SMS code (OTP) authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/sms): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/sms.md
-- [Username and password authentication](https://capacitor-auth-manager-docs.aoneahsan.com/providers/username-password): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/username-password.md
+- [Username and password sign-in](https://capacitor-auth-manager-docs.aoneahsan.com/providers/username-password): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/providers/username-password.md

@@ -1,0 +1,98 @@
+{
+  "id": "capacitor-auth-manager",
+  "name": "Capacitor Auth Manager",
+  "alternateNames": [
+    "capacitor-auth-manager",
+    "Capacitor Auth Manager Docs"
+  ],
+  "kind": "product",
+  "tagline": "Google sign-in for Capacitor and web",
+  "definition": "One Google sign-in call for your web app and its Android and iOS builds.",
+  "description": "Google sign-in for Capacitor and the web: one call returns a Google credential on web, Android and iOS, with React, Vue and Angular adapters. No Firebase.",
+  "primaryKeyword": "capacitor google sign-in",
+  "secondaryKeywords": [
+    "capacitor google auth",
+    "capacitor-google-auth alternative",
+    "firebase-agnostic google auth",
+    "google identity services",
+    "credential manager"
+  ],
+  "audience": "Developers of Capacitor and web apps who need Google sign-in on web, Android and iOS without tying the plugin to Firebase.",
+  "category": "DeveloperApplication",
+  "platforms": [
+    "Web",
+    "Android",
+    "iOS"
+  ],
+  "pages": {
+    "download": "/apps",
+    "about": "/about-the-author",
+    "ecosystem": "/ecosystem",
+    "changelog": "/changelog",
+    "faq": "/faq"
+  },
+  "pricing": [
+    {
+      "name": "MIT package",
+      "price": 0,
+      "currency": "USD",
+      "unit": null,
+      "includes": "the npm package under the MIT licence, every enabled feature"
+    }
+  ],
+  "releaseDate": "2025-07-09",
+  "version": "4.0.0",
+  "themeColor": "#6366f1",
+  "author": {
+    "name": "Ahsan Mahmood",
+    "url": "https://aoneahsan.com",
+    "sameAs": [
+      "https://github.com/aoneahsan",
+      "https://www.linkedin.com/in/aoneahsan",
+      "https://zaions.com"
+    ]
+  },
+  "publisher": {
+    "name": "Zaions",
+    "url": "https://zaions.com",
+    "logo": "https://zaions.com/assets/logos/zaions-mark.png"
+  },
+  "images": {
+    "logo": "/img/logo.svg",
+    "og": "/img/social-card.png",
+    "screenshots": []
+  },
+  "alternatives": [],
+  "facts": [
+    {
+      "label": "Enabled provider",
+      "value": "Google is the only enabled provider in version 4.x",
+      "source": "https://www.npmjs.com/package/capacitor-auth-manager",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT",
+      "source": "https://github.com/aoneahsan/capacitor-auth-manager",
+      "checkedOn": "2026-12-21"
+    }
+  ],
+  "related": [],
+  "retired": [],
+  "privatePaths": [
+    "/white-label/thank-you"
+  ],
+  "locales": [
+    "en"
+  ],
+  "socials": [],
+  "sites": {
+    "docs": {
+      "origin": "https://capacitor-auth-manager-docs.aoneahsan.com",
+      "indexNowKey": "f74189796c634400f9dc95d49856cb2b",
+      "touchIcon": "/img/apple-touch-icon.png",
+      "ecosystem": "/ecosystem/"
+    }
+  },
+  "lastReviewed": "2026-12-21"
+}

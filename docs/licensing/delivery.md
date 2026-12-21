@@ -1,7 +1,7 @@
 ---
 title: What a managed build contains
 sidebar_label: What you get
-description: The parts of a white-label Capacitor Auth Manager build, from the renamed npm package and its iOS and Android plugin code to the docs site and license file, and what stays outside it.
+description: "The parts of a white-label Capacitor Auth Manager build, from the renamed npm package and its native plugin code to the docs site and the license file."
 keywords: [white label capacitor plugin contents, rebranded npm package, capacitor plugin rename podspec namespace]
 last_update:
   date: 2026-11-14

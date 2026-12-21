@@ -1,6 +1,6 @@
 ---
 id: username-password
-title: Username and password authentication
+title: Username and password sign-in
 sidebar_label: Username + Password
 description: "Configure the username and password provider in capacitor-auth-manager: it sends credentials to a backend you supply that verifies and persists them."
 ---

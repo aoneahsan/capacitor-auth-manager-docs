@@ -1,7 +1,7 @@
 ---
 title: Verifying a license
 sidebar_label: Verify a license
-description: How to check a Capacitor Auth Manager white-label license by its CAPAUTH-WL- key or by the license file its docs domain serves.
+description: "How to check a Capacitor Auth Manager white-label license by its CAPAUTH-WL- key, or by the JSON and PDF license files that its docs domain serves."
 keywords: [verify capacitor auth manager license, white label license file, well-known license json]
 last_update:
   date: 2026-11-14

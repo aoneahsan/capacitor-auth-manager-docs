@@ -105,7 +105,7 @@ const sidebars: SidebarsConfig = {
         slug: '/licensing',
         title: 'White-label & licensing',
         description:
-          'Capacitor Auth Manager published under your npm scope: what a managed build contains, setup, updates, verification and questions.',
+          'Capacitor Auth Manager published under your npm scope: what a managed build contains, the setup steps, updates, verification and the usual questions.',
       },
       items: [
         'licensing/overview',

@@ -25,7 +25,7 @@ export const PLATFORMS: readonly Platform[] = [
 
 export const APPS_PAGE = {
   title: 'Get Capacitor Auth Manager',
-  description: 'Every place Capacitor Auth Manager is released: the npm package and these docs.',
+  description: 'Every place Capacitor Auth Manager is released: the npm package you install with npm or yarn, and these docs with setup guides and the full API reference.',
   lead: 'Install it from npm and keep these docs a tab away.',
 } as const;
 

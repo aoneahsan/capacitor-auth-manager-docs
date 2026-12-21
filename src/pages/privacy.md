@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: What the capacitor-auth-manager package does with sign-in data inside your app, what it never sends anywhere, what this documentation site records, and what its white-label pages send.
+description: "What capacitor-auth-manager does with sign-in data in your app, what it never sends anywhere, what these docs record, and what the white-label pages send."
 ---
 
 # Privacy Policy

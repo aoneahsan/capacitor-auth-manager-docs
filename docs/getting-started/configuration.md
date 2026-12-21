@@ -2,7 +2,7 @@
 id: configuration
 title: Configuration
 sidebar_label: Configuration
-description: The full auth.configure() shape for capacitor-auth-manager — providers, persistence, token refresh, logging, and pluggable secure storage.
+description: "The full auth.configure() shape for capacitor-auth-manager: providers, persistence, token refresh, logging and secure storage. Repeat calls merge the config."
 ---
 
 # Configuration

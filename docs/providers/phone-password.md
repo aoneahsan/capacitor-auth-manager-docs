@@ -1,6 +1,6 @@
 ---
 id: phone-password
-title: Phone and password authentication
+title: Phone and password sign-in
 sidebar_label: Phone + Password
 description: "Configure the phone number and password provider in capacitor-auth-manager: it verifies credentials against a backend you supply and orchestrates state."
 ---

@@ -2,7 +2,7 @@
 id: android
 title: Android platform
 sidebar_label: Android
-description: Using capacitor-auth-manager on Android via Capacitor — native Google sign-in through GoogleSignIn with an Android Credential Manager fallback, returning an id token you hand to Firebase or Supabase.
+description: "capacitor-auth-manager on Android: native Google sign-in through GoogleSignIn with a Credential Manager fallback, returning an ID token for your backend."
 ---
 
 # Android platform

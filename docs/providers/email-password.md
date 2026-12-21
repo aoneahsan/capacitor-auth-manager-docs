@@ -1,6 +1,6 @@
 ---
 id: email-password
-title: Email and password authentication
+title: Email and password sign-in
 sidebar_label: Email + Password
 description: "Configure the email and password provider in capacitor-auth-manager: it sends credentials to a backend you supply that verifies and persists them."
 ---

@@ -3,7 +3,7 @@ id: intro
 title: Capacitor Auth Manager
 sidebar_label: Introduction
 slug: /intro
-description: capacitor-auth-manager is a Firebase-agnostic Google authentication library for Capacitor and the web — a drop-in alternative to @codetrix-studio/capacitor-google-auth, with one signIn call on web, iOS, and Android.
+description: "capacitor-auth-manager is Firebase-agnostic Google sign-in for Capacitor and the web: one signIn call on web, iOS and Android, a drop-in codetrix alternative."
 ---
 
 # Capacitor Auth Manager

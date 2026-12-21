@@ -2,7 +2,7 @@
 id: web
 title: Web platform
 sidebar_label: Web
-description: How capacitor-auth-manager runs Google sign-in on the web with Google Identity Services — no backend required, returning an ID or access token you hand to Firebase.
+description: "How capacitor-auth-manager runs Google sign-in on the web with Google Identity Services, no backend needed, returning an ID or access token for Firebase."
 ---
 
 # Web platform

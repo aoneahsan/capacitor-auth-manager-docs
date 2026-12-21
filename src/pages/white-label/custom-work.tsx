@@ -46,10 +46,10 @@ export default function WhiteLabelCustomWork(): ReactNode {
 
   return (
     <Layout
-      title={t('meta.title', 'Custom work on Capacitor Auth Manager')}
+      title={t('meta.title', 'White-label custom work')}
       description={t(
         'meta.description',
-        'Changes to capacitor-auth-manager that only your apps need, from enabling a provider early to a different credential handoff, quoted separately from the white-label license.',
+        'Changes to capacitor-auth-manager that only your apps need, from enabling a provider early to a different credential handoff, quoted apart from the license.',
       )}
     >
       <JsonLd

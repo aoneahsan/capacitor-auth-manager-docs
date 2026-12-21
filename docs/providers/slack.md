@@ -2,7 +2,7 @@
 id: slack
 title: Slack authentication
 sidebar_label: Slack
-description: Configure and use the Slack provider in capacitor-auth-manager. It runs a manual OAuth code flow with S256 PKCE and fetches the real profile via Slack OpenID Connect.
+description: "Configure the Slack provider in capacitor-auth-manager. It runs a manual OAuth code flow with S256 PKCE and reads the profile through Slack OpenID Connect."
 ---
 
 # Slack authentication

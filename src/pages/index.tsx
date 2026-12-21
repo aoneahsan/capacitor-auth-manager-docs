@@ -38,8 +38,8 @@ export default function Home(): ReactNode {
   const updated = new Date(`${HOME_UPDATED}T00:00:00Z`).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
   return (
     <Layout
-      title="Google sign-in for Capacitor and web"
-      description="Guides and API reference for capacitor-auth-manager: one Google sign-in call for the web, Android and iOS, with adapters for React, Vue and Angular. No Firebase dependency.">
+      title="Capacitor Google sign-in"
+      description="Guides and API reference for capacitor-auth-manager: one Google sign-in call for web, Android and iOS, with React, Vue and Angular adapters. No Firebase needed.">
       <Head><script type="application/ld+json">{JSON.stringify(faq)}</script></Head>
       <header className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
