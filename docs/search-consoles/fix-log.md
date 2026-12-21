@@ -30,3 +30,10 @@ Wrong facts corrected on the way: Angular 22 or later, what the web popup return
 It was run against 14 planted defects and failed on each one.
 
 **Pending:** whether Google indexes the 12 pages. The next Search Console check decides that.
+
+### 2026-12-21 · seo-submit · docs
+
+- IndexNow: 55 addresses, 200
+- Google sitemap: sc-domain:aoneahsan.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
