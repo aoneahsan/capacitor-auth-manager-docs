@@ -119,9 +119,9 @@ For authenticated backend requests, get a **Firebase** ID token from `firebaseAu
 | Android | Register the exact application ID and debug, release, and Play App Signing SHA-1/SHA-256 fingerprints. Use the Web OAuth client ID as `serverClientId`. A Google account/Play Services must be available. `google-services.json` belongs to the consuming Firebase app configuration, not this package. |
 | iOS | Register the exact bundle ID and iOS OAuth client. Set `iosClientId` or `GIDClientID`, and the reversed iOS client ID in `CFBundleURLTypes`. CocoaPods consumers use GoogleSignIn 10.x; set the deployment target to iOS 16 or later. Use `yarn cap add ios --packagemanager CocoaPods`; this package currently has no Swift Package Manager manifest. |
 
-[Web](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/web),
-[Android](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/android), and
-[iOS](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/ios) cover the native steps.
+[Web](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/web/),
+[Android](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/android/), and
+[iOS](https://capacitor-auth-manager-docs.aoneahsan.com/platforms/ios/) cover the native steps.
 
 ## 🧩 Tokens and state&nbsp;[#](#tokens-and-state) {#tokens-and-state}
 
