@@ -1,7 +1,7 @@
 /** The words of the front page, kept apart from its markup so the questions on it and their JSON-LD are one source. */
 
 /** The day these words last changed. It is printed on the page. */
-export const HOME_UPDATED = '2026-12-20';
+export const HOME_UPDATED = '2026-12-22';
 
 export interface HomeLink {
   readonly to: string;

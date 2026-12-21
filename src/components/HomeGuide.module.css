@@ -1,0 +1,9 @@
+.guide { margin-bottom: 2.75rem; }
+.lead { font-size: 1.08rem; color: var(--ifm-color-emphasis-800); }
+.toc { margin: 1.25rem 0 2rem; padding: 1rem 1.25rem; border-inline-start: 3px solid var(--ifm-color-primary); background: var(--cam-surface-brand); }
+.toc ol { margin: 0; columns: 2 16rem; column-gap: 2rem; }
+.toc li { margin-bottom: 0.35rem; break-inside: avoid; }
+.topic { padding-top: 1.5rem; border-top: 1px solid var(--ifm-color-emphasis-200); margin-top: 1.5rem; }
+.topic h3 { font-size: 1.25rem; scroll-margin-top: 5rem; }
+.more a { font-weight: 600; }
+.more a::after { content: ' →'; }

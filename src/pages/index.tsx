@@ -7,6 +7,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 import {HOME_UPDATED, POPULAR_GUIDES, QUESTIONS, START_HERE} from '@site/src/data/home';
 import {PRIMARY_PLATFORM} from '@site/src/data/platforms';
+import HomeGuide from '@site/src/components/HomeGuide';
 import styles from './index.module.css';
 
 const faq = {
@@ -60,7 +61,7 @@ export default function Home(): ReactNode {
       </header>
       <main className={`container ${styles.body}`}>
         <section>
-          <Heading as="h2">What it does</Heading>
+          <Heading as="h2" id="what-it-does">What it does</Heading>
           <p>
             A Capacitor app meets Google in three different ways: Google Identity Services in a browser, GoogleSignIn on iOS,
             and GoogleSignIn or Credential Manager on Android. <code>capacitor-auth-manager</code> puts one call in front of
@@ -79,22 +80,23 @@ export default function Home(): ReactNode {
           </p>
         </section>
         <section>
-          <Heading as="h2">Start here</Heading>
+          <Heading as="h2" id="start-here">Start here</Heading>
           <ol className={styles.steps}>
             {START_HERE.map(({to, label, text}) => <li key={to}><Link to={to}>{label}</Link>. {text}</li>)}
           </ol>
         </section>
         <section>
-          <Heading as="h2">Popular guides</Heading>
+          <Heading as="h2" id="popular-guides">Popular guides</Heading>
           <ul className={styles.guides}>
             {POPULAR_GUIDES.map(({to, label, text}) => <li key={to}><Link to={to}>{label}</Link>: {text}</li>)}
           </ul>
         </section>
+        <HomeGuide />
         <section>
-          <Heading as="h2">Questions people ask first</Heading>
+          <Heading as="h2" id="faq">Questions people ask first</Heading>
           {QUESTIONS.map(({question, answer}) => (
             <div key={question}>
-              <Heading as="h3" className={styles.question}>{question}</Heading>
+              <Heading as="h3" id={question.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')} className={styles.question}>{question}</Heading>
               <p>{answer}</p>
             </div>
           ))}
