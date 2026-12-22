@@ -120,7 +120,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'About',
       collapsed: true,
-      items: ['about-the-author'],
+      items: ['about-developer'],
     },
   ],
 };

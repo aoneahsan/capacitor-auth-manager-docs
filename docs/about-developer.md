@@ -2,7 +2,7 @@
 id: about-developer
 title: About the developer
 sidebar_label: About the developer
-description: "Ahsan Mahmood builds capacitor-auth-manager so one package signs users in on web, iOS and Android. His plan for it, every major release by date, and how it is built."
+description: "Ahsan Mahmood builds capacitor-auth-manager so one package signs users in on web, iOS and Android. His plan for it, its releases by date, and how it is built."
 keywords: [ahsan mahmood, aoneahsan, zaions, who built capacitor-auth-manager, capacitor auth developer]
 slug: /about-developer
 ---

@@ -26,7 +26,7 @@ Capacitor Auth Manager can be published under a buyer's npm scope as a managed, 
 
 ## Pages
 
-- [About the Author](https://capacitor-auth-manager-docs.aoneahsan.com/about-the-author): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/about-the-author.md
+- [About the developer](https://capacitor-auth-manager-docs.aoneahsan.com/about-developer): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/about-developer.md
 - [The auth singleton](https://capacitor-auth-manager-docs.aoneahsan.com/api/auth-singleton): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/api/auth-singleton.md
 - [Errors and error codes](https://capacitor-auth-manager-docs.aoneahsan.com/api/errors): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/api/errors.md
 - [Storage backends](https://capacitor-auth-manager-docs.aoneahsan.com/api/storage): raw Markdown at https://capacitor-auth-manager-docs.aoneahsan.com/raw/api/storage.md

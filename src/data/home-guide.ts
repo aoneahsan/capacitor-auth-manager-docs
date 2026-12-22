@@ -183,6 +183,6 @@ const idToken = credential.idToken;`,
     paras: [
       'Capacitor Auth Manager is built and maintained by Ahsan Mahmood (aoneahsan), a full-stack engineer who ships open-source libraries for React, Capacitor and TypeScript, and is published by Zaions. The first release went out on 9 July 2025. The source, the issue tracker and the source of these docs are public on GitHub, and pull requests are welcome.',
     ],
-    link: {to: '/about-the-author', label: 'About the author'},
+    link: {to: '/about-developer/', label: 'About the developer'},
   },
 ];

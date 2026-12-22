@@ -154,7 +154,12 @@ const config: Config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
-  plugins: [whiteLabelCatalog, sitePages],
+  plugins: [
+    whiteLabelCatalog,
+    sitePages,
+    // The author page moved to the one URL every Zaions product uses; the old address keeps working.
+    ['@docusaurus/plugin-client-redirects', { redirects: [{ from: '/about-the-author', to: '/about-developer/' }] }],
+  ],
 
   presets: [
     [
@@ -263,7 +268,7 @@ const config: Config = {
         { to: '/getting-started/quick-start', label: 'Quick Start', position: 'left' },
         { to: '/api/auth-singleton', label: 'API', position: 'left' },
         { to: '/white-label', label: 'White-label', position: 'right' },
-        { to: '/about-the-author', label: 'Author', position: 'right' },
+        { to: '/about-developer/', label: 'About the developer', position: 'right' },
         {
           type: 'dropdown',
           label: 'Get Capacitor Auth Manager',
@@ -312,6 +317,7 @@ const config: Config = {
           title: 'Built by Ahsan Mahmood',
           items: [
             { label: 'The Capacitor Auth Manager project page', href: PROJECT_PAGE },
+            { label: 'About the developer', to: '/about-developer/' },
             { label: 'aoneahsan.com', href: 'https://aoneahsan.com' },
             { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aoneahsan/' },
             { label: 'GitHub', href: 'https://github.com/aoneahsan' },
@@ -320,7 +326,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. Built with Docusaurus. capacitor-auth-manager is MIT-licensed.`,
+      copyright: `© ${new Date().getFullYear()} capacitor-auth-manager · capacitor-auth-manager — developed with love by the Zaions team. MIT-licensed.`,
     },
     prism: {
       theme: prismThemes.github,
