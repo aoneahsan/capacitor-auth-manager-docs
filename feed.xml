@@ -5,14 +5,14 @@
     <link>https://capacitor-auth-manager-docs.aoneahsan.com/feed/</link>
     <description>New versions of capacitor-auth-manager and the guides that changed, newest first.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://capacitor-auth-manager-docs.aoneahsan.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>About the Author</title>
-      <link>https://capacitor-auth-manager-docs.aoneahsan.com/about-the-author/</link>
-      <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/about-the-author/?changed=2026-12-21</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-      <description>capacitor-auth-manager is built and maintained by Ahsan Mahmood, a full-stack engineer who ships open-source libraries for React, Capacitor and TypeScript.</description>
+      <title>About the developer</title>
+      <link>https://capacitor-auth-manager-docs.aoneahsan.com/about-developer/</link>
+      <guid isPermaLink="false">https://capacitor-auth-manager-docs.aoneahsan.com/about-developer/?changed=2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Ahsan Mahmood builds capacitor-auth-manager so one package signs users in on web, iOS and Android. His plan for it, its releases by date, and how it is built.</description>
     </item>
     <item>
       <title>Changelog</title>

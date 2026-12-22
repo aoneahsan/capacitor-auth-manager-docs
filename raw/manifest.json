@@ -4,10 +4,10 @@
   "guide": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/integration/ai.md",
   "pages": [
     {
-      "id": "about-the-author",
-      "title": "About the Author",
-      "url": "https://capacitor-auth-manager-docs.aoneahsan.com/about-the-author",
-      "rawUrl": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/about-the-author.md"
+      "id": "about-developer",
+      "title": "About the developer",
+      "url": "https://capacitor-auth-manager-docs.aoneahsan.com/about-developer",
+      "rawUrl": "https://capacitor-auth-manager-docs.aoneahsan.com/raw/about-developer.md"
     },
     {
       "id": "api/auth-singleton",
