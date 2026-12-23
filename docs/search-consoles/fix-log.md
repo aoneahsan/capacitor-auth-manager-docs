@@ -4,7 +4,7 @@ What was wrong in search, what changed, and how each change is checked. Newest f
 
 ## Lighter first load · 2026-12-23
 
-Status: pending deploy.
+Status: live, gh-pages 513e57ca (main 3984387); 4 files on the live site equal the build.
 
 SEO-33 and SEO-34, the speed checks. The home page's start-up script goes from 514,966 to 410,044 bytes: React sits in its own file, the code highlighter loads with the first code block, and links on screen are fetched one at a time. Long pages lay out their lower blocks as they come near, and a section link lays out the whole page first so it lands on its heading. Text links are underlined and the light code colours reach 4.5:1.
 
