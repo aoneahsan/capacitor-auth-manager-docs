@@ -12,6 +12,9 @@ import { PROJECT_PAGE, publisherGraph } from './src/data/publisher';
 import rehypeLinkRel from './plugins/rehype-link-rel';
 import sitePages from './plugins/site-pages';
 import packageJson from './package.json';
+import noGlobalHighlighter from './plugins/no-global-highlighter';
+import reactApart from './plugins/react-apart';
+import {lightCode} from './plugins/light-code';
 
 // ---------------------------------------------------------------------------
 // Capacitor Auth Manager — Documentation site config
@@ -154,7 +157,10 @@ const config: Config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
+  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
   plugins: [
+    reactApart,
+    noGlobalHighlighter,
     whiteLabelCatalog,
     sitePages,
     // The author page moved to the one URL every Zaions product uses; the old address keeps working.
@@ -329,7 +335,7 @@ const config: Config = {
       copyright: `© ${new Date().getFullYear()} capacitor-auth-manager · capacitor-auth-manager — developed with love by the Zaions team. MIT-licensed.`,
     },
     prism: {
-      theme: prismThemes.github,
+      theme: lightCode,
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['bash', 'json', 'typescript', 'jsx', 'tsx', 'java', 'swift', 'yaml', 'diff'],
     },
