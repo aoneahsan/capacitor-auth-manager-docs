@@ -85,14 +85,14 @@ export default function Home(): ReactNode {
             {START_HERE.map(({to, label, text}) => <li key={to}><Link to={to}>{label}</Link>. {text}</li>)}
           </ol>
         </section>
-        <section>
+        <section data-later>
           <Heading as="h2" id="popular-guides">Popular guides</Heading>
           <ul className={styles.guides}>
             {POPULAR_GUIDES.map(({to, label, text}) => <li key={to}><Link to={to}>{label}</Link>: {text}</li>)}
           </ul>
         </section>
         <HomeGuide />
-        <section>
+        <section data-later>
           <Heading as="h2" id="faq">Questions people ask first</Heading>
           {QUESTIONS.map(({question, answer}) => (
             <div key={question}>

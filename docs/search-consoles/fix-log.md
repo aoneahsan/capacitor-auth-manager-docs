@@ -4,6 +4,12 @@ What was wrong in search, what changed, and how each change is checked. Newest f
 
 ## Lighter first load · 2026-12-23
 
+Status: pending deploy.
+
+SEO-34, blocking time on the home page. The first layout covered the whole page, 1,877 objects, and most of its 98 ms went on waiting for the font of each text size. The lower sections now wait: they are laid out one at a time in idle moments after the page has loaded, and a press on a section link lays out the rest first, so it lands on its heading.
+
+## Lighter first load · 2026-12-23
+
 Status: live, gh-pages 4b95c88f (main c43765a); 16 files on the live site equal the build.
 
 SEO-34, the blocking time. Code samples stay as served while a page starts; their buttons come alive one by one after the first touch, key or wheel turn, or after 8 seconds, and at once under the mouse (`src/theme/CodeBlock/`). Local mobile Lighthouse on the home page: blocking time 128-208 ms to 28-140 ms.

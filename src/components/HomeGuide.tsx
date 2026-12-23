@@ -23,7 +23,7 @@ export default function HomeGuide(): ReactNode {
         </ol>
       </nav>
       {GUIDE.map(({id, heading, paras, code, link}) => (
-        <article key={id} className={styles.topic}>
+        <article key={id} className={styles.topic} data-later>
           <Heading as="h3" id={id}>{heading}</Heading>
           {paras.map((p) => <p key={p.slice(0, 40)}><Inline text={p} /></p>)}
           {code ? <CodeBlock language={code.language}>{code.text}</CodeBlock> : null}

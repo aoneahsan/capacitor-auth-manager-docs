@@ -7,5 +7,3 @@
 .topic h3 { font-size: 1.25rem; scroll-margin-top: 5rem; }
 .more a { font-weight: 600; }
 .more a::after { content: ' →'; }
-/* Each topic waits its turn, as the sections of the page do (pages/index.module.css). */
-:global(html:not([data-laid-out], :has(:target))) .topic { content-visibility: auto; contain-intrinsic-size: auto 28rem; }
