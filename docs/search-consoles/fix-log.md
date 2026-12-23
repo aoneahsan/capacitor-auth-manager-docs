@@ -4,7 +4,7 @@ What was wrong in search, what changed, and how each change is checked. Newest f
 
 ## Lighter first load · 2026-12-23
 
-Status: pending deploy.
+Status: live, gh-pages 1d92f5c1 (main 13ec16e); 16 files on the live site equal the build.
 
 SEO-34, blocking time on the home page. The first layout covered the whole page, 1,877 objects, and most of its 98 ms went on waiting for the font of each text size. The lower sections now wait: they are laid out one at a time in idle moments after the page has loaded, and a press on a section link lays out the rest first, so it lands on its heading.
 
