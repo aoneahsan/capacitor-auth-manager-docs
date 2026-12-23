@@ -15,3 +15,7 @@
 .question { margin: 1.5rem 0 0.35rem; font-size: 1.1rem; }
 .updated { color: var(--ifm-color-emphasis-700); }
 @media (min-width: 997px) { .heroGrid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+/* The page is long, and a phone laid all of it out, waiting on the font of every text size, before showing the top. The
+   sections below the first screens are laid out as they come near; following a section link lays out the whole page
+   first (clientModules/wholePageForLinks.ts). */
+:global(html:not([data-laid-out], :has(:target))) .body > section:nth-child(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 40rem; }
