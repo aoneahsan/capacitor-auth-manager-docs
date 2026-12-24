@@ -7819,7 +7819,7 @@ Last updated on Dec 21, 2026 by Ahsan Mahmood (aoneahsan)
 
 Source: https://capacitor-auth-manager-docs.aoneahsan.com/privacy/
 
-Last updated: December 1, 2026 · Applies to: the capacitor-auth-manager npm package (4.x), this documentation site and its white-label license pages.
+Last updated: December 24, 2026 · Applies to: the capacitor-auth-manager npm package (4.x), this documentation site and its white-label license pages.
 
 Capacitor Auth Manager is a library. It runs inside the app that installs it, and it has no server of its own. We, the Capacitor Auth Manager team, never receive the credentials, profiles or tokens it handles.
 
@@ -7852,7 +7852,7 @@ After sign-in, the package stores a session snapshot (the user's profile fields,
 
 ## This documentation site
 
-capacitor-auth-manager-docs.aoneahsan.com is a static site on GitHub Pages. It sets no cookies and loads no analytics. GitHub serves the pages and sees the usual request details, such as your IP address, under its own privacy statement. The white-label and verify pages are the one place the site sends requests elsewhere, described next.
+capacitor-auth-manager-docs.aoneahsan.com is a static site on GitHub Pages. Google Analytics counts which of its pages are read. Google's script loads the first time you tap, click, press a key or turn the mouse wheel. It then sets cookies whose names begin with _ga , and Google receives the page's address, your browser and device type and your approximate location. What you type into the search box is left out. GitHub serves the pages and sees the usual request details, such as your IP address, under its own privacy statement. The white-label and verify pages also send requests to our licensing service, described next.
 
 ## White-label and license pages
 
