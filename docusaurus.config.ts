@@ -101,6 +101,14 @@ function whiteLabelCatalog(): Plugin {
   };
 }
 
+// Page counting. The ID comes from a git-ignored `.env` (see `.env.example`); without one nothing is counted.
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // no .env: the site builds without page counting
+}
+const gaMeasurementId = process.env.GA_MEASUREMENT_ID?.trim() ?? '';
+
 const config: Config = {
   title: 'Capacitor Auth Manager Docs',
   tagline:
@@ -157,7 +165,7 @@ const config: Config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
-  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/layOutInTurns.ts'],
+  clientModules: ['./src/clientModules/pageCount.ts', './src/clientModules/quietPrefetch.ts', './src/clientModules/layOutInTurns.ts'],
   plugins: [
     reactApart,
     noGlobalHighlighter,
@@ -166,6 +174,8 @@ const config: Config = {
     // The author page moved to the one URL every Zaions product uses; the old address keeps working.
     ['@docusaurus/plugin-client-redirects', { redirects: [{ from: '/about-the-author', to: '/about-developer/' }] }],
   ],
+
+  customFields: { pageCount: { id: gaMeasurementId, sendsFirstView: true } },
 
   presets: [
     [
