@@ -21,8 +21,8 @@
       "id": "native-update",
       "name": "Native Update",
       "kind": "software",
-      "liveUrl": "https://nativeupdate.aoneahsan.com",
-      "docsUrl": "https://nativeupdate-docs.aoneahsan.com",
+      "liveUrl": "https://nativeupdate.com",
+      "docsUrl": "https://docs.nativeupdate.com",
       "main": true
     },
     {
@@ -101,8 +101,8 @@
       "id": "empora",
       "name": "Empora",
       "kind": "software",
-      "liveUrl": "https://empora.aoneahsan.com",
-      "docsUrl": "https://empora-docs.aoneahsan.com",
+      "liveUrl": "https://emporacommerce.com",
+      "docsUrl": "https://docs.emporacommerce.com",
       "main": true
     },
     {
