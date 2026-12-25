@@ -5,16 +5,16 @@
       "id": "rentparty",
       "name": "Rent Party",
       "kind": "software",
-      "liveUrl": "https://rentparty.aoneahsan.com",
-      "docsUrl": "https://rentparty-docs.aoneahsan.com",
+      "liveUrl": "https://playrentparty.com",
+      "docsUrl": "https://docs.playrentparty.com",
       "main": true
     },
     {
       "id": "lifewell",
       "name": "LifeWell",
       "kind": "software",
-      "liveUrl": "https://lifewell.aoneahsan.com",
-      "docsUrl": "https://lifewell-docs.aoneahsan.com",
+      "liveUrl": "https://lifewellapp.com",
+      "docsUrl": "https://docs.lifewellapp.com",
       "main": true
     },
     {
